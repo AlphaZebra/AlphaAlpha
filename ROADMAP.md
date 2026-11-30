@@ -2,7 +2,7 @@
 
 **Goal:** hand the pipeline a WordPress site URL and get back a finished Astro site, with dynamic plugin features replaced. Host the site, and give the client an interface where they request changes in plain language and AI makes them.
 
-**Guiding principle:** every migrated site comes out in one standard structure. That predictability is what lets AI make client edits safely, so the structure is defined first and everything else produces sites in it.
+**Guiding principle:** every migrated site uses the same code layout: content as Markdown in fixed folders, a shared set of components, and all settings and design values in a few known files. Sites can look completely different, but an edit of a given kind always goes in the same place. That predictability is what lets AI make client edits safely, so the layout is defined first (item 1) and everything else produces sites in it.
 
 PeakZebra.com is the first test case and the reference migration.
 
@@ -13,13 +13,15 @@ PeakZebra.com is the first test case and the reference migration.
 - [ ] **1. Define the standard site structure**
   - Content collections (posts, pages, authors) with schemas; content in Markdown/MDX, never raw HTML blobs
   - Component library (Header, Footer, Hero, CTA, PostCard, Gallery, …) with typed props
-  - Design tokens: colours, fonts, spacing in one file
+  - Design tokens: one fixed set of semantic CSS variable names (colours, fonts, spacing, radius) shared by every site, with per-site values in one file; components use only these variables, never literal values
   - Site settings (name, navigation, social links) in data files, not hard-coded
   - Per-site `AGENTS.md` describing the conventions
   - Banned: inline styles, generated class names
 - [ ] **2. Set up repos:** converter tool, starter template (the standard structure), one repo per migrated site
 - [ ] **3. Install tooling:** Playwright, screenshot comparison (e.g. pixelmatch), link checker
-- [ ] **4. Assemble a test set:** PeakZebra plus 6–10 public WordPress sites (block theme, classic theme, Elementor, Divi, WooCommerce, large blog, brochure site)
+- [ ] **4. Assemble a test set:** PeakZebra plus 8–12 public WordPress sites (block theme, classic theme, WooCommerce, large blog, brochure site)
+  - Weight it toward page builders, which are about half the market (wp-survey: Elementor 24%, Divi 13%, WPBakery 6%, Beaver Builder 5%, Avada 4%): 2–3 Elementor sites from simple to complex (including one using an add-on widget pack), and 1–2 Divi sites
+  - Draw them from real wp-survey prospects
 
 *Done when:* the starter template exists and is documented.
 
