@@ -1,11 +1,16 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// Mirror of the www.peakzebra.com home page.
+// head.html / body.html are the live page's markup with static assets
+// rewritten to local copies in public/wp-content and public/wp-includes.
+import head from '../peakzebra/head.html?raw';
+import body from '../peakzebra/body.html?raw';
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<html lang="en-US">
+	<head>
+		<Fragment set:html={head} />
+	</head>
+	<body class="pmpro-variation_1 home wp-singular page-template page-template-page-no-title page page-id-8 wp-custom-logo wp-embed-responsive wp-theme-ollie pmpro-body-has-access">
+		<Fragment set:html={body} />
+	</body>
+</html>
