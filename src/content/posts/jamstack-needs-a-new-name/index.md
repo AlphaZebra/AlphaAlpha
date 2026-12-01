@@ -2,7 +2,7 @@
 title: "jamstack needs a new name"
 slug: "jamstack-needs-a-new-name"
 description: "What Should Static Site Generators Be Called? The world needed a term for the things that we think of now as “Jamstack,” so I’m not a bit sorry that Netlify…"
-date: "2021-04-25T21:29:24"
+date: "2021-04-25"
 author: "robert"
 tags: ["Marketing","Web Stack"]
 ---

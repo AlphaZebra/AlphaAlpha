@@ -2,7 +2,7 @@
 title: "Theft Revisited: What Gatsby JS Should Steal from WordPress in 2022"
 slug: "theft-revisited-what-gatsby-js-should-steal-from-wordpress-in-2022"
 description: "A long, long year ago, it seemed prudent to bring up a few things that worked well in WordPress that were missing in Gatsbyjs. For instance, one-click…"
-date: "2021-11-30T19:24:00"
+date: "2021-11-30"
 author: "robert"
 tags: ["Programming","Web Stack","WordPress"]
 ---

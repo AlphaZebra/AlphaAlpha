@@ -1,0 +1,33 @@
+---
+/** The newest posts as cards, with a heading and a link to the full list. */
+import PostCard from './PostCard.astro';
+import Button from './Button.astro';
+import { getPosts } from '../lib/content';
+
+interface Props {
+  title: string;
+  intro?: string;
+  count?: number;
+  linkLabel?: string;
+  linkHref?: string;
+}
+const { title, intro, count = 2, linkLabel = 'View all posts', linkHref = '/blog/' } = Astro.props;
+const posts = (await getPosts()).slice(0, count);
+---
+<div class="latest">
+  <div class="head">
+    <div>
+      <h2>{title}</h2>
+      {intro && <p>{intro}</p>}
+    </div>
+    <Button href={linkHref}>{linkLabel}</Button>
+  </div>
+  <div class="grid">{posts.map((post) => <PostCard post={post} />)}</div>
+</div>
+
+<style>
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space-md); margin-bottom: var(--space-xl); }
+  h2 { font-size: var(--font-size-lg); margin: 0 0 var(--space-xs); }
+  .head p { margin: 0; }
+  .grid { display: grid; gap: var(--space-lg); grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+</style>

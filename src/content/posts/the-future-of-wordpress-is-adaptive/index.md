@@ -2,8 +2,8 @@
 title: "The Future of WordPress Is Adaptive"
 slug: "the-future-of-wordpress-is-adaptive"
 description: "What we used to call “responsive design” was all about screen size.Now, “responsive” should mean adaptive to context—not just devices. And all of that is…"
-date: "2025-08-18T13:31:32"
-updated: "2025-10-28T22:11:27"
+date: "2025-08-18"
+updated: "2025-10-28"
 author: "robert"
 tags: ["Blocks","Build in Public","Personalization"]
 image: "./blog-block4.png"

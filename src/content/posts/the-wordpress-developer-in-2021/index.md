@@ -2,7 +2,7 @@
 title: "The WordPress Developer in 2021"
 slug: "the-wordpress-developer-in-2021"
 description: "I suspect that being a WordPress developer isn’t especially fashionable these days. You’re not a rat fink or a fool if you’re a WP developer, but you’re not…"
-date: "2021-09-14T18:36:14"
+date: "2021-09-14"
 author: "robert"
 tags: ["Programming","WordPress"]
 ---

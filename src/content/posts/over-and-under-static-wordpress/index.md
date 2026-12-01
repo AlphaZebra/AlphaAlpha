@@ -2,7 +2,7 @@
 title: "Over-And-Under Static WordPress"
 slug: "over-and-under-static-wordpress"
 description: "Proponents of GraphQL interfaces are quick to point out that this approach allows you to easily use WordPress as a headless Content Management System (CMS)…"
-date: "2021-07-02T17:50:56"
+date: "2021-07-02"
 author: "robert"
 tags: ["Programming","PZP"]
 ---

@@ -2,7 +2,7 @@
 title: "A Modest Licensing Proposal"
 slug: "a-modest-licensing-proposal"
 description: "Hey OSS folk: we need to start thinking outside the conventional GPL licensing box. We need a rational ecosystem for paid plugins and themes (in WordPress)…"
-date: "2025-01-23T15:04:54"
+date: "2025-01-23"
 author: "robert"
 tags: ["Business","Open Source","WordPress"]
 ---

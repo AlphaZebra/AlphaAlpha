@@ -2,7 +2,7 @@
 title: "More Cursor Programming in WordPress"
 slug: "more-cursor-programming-in-wordpress"
 description: "I just spent about thirty minutes creating a couple of functions. I can’t really say I wrote them; it was almost entirely done by AI. I think it’s a nice…"
-date: "2025-01-31T01:17:18"
+date: "2025-01-31"
 author: "robert"
 tags: ["AI","Build in Public","PHP","WordPress"]
 ---

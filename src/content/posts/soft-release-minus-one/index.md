@@ -2,7 +2,7 @@
 title: "Soft Release Minus One"
 slug: "soft-release-minus-one"
 description: "My original vision fro PZ Blocks was that they would be relatively low cost and that they would require minimal interaction with PeakZebra once you’d…"
-date: "2023-08-24T18:29:22"
+date: "2023-08-24"
 author: "robert"
 tags: ["Build in Public","Business","Programming"]
 ---

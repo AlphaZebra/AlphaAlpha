@@ -1,0 +1,22 @@
+---
+/** The heading block that opens a section: an optional small label above, the heading, optional intro text (slot). */
+interface Props {
+  kicker?: string;          // small uppercase label above the heading
+  title?: string;           // optional: some sections have only the small label
+  size?: 'lg' | 'md';       // md: a smaller, quieter heading
+}
+const { kicker, title, size = 'lg' } = Astro.props;
+---
+<header class:list={['section-header', size]}>
+  {kicker && <p class="kicker">{kicker}</p>}
+  {title && <h2>{title}</h2>}
+  {Astro.slots.has('default') && <div class="intro"><slot /></div>}
+</header>
+
+<style>
+  .section-header { margin-bottom: var(--space-lg); }
+  .kicker { font-size: var(--font-size-sm); font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; opacity: 0.85; margin: 0 0 var(--space-sm); }
+  h2 { margin: 0 0 var(--space-md); }
+  .md h2 { font-size: var(--font-size-lg); color: var(--color-text-muted); }
+  .intro :global(p) { margin: 0; }
+</style>

@@ -2,7 +2,7 @@
 title: "That Opening Keynote at WCUS 2024"
 slug: "that-opening-keynote-at-wcus-2024"
 description: "Ah WordCamp! The event opened on a Thursday and by Friday late afternoon Matt Mullenweg had driven a wedge into the WordPress community that still remains…"
-date: "2025-02-11T21:33:59"
+date: "2025-02-11"
 author: "robert"
 tags: ["Build in Public","Business","Open Source","WordPress"]
 ---

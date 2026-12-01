@@ -2,7 +2,7 @@
 title: "What WordPress Should Be"
 slug: "what-wordpress-should-be"
 description: "As I was writing this, Joost de Valk posted a blog piece that points out three key areas of weakness that confront WordPress and rightly points out that we…"
-date: "2024-12-12T14:33:40"
+date: "2024-12-12"
 author: "robert"
 tags: ["Build in Public","Business","WordPress"]
 ---

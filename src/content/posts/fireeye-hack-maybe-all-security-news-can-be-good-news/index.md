@@ -2,7 +2,7 @@
 title: "FireEye Hack: Maybe All Security News Can Be Good News"
 slug: "fireeye-hack-maybe-all-security-news-can-be-good-news"
 description: "When FireEye announced yesterday that “a nation with top-tier offensive capabilities” had used “novel techniques” to steal an inhouse red-team tool, the…"
-date: "2020-12-10T21:48:56"
+date: "2020-12-10"
 author: "robert"
 tags: ["Marketing"]
 ---

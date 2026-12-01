@@ -2,7 +2,7 @@
 title: "Block-based Forms"
 slug: "block-based-forms"
 description: "Old-style WordPress forms packages do a lot of things, but then again, they really don’t do a lot of things you’d think would be really obvious. One thing…"
-date: "2025-03-06T13:52:05"
+date: "2025-03-06"
 author: "robert"
 tags: ["Blocks","Build in Public","Business","Design","PHP"]
 ---

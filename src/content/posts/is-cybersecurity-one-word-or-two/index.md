@@ -2,7 +2,7 @@
 title: "Is Cybersecurity One Word or Two?"
 slug: "is-cybersecurity-one-word-or-two"
 description: "Is Cybersecurity One Word Or Two? Cyber attacks and cyber attackers figure in mainstream news nearly every day. With this level of exposure, it starts to…"
-date: "2021-12-09T20:59:29"
+date: "2021-12-09"
 author: "robert"
 tags: ["Business","Marketing","SEO"]
 ---

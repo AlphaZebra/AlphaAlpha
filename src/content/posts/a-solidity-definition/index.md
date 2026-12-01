@@ -2,7 +2,7 @@
 title: "A Solidity Definition"
 slug: "a-solidity-definition"
 description: "If you’re keeping an eye on Blockchain, you may have run across mentions of “solidity” as part of discussions of the Ethereum blockchain, and in particular…"
-date: "2021-12-12T04:06:59"
+date: "2021-12-12"
 author: "robert"
 tags: ["JavaScript","Web3"]
 ---

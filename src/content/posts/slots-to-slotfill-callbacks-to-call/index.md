@@ -2,7 +2,7 @@
 title: "Slots to Slotfill, Callbacks to Call"
 slug: "slots-to-slotfill-callbacks-to-call"
 description: "So, one key challenge to tackle is managing changes to individual PeakZebra deployments without creating variants that can’t be merged back together. My…"
-date: "2024-12-09T13:53:04"
+date: "2024-12-09"
 author: "robert"
 tags: ["Build in Public","WordPress","WP DevOps"]
 ---

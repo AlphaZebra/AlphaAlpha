@@ -2,7 +2,7 @@
 title: "Another Side of WordPress SaaS"
 slug: "another-side-of-wordpress-saas"
 description: "One thing about the strategy where you hedge your WordPress bets by offering your wares as a SaaS built on WordPress is that it opens up the question of…"
-date: "2024-12-04T16:06:18"
+date: "2024-12-04"
 author: "robert"
 tags: ["Build in Public","Programming","WordPress"]
 ---

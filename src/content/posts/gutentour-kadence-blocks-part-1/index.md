@@ -2,7 +2,7 @@
 title: "GutenTour: Kadence Blocks, Part 1"
 slug: "gutentour-kadence-blocks-part-1"
 description: "A lot of the third-party activity around blocks these days is centered on putting together sets of blocks, and one of the more widely used sets out there is…"
-date: "2022-12-23T18:03:09"
+date: "2022-12-23"
 author: "robert"
 tags: ["WordPress"]
 ---

@@ -2,7 +2,7 @@
 title: "On WordPress and Static Site GENERATOR THEMES"
 slug: "on-wordpress-and-static-site-generator-themes"
 description: "In WordPress, you can get lots of potential looks and (to some extent) behaviors just by installing a “WordPress Theme” and activating it within the admin…"
-date: "2021-06-10T19:42:44"
+date: "2021-06-10"
 author: "robert"
 tags: ["Programming","Web Stack"]
 ---

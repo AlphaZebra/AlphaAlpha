@@ -2,7 +2,7 @@
 title: "Ebook Marketing in 2022"
 slug: "ebook-marketing-in-2022"
 description: "There’s more than one reason why you might want to write an eBook. You might want to establish yourself as an authority on a subject. You might want to sell…"
-date: "2021-12-04T21:08:06"
+date: "2021-12-04"
 author: "robert"
 tags: ["Marketing"]
 ---

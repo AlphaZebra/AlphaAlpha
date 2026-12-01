@@ -25,8 +25,9 @@ const SiteSchema = z.object({
       logo: image.nullable().optional(),
       columns: z.array(z.object({ heading: z.string(), links: z.array(link) })).default([]),
       copyright: z.string().nullable().optional(),  // defaults to "© <year> <name>"
+      legal: z.array(z.object({ label: z.string(), href: z.string().optional() })).default([]), // beside the copyright line
     })
-    .default({ columns: [] }),
+    .default({ columns: [], legal: [] }),
   social: z
     .object({
       facebook: z.url().nullable().optional(),

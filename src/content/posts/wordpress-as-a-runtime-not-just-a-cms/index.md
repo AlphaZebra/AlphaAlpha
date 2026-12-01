@@ -2,8 +2,8 @@
 title: "WordPress as a Runtime, Not Just a CMS"
 slug: "wordpress-as-a-runtime-not-just-a-cms"
 description: "So, sure: WordPress is a CMS. I think it’s sometimes the answer given as a defense against the cynical question: “What’s WordPress still good for these…"
-date: "2025-07-13T13:33:29"
-updated: "2026-05-17T17:14:21"
+date: "2025-07-13"
+updated: "2026-05-17"
 author: "robert"
 tags: ["Build in Public","No Code","Programming","Web Stack"]
 ---

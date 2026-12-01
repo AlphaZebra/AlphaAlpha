@@ -2,7 +2,7 @@
 title: "Gatsby rolls out functions, “shifts left”"
 slug: "gatsby-rolls-out-functions-shifts-left"
 description: "Gatsby (the company) held a “summer camp” online earlier today and used the occasion to push the new “functions” capability into general availability.…"
-date: "2021-06-08T22:35:58"
+date: "2021-06-08"
 author: "robert"
 tags: ["JavaScript","Web Stack"]
 ---

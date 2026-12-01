@@ -2,7 +2,7 @@
 title: "Headless WordPress and why it matters"
 slug: "headless-wordpress-and-why-it-matters"
 description: "You know there’s headless WordPress, but may not be clear on how you’d make it happen. Or, more importantly, why you’d make it happen. What is headless…"
-date: "2025-01-06T19:33:41"
+date: "2025-01-06"
 author: "robert"
 tags: ["JavaScript","Programming","React","Web Stack","WordPress"]
 ---

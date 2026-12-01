@@ -2,8 +2,8 @@
 title: "Your Site Should Feel Like It Remembers You"
 slug: "your-site-should-feel-like-it-remembers-you"
 description: "Most websites act like goldfish. Every time you return, it’s like the first time. Shortest memory in the natural world (at least according to Ted Lasso).…"
-date: "2025-08-20T18:43:50"
-updated: "2025-10-28T22:00:21"
+date: "2025-08-20"
+updated: "2025-10-28"
 author: "robert"
 tags: ["AI","Creator Economy","Personalization"]
 image: "./blog-block2.png"

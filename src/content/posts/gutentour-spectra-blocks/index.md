@@ -2,7 +2,7 @@
 title: "GutenTour: Spectra Blocks"
 slug: "gutentour-spectra-blocks"
 description: "Let’s check out some more WordPress blocks. Third-party blocks. On our last outing we looked at blocks that work together for a specialized…"
-date: "2022-06-17T16:25:53"
+date: "2022-06-17"
 author: "robert"
 tags: ["WordPress"]
 ---

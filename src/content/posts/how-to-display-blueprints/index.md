@@ -2,7 +2,7 @@
 title: "How to display blueprints"
 slug: "how-to-display-blueprints"
 description: "What PeakZebra offers is more than a theme. Actually it’s a lot more, but the “lot more” actually is varies from one blueprint scenario to the next. And a…"
-date: "2023-10-26T16:03:49"
+date: "2023-10-26"
 author: "robert"
 ---
 

@@ -2,8 +2,8 @@
 title: "Why Substack Costs You More Than You Think (And How to Keep That Money)"
 slug: "why-substack-costs-you-more-than-you-think-and-how-to-keep-that-money"
 description: "If you’re a creator building an audience, platforms like Substack and Patreon may feel like the perfect solution. Yes, there are Substack costs, but they…"
-date: "2025-08-04T19:33:25"
-updated: "2025-10-28T22:13:30"
+date: "2025-08-04"
+updated: "2025-10-28"
 author: "robert"
 tags: ["Business","Creator Economy"]
 image: "./blog-block5.png"

@@ -2,7 +2,7 @@
 title: "A Twin-Star Site Model"
 slug: "a-twin-star-site-model"
 description: "I don’t love the name, but I think the creator economy is a real-enough thing. There are at least a couple million creators on the web, I read somewhere,…"
-date: "2025-01-19T16:12:22"
+date: "2025-01-19"
 author: "robert"
 tags: ["Blocks","Build in Public","Business","Creator Economy"]
 ---

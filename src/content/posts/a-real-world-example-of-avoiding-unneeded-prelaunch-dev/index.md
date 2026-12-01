@@ -2,7 +2,7 @@
 title: "A Real-World Example of Avoiding Unneeded Prelaunch Dev"
 slug: "a-real-world-example-of-avoiding-unneeded-prelaunch-dev"
 description: "You hear a lot of blather about what the “minimal” in Minimal Viable Product means. And YCombinator has made an industry out of reminding people to launch…"
-date: "2024-12-18T14:31:41"
+date: "2024-12-18"
 author: "robert"
 tags: ["Build in Public","Business","WordPress"]
 ---

@@ -2,7 +2,7 @@
 title: "The Creator Business"
 slug: "the-creator-business"
 description: "I think the creator business is probably a little confused about itself, about where the edges of what’s a creator business can be found, but that’s fine.…"
-date: "2025-01-24T22:00:12"
+date: "2025-01-24"
 author: "robert"
 tags: ["Build in Public","Creator Economy","Web Stack","WordPress"]
 ---

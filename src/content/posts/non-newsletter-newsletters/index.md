@@ -2,7 +2,7 @@
 title: "Non-newsletter Newsletters"
 slug: "non-newsletter-newsletters"
 description: "Newsletters That Don’t Really Feel Like Newsletters (and Why They Work) When people talk about newsletters, they often mean a specific thing: a personal…"
-date: "2025-12-20T22:02:55"
+date: "2025-12-20"
 author: "robert"
 tags: ["Creator Economy"]
 image: "./blog5.png"

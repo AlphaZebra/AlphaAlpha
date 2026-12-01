@@ -2,7 +2,7 @@
 title: "Client variation management"
 slug: "client-variation-management"
 description: "A key capability PeakZebra needs to develop moving forward is something that, strangely, doesn’t quite exist in WordPress. The capability: completely manage…"
-date: "2024-12-11T14:38:48"
+date: "2024-12-11"
 author: "robert"
 tags: ["Build in Public","Programming","WordPress","WP DevOps"]
 ---

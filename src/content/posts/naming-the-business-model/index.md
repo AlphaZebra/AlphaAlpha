@@ -2,7 +2,7 @@
 title: "Naming the Business Model"
 slug: "naming-the-business-model"
 description: "First and foremost, PeakZebra is a SaaS offering. It’s the familiar online model, where you pay monthly, except maybe I’ll do what it seems like everyone…"
-date: "2024-12-30T15:41:54"
+date: "2024-12-30"
 author: "robert"
 tags: ["AI","Build in Public","Business"]
 ---

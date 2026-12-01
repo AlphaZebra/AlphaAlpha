@@ -2,7 +2,7 @@
 title: "What it takes just to get the product out the door"
 slug: "what-it-takes-just-to-get-the-product-out-the-door"
 description: "It’s horrifying to think about the number of times I’ve thought (and said out loud) that I was within three weeks of having the first sales of PeakZebra.…"
-date: "2025-06-25T22:03:38"
+date: "2025-06-25"
 author: "robert"
 tags: ["Blocks","Build in Public","Business","React"]
 ---

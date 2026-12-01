@@ -2,7 +2,7 @@
 title: "what is a static site generator?"
 slug: "what-is-a-static-site-generator"
 description: "There are lots of static site generators (SSGs) out there these days, coupled to a lot of different headless content management systems (CMSs), using…"
-date: "2021-06-16T12:48:05"
+date: "2021-06-16"
 author: "robert"
 tags: ["Programming","Web Stack"]
 ---

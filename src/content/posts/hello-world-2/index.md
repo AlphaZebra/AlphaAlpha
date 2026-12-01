@@ -2,7 +2,7 @@
 title: "Hello, world!"
 slug: "hello-world-2"
 description: "What a brilliant thing it was to come up with “hello, world!”, which I think can be attributed to Brian Kernighan. He used the phrase in an example program…"
-date: "2020-10-28T01:10:38"
+date: "2020-10-28"
 author: "robert"
 tags: ["Programming"]
 ---

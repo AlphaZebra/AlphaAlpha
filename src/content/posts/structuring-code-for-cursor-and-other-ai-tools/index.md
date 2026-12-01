@@ -2,7 +2,7 @@
 title: "Structuring Code for Cursor and Other AI Tools"
 slug: "structuring-code-for-cursor-and-other-ai-tools"
 description: "I think this is a post that’s going to evolve over time. That’s partly because I don’t yet–as I’m starting this–understand what I’m talking about. But the…"
-date: "2024-12-20T03:52:00"
+date: "2024-12-20"
 author: "robert"
 tags: ["AI","Programming","WordPress"]
 ---

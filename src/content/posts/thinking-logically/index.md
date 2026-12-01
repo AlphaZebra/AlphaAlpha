@@ -2,7 +2,7 @@
 title: "Thinking Logically"
 slug: "thinking-logically"
 description: "The early hurdles for PeakZebra mostly had to do with getting tables to display in a sweet, full-function way on the front end. My take is that we…"
-date: "2023-09-19T18:53:34"
+date: "2023-09-19"
 author: "robert"
 ---
 

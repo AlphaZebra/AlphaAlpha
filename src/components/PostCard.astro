@@ -1,0 +1,33 @@
+---
+/** A post as a card: image, author and date, title, description and categories. */
+import { Image } from 'astro:assets';
+import { getEntry, type CollectionEntry } from 'astro:content';
+import { formatDate, categorySlug } from '../lib/content';
+
+interface Props { post: CollectionEntry<'posts'> }
+const { post } = Astro.props;
+const { title, description, date, image, imageAlt, tags } = post.data;
+const author = post.data.author ? await getEntry(post.data.author) : undefined;
+const href = `/${post.id}/`;
+---
+<article class="card">
+  {image && <a href={href} tabindex="-1"><Image src={image} alt={imageAlt ?? title} width={720} class="image" /></a>}
+  <p class="meta">{author && <>{author.data.name} · </>}<time datetime={date.toISOString()}>{formatDate(date)}</time></p>
+  <h3 class="title"><a href={href}>{title}</a></h3>
+  {description && <p class="text">{description}</p>}
+  {tags.length > 0 && (
+    <p class="tags">{tags.map((t, i) => <>{i > 0 && ', '}<a href={`/category/${categorySlug(t)}/`}>{t}</a></>)}</p>
+  )}
+</article>
+
+<style>
+  .card { background: var(--color-background); border-radius: var(--radius); padding: var(--space-lg); display: flex; flex-direction: column; }
+  .image { width: 100%; height: 300px; object-fit: cover; border-radius: var(--radius); margin-bottom: var(--space-md); }
+  .meta { color: var(--color-text-muted); font-size: var(--font-size-sm); margin: 0 0 var(--space-sm); }
+  .title { font-size: var(--font-size-lg); font-weight: 600; letter-spacing: normal; line-height: 1.3; margin: 0 0 var(--space-sm); }
+  .title a { text-decoration: none; }
+  .text { font-size: var(--font-size-sm); margin: 0 0 var(--space-md); display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .tags { font-size: var(--font-size-sm); margin: auto 0 0; }
+  .tags a { color: var(--color-primary); text-decoration: none; }
+  .tags a:hover { text-decoration: underline; }
+</style>

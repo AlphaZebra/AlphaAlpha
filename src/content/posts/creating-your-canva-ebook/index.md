@@ -2,7 +2,7 @@
 title: "Creating Your Canva Ebook"
 slug: "creating-your-canva-ebook"
 description: "Let’s talk about Canva, shall we? It’s a brilliant execution of an online service that caters to the world of people (like me, maybe like you, too) who…"
-date: "2021-12-19T16:21:11"
+date: "2021-12-19"
 author: "robert"
 tags: ["Business","Marketing"]
 ---

@@ -2,7 +2,7 @@
 title: "Blockchain in WordPress in 2022"
 slug: "blockchain-in-wordpress-in-2022"
 description: "If you land in certain corners of the Twittersphere, you’ll find yourself surrounded by people who are wildly enthusiastic believers in the power of NFTs…"
-date: "2021-12-02T22:09:36"
+date: "2021-12-02"
 author: "robert"
 tags: ["Web Stack","WordPress"]
 ---

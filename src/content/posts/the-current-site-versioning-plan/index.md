@@ -2,7 +2,7 @@
 title: "The Current Site Versioning Plan"
 slug: "the-current-site-versioning-plan"
 description: "I was thinking about my current plan for keeping track of lots of slightly variant iterations of a baseline WordPress site blueprint, and it hit me. Duh.…"
-date: "2024-12-22T01:25:00"
+date: "2024-12-22"
 author: "robert"
 tags: ["Build in Public","WordPress","WP DevOps"]
 ---

@@ -2,7 +2,7 @@
 title: "embedding javascript in wordpress posts"
 slug: "embedding-javascript-in-wordpress-posts"
 description: "One thing I recently heard for the first time (because I’m not really all that immersed in the current world of WordPress development) is that the Gutenberg…"
-date: "2020-11-05T15:18:28"
+date: "2020-11-05"
 author: "robert"
 tags: ["JavaScript","Programming"]
 ---

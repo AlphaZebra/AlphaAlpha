@@ -2,8 +2,8 @@
 title: "A WordPress Client Dashboard"
 slug: "a-wordpress-client-dashboard"
 description: "Just to be clear right up front, this is not an article about customizing the back-end dashboard that WordPress provides to system administrators. This is…"
-date: "2021-12-15T01:24:48"
-updated: "2026-01-31T13:19:08"
+date: "2021-12-15"
+updated: "2026-01-31"
 author: "robert"
 tags: ["Business","JavaScript","WordPress"]
 ---

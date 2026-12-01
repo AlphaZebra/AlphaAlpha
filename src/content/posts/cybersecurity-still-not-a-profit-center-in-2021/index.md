@@ -2,7 +2,7 @@
 title: "Cybersecurity: Still Not a Profit Center in 2021"
 slug: "cybersecurity-still-not-a-profit-center-in-2021"
 description: "What I haven’t seen yet in the inevitable year-end blog predictions of what will happen in the coming year–and it struck me as odd because it seems like…"
-date: "2020-12-07T22:35:09"
+date: "2020-12-07"
 author: "robert"
 tags: ["Business"]
 ---

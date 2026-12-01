@@ -2,8 +2,8 @@
 title: "Personalization Isn’t “Dear [First Name]”"
 slug: "personalization-isnt-dear-first-name"
 description: "When people talk about personalization in WordPress, they usually mean token replacement: swap in a name, show a member’s profile image, maybe list a user’s…"
-date: "2025-08-23T17:32:00"
-updated: "2025-10-28T21:58:24"
+date: "2025-08-23"
+updated: "2025-10-28"
 author: "robert"
 tags: ["Creator Economy","Personalization"]
 image: "./blog-block3.png"

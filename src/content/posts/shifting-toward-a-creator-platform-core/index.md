@@ -2,8 +2,8 @@
 title: "Shifting Toward a Creator Platform Core"
 slug: "shifting-toward-a-creator-platform-core"
 description: "Over the past couple of months I’ve been neck-deep in PeakZebra’s product work—refining PZForms, testing microsite workflows, and building out the managed…"
-date: "2025-12-13T21:13:11"
-updated: "2026-01-18T22:45:54"
+date: "2025-12-13"
+updated: "2026-01-18"
 author: "robert"
 tags: ["Build in Public","Creator Economy","Web Stack"]
 image: "./blog-block4.png"

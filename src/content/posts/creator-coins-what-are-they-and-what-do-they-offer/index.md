@@ -2,7 +2,7 @@
 title: "Creator Coins: What Are They and What Do They Offer?"
 slug: "creator-coins-what-are-they-and-what-do-they-offer"
 description: "All on my very own I started thinking that a genuinely new angle on book publishing might be offering crypto coins related to the book. Or possibly the…"
-date: "2021-10-14T19:41:27"
+date: "2021-10-14"
 author: "robert"
 tags: ["Business","Web Stack"]
 ---

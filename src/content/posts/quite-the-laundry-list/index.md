@@ -2,7 +2,7 @@
 title: "Quite the laundry list"
 slug: "quite-the-laundry-list"
 description: "As mentioned in previous blogs, the arrival of the WCUS conference was a self-imposed deadline for me to actually launch PeakZebra as a set of app-building…"
-date: "2023-08-29T15:57:55"
+date: "2023-08-29"
 author: "robert"
 tags: ["Build in Public","Business"]
 ---

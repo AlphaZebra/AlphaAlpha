@@ -2,8 +2,8 @@
 title: "3 — Prompting for Routes"
 slug: "3-prompting-for-routes"
 description: "Last week I talked about using a Node.js script to send a prompt to a local model by way of Ollama. The logical next step is to push this a little further…"
-date: "2026-06-11T15:21:55"
-updated: "2026-06-18T21:24:42"
+date: "2026-06-11"
+updated: "2026-06-18"
 author: "robert"
 tags: ["AI","Build in Public","JavaScript"]
 ---

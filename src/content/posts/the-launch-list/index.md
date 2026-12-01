@@ -2,7 +2,7 @@
 title: "The Launch List"
 slug: "the-launch-list"
 description: "I continue to chew through a lot of time making sure that PeakZebra, as a service, works. That it does what it’s supposed to do. But I’ve come to realize…"
-date: "2024-12-06T14:47:15"
+date: "2024-12-06"
 author: "robert"
 tags: ["Build in Public","Business","Programming"]
 ---

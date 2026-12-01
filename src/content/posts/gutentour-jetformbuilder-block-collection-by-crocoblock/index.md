@@ -2,7 +2,7 @@
 title: "GutenTour: JetFormBuilder Block Collection by CrocoBlock"
 slug: "gutentour-jetformbuilder-block-collection-by-crocoblock"
 description: "I’ve headed out on a world tour of Gutenberg blocks. Third-party blocks. There are starting to be quite a few of them out there, sometimes singly, sometimes…"
-date: "2022-05-07T20:31:00"
+date: "2022-05-07"
 author: "robert"
 tags: ["Programming","WordPress"]
 ---

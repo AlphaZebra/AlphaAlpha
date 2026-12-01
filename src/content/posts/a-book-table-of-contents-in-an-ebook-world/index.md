@@ -2,7 +2,7 @@
 title: "A Book Table of Contents in an eBook World"
 slug: "a-book-table-of-contents-in-an-ebook-world"
 description: "If you publish a long-form content piece on the web, you really owe it to your readers to provide navigational help. That seems obvious, but most things…"
-date: "2021-12-07T19:05:33"
+date: "2021-12-07"
 author: "robert"
 tags: ["Business","Marketing","WordPress"]
 ---

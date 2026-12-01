@@ -2,7 +2,7 @@
 title: "Bits, pieces, and components"
 slug: "bits-pieces-and-components"
 description: "I’ve known in the back of my head all along that, while there was a place for the multi-field form blocks I was building to capture things like customer…"
-date: "2023-09-13T02:04:02"
+date: "2023-09-13"
 author: "robert"
 ---
 

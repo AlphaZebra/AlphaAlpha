@@ -2,7 +2,7 @@
 title: "Cybersecurity Content Marketing SEO for Vendors"
 slug: "cybersecurity-content-marketing-seo-for-vendors"
 description: "Summary: Here are the on-page SEO basic steps that will get you more results per ounce of cybersecurity content marketing effort than anything else you…"
-date: "2020-12-08T01:08:20"
+date: "2020-12-08"
 author: "robert"
 tags: ["SEO"]
 ---

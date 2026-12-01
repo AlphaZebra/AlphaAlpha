@@ -2,7 +2,7 @@
 title: "Future URL"
 slug: "future-url"
 description: "One thing I always wished I’d had in my last “real” job (as an editorial director) was a way to link from web content I was currently writing to content I…"
-date: "2021-07-24T19:21:36"
+date: "2021-07-24"
 author: "robert"
 tags: ["Programming","WordPress"]
 ---

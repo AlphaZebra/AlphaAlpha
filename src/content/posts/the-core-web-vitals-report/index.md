@@ -2,7 +2,7 @@
 title: "The Core Web Vitals Report"
 slug: "the-core-web-vitals-report"
 description: "Nobody loves a report more than I do."
-date: "2021-02-09T20:37:14"
+date: "2021-02-09"
 author: "robert"
 tags: ["JavaScript","Programming","Web Stack"]
 ---

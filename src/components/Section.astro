@@ -1,0 +1,32 @@
+---
+/**
+ * A full-width band of the page. Content inside is laid out at page width; Markdown inside it
+ * (in an .mdx page) gets normal paragraph and heading spacing.
+ *
+ *   <Section tone="brand" rounded align="center"> … </Section>
+ */
+interface Props {
+  tone?: 'plain' | 'surface' | 'brand' | 'dark'; // background: page colour, light grey, brand colour, dark
+  rounded?: boolean;                              // rounded corners (the WordPress site's look)
+  align?: 'left' | 'center';
+  id?: string;
+}
+const { tone = 'plain', rounded = false, align = 'left', id } = Astro.props;
+---
+<section class:list={['section', tone, { rounded }, align]} id={id}>
+  <div class="container inner"><slot /></div>
+</section>
+
+<style>
+  .section { padding-block: var(--space-2xl); }
+  .surface { background: var(--color-surface); }
+  .brand { background: var(--color-primary); color: var(--color-on-primary); }
+  .dark { background: var(--color-dark-background); color: var(--color-on-dark); }
+  .rounded { border-radius: var(--radius-section); }
+  .center { text-align: center; }
+  .brand :global(a:not(.button)), .dark :global(a:not(.button)) { color: inherit; }
+  .inner > :global(:first-child) { margin-top: 0; }
+  .inner > :global(:last-child) { margin-bottom: 0; }
+  .inner :global(p) { margin: 0 0 var(--space-md); }
+  .inner :global(h3) { margin: var(--space-lg) 0 var(--space-sm); }
+</style>

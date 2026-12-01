@@ -2,7 +2,7 @@
 title: "6 — The Landingham"
 slug: "building-the-assistant-6-the-landingham"
 description: "I’m shellshocked by the barrage of new developments in AI. This past week it was Fable 5 and then Fable 5 being silently refused to academic researches, and…"
-date: "2026-06-17T18:38:10"
+date: "2026-06-17"
 author: "robert"
 tags: ["AI","Build in Public","Second Brain"]
 ---

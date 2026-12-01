@@ -2,7 +2,7 @@
 title: "Imagining a WordPress Greenfield"
 slug: "imagining-a-wordpress-greenfield"
 description: "Just suppose, just for a moment, that you and I were tasked with creating something every bit as wonderful as the wonderful parts of WordPress, but starting…"
-date: "2025-01-14T14:07:53"
+date: "2025-01-14"
 author: "robert"
 tags: ["Build in Public","Business","JavaScript","Open Source","WordPress"]
 ---

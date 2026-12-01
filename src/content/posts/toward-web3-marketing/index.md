@@ -2,8 +2,8 @@
 title: "Toward web3 Marketing"
 slug: "toward-web3-marketing"
 description: "Supposing you are a startup in the blockchain space… How can you do a genuine web3 thing around your presence and your marketing? What does it mean to…"
-date: "2021-12-17T01:49:14"
-updated: "2026-05-17T17:13:50"
+date: "2021-12-17"
+updated: "2026-05-17"
 author: "robert"
 tags: ["Business","Marketing","Web3"]
 ---

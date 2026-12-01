@@ -2,7 +2,7 @@
 title: "GatsbyConf 2021 brings new 3.0 version and new images"
 slug: "gatsbyconf-2021-brings-new-3-0-version-and-new-images"
 description: "Latest revision: March 4, 2021 The online virtual GatsbyConf, which kicked off today, announced at least six significant updates, including a 3.0 release of…"
-date: "2021-03-03T16:10:53"
+date: "2021-03-03"
 author: "robert"
 tags: ["JavaScript","Web Stack"]
 ---

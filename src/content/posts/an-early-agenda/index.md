@@ -2,7 +2,7 @@
 title: "An early agenda"
 slug: "an-early-agenda"
 description: "The past two years I’ve operated from the web site over at EmergingTechInsight.com. That was the web domain I hastily grabbed as I was exiting an editorial…"
-date: "2020-10-28T12:57:13"
+date: "2020-10-28"
 author: "robert"
 tags: ["Business"]
 image: "./colorfield-samples.png"

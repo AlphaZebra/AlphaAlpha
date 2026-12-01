@@ -2,7 +2,7 @@
 title: "The WordPress Version Control Divide"
 slug: "the-wordpress-version-control-divide"
 description: "I was checking out a podcast video by Brian Coords when I hit upon an exchange that both outlined the difference between a developer/workflow-based approach…"
-date: "2024-12-06T12:32:38"
+date: "2024-12-06"
 author: "robert"
 tags: ["Programming","WordPress","WP DevOps"]
 ---

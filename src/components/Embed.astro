@@ -1,0 +1,18 @@
+---
+/** Embedded content from another service (a signup form, video, slides…), loaded lazily. */
+interface Props {
+  src: string;
+  title: string;      // describes the embed for screen readers
+  width?: number;     // maximum width in px
+  height?: number;
+}
+const { src, title, width = 480, height = 320 } = Astro.props;
+---
+<div class="embed">
+  <iframe src={src} title={title} width={width} height={height} loading="lazy" frameborder="0" scrolling="no"></iframe>
+</div>
+
+<style>
+  .embed { display: flex; justify-content: center; margin: var(--space-xl) 0; }
+  iframe { max-width: 100%; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-background); }
+</style>

@@ -1,24 +1,16 @@
 ---
-/** Home page: the content of pages/home.md, then the latest posts. */
+/**
+ * Home page: renders src/content/pages/home/index.mdx, which lays out its own full-width
+ * sections with components (Section, Hero, LatestPosts…), so no page container or Prose wrapper.
+ * The page's <h1> is the Hero headline.
+ */
 import { getEntry, render } from 'astro:content';
-import PageLayout from '../layouts/PageLayout.astro';
-import Button from '../components/Button.astro';
-import { getPosts, formatDate } from '../lib/content';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
 const home = await getEntry('pages', 'home');
-if (!home) throw new Error('src/content/pages/home.md is missing');
+if (!home) throw new Error('src/content/pages/home/index.mdx is missing');
 const { Content } = await render(home);
-const latest = (await getPosts()).slice(0, 3);
 ---
-<PageLayout page={home}>
+<BaseLayout description={home.data.description}>
   <Content />
-  {latest.length > 0 && (
-    <section>
-      <h2>Latest posts</h2>
-      <ul>
-        {latest.map((p) => <li><a href={`/${p.id}/`}>{p.data.title}</a> <small>{formatDate(p.data.date)}</small></li>)}
-      </ul>
-      <Button href="/blog/" variant="outline">All posts</Button>
-    </section>
-  )}
-</PageLayout>
+</BaseLayout>

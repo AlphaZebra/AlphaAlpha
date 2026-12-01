@@ -2,7 +2,7 @@
 title: "Two upcoming app templates"
 slug: "two-upcoming-app-templates"
 description: "At roughly a week into my September “sprint,” the contents of the next update are becoming clearer, so I thought I’d share some details. First, there will…"
-date: "2023-09-08T14:20:43"
+date: "2023-09-08"
 author: "robert"
 ---
 

@@ -2,7 +2,7 @@
 title: "kebab case"
 slug: "kebab-case"
 description: "It’s a minor thing, but somehow I never until just today knew that when you name variables using hyphens between words, like some-variable or…"
-date: "2020-11-10T20:19:06"
+date: "2020-11-10"
 author: "robert"
 tags: ["Programming"]
 ---

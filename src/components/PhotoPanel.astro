@@ -1,0 +1,32 @@
+---
+/** A dark panel with a large photo filling it and a text card over one side. Markdown inside the card. */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  focus?: string;        // CSS object-position for the photo, e.g. "94% 56%" to keep the subject in view
+}
+const { image, alt, focus = 'center' } = Astro.props;
+---
+<section class="panel">
+  <Image src={image} alt={alt} class="photo" widths={[800, 1400, 2000]} sizes="100vw" />
+  <div class="container inner">
+    <div class="card"><slot /></div>
+  </div>
+</section>
+
+<style define:vars={{ focus }}>
+  .panel { position: relative; background: var(--color-dark-background); color: var(--color-on-dark); min-height: 750px; display: flex; align-items: center; padding-block: var(--space-2xl); overflow: hidden; }
+  .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus); }
+  .inner { position: relative; width: 100%; }
+  .card { max-width: 36rem; background: var(--color-dark-background); border-radius: var(--radius); padding: var(--space-lg); }
+  .card :global(h2) { font-size: var(--font-size-lg); margin: 0 0 var(--space-md); }
+  .card :global(p) { font-size: var(--font-size-sm); margin: 0 0 var(--space-md); }
+  .card :global(p:last-child) { margin-bottom: 0; }
+  @media (max-width: 48rem) {
+    .panel { flex-direction: column; min-height: 0; padding-block: 0 var(--space-xl); }
+    .photo { position: static; height: 320px; }
+  }
+</style>

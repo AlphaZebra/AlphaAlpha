@@ -2,8 +2,8 @@
 title: "5 — How to Remember"
 slug: "building-the-assistant-5-how-to-remember"
 description: "The Tin Man was wrong. He needed a memory to go along with his brain. Researchers in the AI space are giving a lot of attention these days to memory and…"
-date: "2026-06-10T07:25:00"
-updated: "2026-06-17T18:54:32"
+date: "2026-06-10"
+updated: "2026-06-17"
 author: "robert"
 tags: ["Context","Memory"]
 ---

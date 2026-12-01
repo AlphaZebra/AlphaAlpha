@@ -2,7 +2,7 @@
 title: "WordPress Features: What’s Worth Stealing?"
 slug: "wordpress-features-worth-stealing"
 description: "WordPress Capabilities that JAMstack Really Should Steal The precursor of WordPress was called Cafelog, and there’s a sort of architectural fragment left…"
-date: "2020-12-22T01:48:58"
+date: "2020-12-22"
 author: "robert"
 tags: ["Programming"]
 ---

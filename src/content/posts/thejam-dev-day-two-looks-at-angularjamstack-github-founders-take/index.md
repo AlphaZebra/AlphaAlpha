@@ -2,7 +2,7 @@
 title: "TheJam.dev Day Two: Looks at Angular+Jamstack, Github Founder’s Take"
 slug: "thejam-dev-day-two-looks-at-angularjamstack-github-founders-take"
 description: "Key among the events at the second day of the Jam.Dev online event was the concluding “fireside chat” with RedwoodJS creator and Github founder Tom…"
-date: "2021-01-29T23:11:34"
+date: "2021-01-29"
 author: "robert"
 tags: ["JavaScript","Web Stack"]
 ---

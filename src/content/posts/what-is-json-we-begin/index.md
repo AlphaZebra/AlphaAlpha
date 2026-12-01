@@ -2,7 +2,7 @@
 title: "What is json, we begin"
 slug: "what-is-json-we-begin"
 description: "In the first epoch of my professional life, we scraped along without JSON files. So, while I knew that package.json was a file that kept cropping up in…"
-date: "2020-10-30T22:42:45"
+date: "2020-10-30"
 author: "robert"
 tags: ["JavaScript"]
 image: "./letterlist2.png"

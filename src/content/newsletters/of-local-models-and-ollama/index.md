@@ -2,8 +2,8 @@
 title: "2 — Of Local Models and Ollama"
 slug: "of-local-models-and-ollama"
 description: "Hey, I’m Robert. I’m a developer, a recovering editorial director, and guy figuring out how to build a chief of staff to run all sorts of aspects of his…"
-date: "2026-06-11T15:19:54"
-updated: "2026-06-18T21:21:05"
+date: "2026-06-11"
+updated: "2026-06-18"
 author: "robert"
 tags: ["AI","Local LLMs"]
 ---

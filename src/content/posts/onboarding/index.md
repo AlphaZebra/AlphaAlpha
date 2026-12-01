@@ -2,7 +2,7 @@
 title: "Onboarding"
 slug: "onboarding"
 description: "I’m banging away on what I guess you could call the second sprint of PeakZebra blocks (except that it’s just me, so it’s a pretty thin scrum), but it’s hard…"
-date: "2023-09-02T13:37:05"
+date: "2023-09-02"
 author: "robert"
 tags: ["Programming","WordPress"]
 ---

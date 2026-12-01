@@ -2,7 +2,7 @@
 title: "Adjustments in Thinking"
 slug: "adjustments-in-thinking"
 description: "It occurred to me that I was writing lots of blog posts and posting links to the posts on Bluesky and X. And there were even a couple of good souls clicking…"
-date: "2024-11-26T19:07:06"
+date: "2024-11-26"
 author: "robert"
 tags: ["Build in Public","Business"]
 ---

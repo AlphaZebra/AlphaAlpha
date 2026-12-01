@@ -1,0 +1,112 @@
+---
+title: "Home"
+slug: "home"
+hideTitle: true
+---
+import Section from '../../../components/Section.astro';
+import SectionHeader from '../../../components/SectionHeader.astro';
+import Hero from '../../../components/Hero.astro';
+import FeatureCards from '../../../components/FeatureCards.astro';
+import PullQuote from '../../../components/PullQuote.astro';
+import LatestPosts from '../../../components/LatestPosts.astro';
+import PhotoPanel from '../../../components/PhotoPanel.astro';
+import Placeholder from '../../../components/Placeholder.astro';
+import Embed from '../../../components/Embed.astro';
+import Button from '../../../components/Button.astro';
+import heroBackground from './hero-phone-background.webp';
+import robertPhoto from './robert-smaller-1000-x-400-px.png';
+
+<Section>
+<SectionHeader kicker="AI that remembers your work" title="MemPress" />
+
+MemPress keeps a self-organizing memory store of your work. Start a new conversation and it already knows what you were working on and what’s changed since. You stay in charge of that memory — if a project takes a real pivot and an old note no longer fits, you can edit it directly, the same way you’d edit any document. Nothing gets silently overwritten behind your back.
+
+**Who It’s For**<br />
+Right now: people who write. Bloggers, newsletter writers — anyone with an archive of their own thinking who’s tired of an AI that isn’t aware of it.
+
+**Where Things Stand**<br />
+Mempress is early. It’s a working product, not a demo — but it’s still small, and I’m looking for a handful of people to actually use it and tell me what works well and what’s in need of fixing. If that’s you:
+
+<Placeholder label="Booking calendar" note="“PeakZebra fit discussion” (30 minutes), booked through Simply Schedule Appointments on the WordPress site." />
+</Section>
+
+<Section>
+<SectionHeader kicker="The newsletter" title="Building the Assistant" />
+
+My field notes capture the process in real time; the newsletter is where I synthesize what’s actually working as well as what I’ve learned. It will come as no surprise that I write it using MemPress.
+
+### From the latest issue:
+
+<PullQuote>
+If you really want a real assistant that helps you with real-life work, you need a functional memory component. The work I’ve been doing on that in the MemPress project has dominated the past several issues.
+
+But of course an assistant also needs to actually do things, and for that it’s going to need to run some automations outside its own system environment. This issue, you’ll be shocked to learn, focuses on that.
+</PullQuote>
+
+<Button href="/newsletters/">Read the full issue</Button>
+
+<Embed src="https://robertrichardson.substack.com/embed" title="Subscribe to the PeakZebra newsletter on Substack" />
+</Section>
+
+<Section tone="brand" rounded>
+## What I’m working on now…
+
+### Local AI Workflows
+Testing practical local-model setups on small hardware, including routing between local and frontier models based on task complexity.
+
+### Creator Metrics Aggregation
+Building a unified dashboard for newsletter, website, and social metrics across fragmented platforms.
+
+### AI-Assisted Publishing Systems
+Exploring workflows that turn notes, transcripts, and research into durable long-form publishing pipelines.
+
+### Operational Automation
+Building lightweight systems that reduce repetitive administrative and organizational work without overcomplicating the stack.
+
+### WordPress + AI Experiments
+Testing ways AI can assist with structured publishing, editing, and site operations inside WordPress.ng it.
+</Section>
+
+<Section tone="surface">
+<LatestPosts title="Field Notes" intro="Details, downloads, configurations." count={2} linkLabel="View All Posts" />
+</Section>
+
+<Hero
+  title={"Building practical AI systems\nunder real constraints"}
+  text="PeakZebra is where I document and build AI-assisted systems for creators, independent businesses, and small teams— especially systems focused on ownership, privacy, autonomy, and operational sanity."
+  primary={{ label: 'Start here', href: '/start/' }}
+  secondary={{ label: 'Read the newsletter', href: '/newsletters/' }}
+  image={heroBackground}
+/>
+
+<Section tone="surface">
+<SectionHeader title="Here’s the question that interests me:" size="md" />
+
+How does a real person use AI to make work, communication, organization, publishing, and decision-making materially better — without becoming dependent on fragile systems or losing control of their own data and workflows?
+
+That’s what this site explores.
+
+<FeatureCards items={[
+  { icon: '✴', title: 'Local and Private AI', text: 'Running useful models on hardware you control.' },
+  { icon: '✴', title: 'Operational Systems', text: 'Reducing friction, cognitive overhead, and repetitive work.' },
+  { icon: '✴', title: 'Human-in-the-loop automation', text: 'AI (and simpler tools) where it helps. Human judgment where it matters.' },
+]} />
+</Section>
+
+<Section tone="brand" rounded align="center">
+<SectionHeader kicker="Consulting engagements" />
+
+<Button href="/booking/">Request a call</Button>
+
+*I occasionally work with small businesses, creators, and operators who want help building calmer, more durable AI-assisted workflows and systems.*
+</Section>
+
+<PhotoPanel image={robertPhoto} alt="Robert Richardson" focus="94% 56%">
+## About Robert and PeakZebra
+
+Robert Richardson, the founding zebra, started his career with a ten-year stint as a systems-level programmer in the C language. He has been involved in high-level content creation since the 1990’s. He wrote features for technology publications such as *Byte* and *Network Magazine*. He was first Editorial Director and later Director of the Computer Security Institute. There, he ran two million-dollar annual conferences each year and gave keynote addresses at events on three continents.
+
+He served as Editorial Director at the Black Hat computer security conference, then as Editorial Director for security publications at TechTarget, a top-200 web domain destination and a business built on SEO strategy.
+
+Robert left TechTarget to begin work on what has over the years evolved into PeakZebra.
+</PhotoPanel>

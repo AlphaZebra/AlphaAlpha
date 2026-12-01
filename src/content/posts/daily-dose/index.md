@@ -2,7 +2,7 @@
 title: "Daily Dose?"
 slug: "daily-dose"
 description: "It occurred to me that I’m so bad at thinking up witty little bits to post on Bluesky that I’d probably do better writing a five-hundred-word piece…"
-date: "2024-11-24T20:30:22"
+date: "2024-11-24"
 author: "robert"
 tags: ["Build in Public","Business","WordPress"]
 ---

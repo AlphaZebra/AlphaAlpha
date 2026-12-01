@@ -2,7 +2,7 @@
 title: "The Myth of Industry Segmentation in WordPress Design"
 slug: "the-myth-of-industry-segmentation-in-wordpress-design"
 description: "A common mistake: designing your WordPress experience based on someone’s job title, company size, or industry. It feels intuitive—but it’s often misleading.…"
-date: "2026-02-24T14:21:55"
+date: "2026-02-24"
 author: "robert"
 ---
 

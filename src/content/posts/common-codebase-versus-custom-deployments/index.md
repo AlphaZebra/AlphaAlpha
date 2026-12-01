@@ -2,7 +2,7 @@
 title: "Common Codebase Versus Custom Deployments"
 slug: "common-codebase-versus-custom-deployments"
 description: "These days I’m spending a lot of my time making sure the PeakZebra product works. But it’s clear to me that quite possibly the biggest challenge I have…"
-date: "2024-12-03T16:47:38"
+date: "2024-12-03"
 author: "robert"
 tags: ["Build in Public","Programming","WordPress"]
 ---

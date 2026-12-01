@@ -2,8 +2,8 @@
 title: "An Initial Prompt for the Project"
 slug: "an-initial-prompt-for-the-project"
 description: "You are helping me design and build a [[personal AI operating system]] and a public-facing media project documenting it. Context: I am building a…"
-date: "2026-06-17T19:22:01"
-updated: "2026-06-19T20:22:01"
+date: "2026-06-17"
+updated: "2026-06-19"
 author: "robert"
 tags: ["AI","Build in Public","Second Brain"]
 image: "./blogx.png"

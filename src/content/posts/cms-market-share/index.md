@@ -2,7 +2,7 @@
 title: "CMS Market Share"
 slug: "cms-market-share"
 description: "To hear some people talk, you’d think WordPress was in some danger of being rapidly overtaken by JAMstack alternatives (though it’s not entirely clear that…"
-date: "2021-01-10T23:31:41"
+date: "2021-01-10"
 author: "robert"
 tags: ["Web Stack"]
 ---

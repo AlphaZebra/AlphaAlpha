@@ -2,8 +2,8 @@
 title: "Classifier Prompt (Issue 2)"
 slug: "classifier-prompt-issue-2"
 description: "You are a request classifier for a local-first AI router. Your job is to classify the user’s incoming request into exactly one of three categories: 1.…"
-date: "2026-06-18T21:19:52"
-updated: "2026-06-19T20:22:42"
+date: "2026-06-18"
+updated: "2026-06-19"
 author: "robert"
 image: "./blogy.png"
 ---

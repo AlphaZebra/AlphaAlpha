@@ -2,7 +2,7 @@
 title: "Wordcamp Phoenix Slides"
 slug: "wordcamp-phoenix-slides"
 description: "Here are the slides from my presentation at WCPHX, Using Blocks to Build Applications. Note that most of the presentation was a live demo. I’ve included the…"
-date: "2023-03-24T14:42:18"
+date: "2023-03-24"
 author: "robert"
 tags: ["Programming","WordPress"]
 ---

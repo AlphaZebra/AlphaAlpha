@@ -2,7 +2,7 @@
 title: "A theme is a set of patterns"
 slug: "a-theme-is-a-set-of-patterns"
 description: "This is my truth for 2026, I think. Maybe the strongest aspect of WordPress in this moment is the ability to group blocks together into patterns that can be…"
-date: "2026-02-13T22:02:28"
+date: "2026-02-13"
 author: "robert"
 tags: ["Blocks","Design","Patterns"]
 image: "./blog10.png"

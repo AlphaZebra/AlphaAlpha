@@ -2,8 +2,8 @@
 title: "1 — Projects and Smoke"
 slug: "projects-and-smoke"
 description: "May 14, 2026 I’ve got some serious misgivings about AI, think climate change is going to be worse than even the scientists expect, and am not ready to rule…"
-date: "2026-05-17T18:17:50"
-updated: "2026-06-17T18:52:43"
+date: "2026-05-17"
+updated: "2026-06-17"
 author: "robert"
 ---
 

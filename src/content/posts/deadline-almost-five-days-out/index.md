@@ -2,7 +2,7 @@
 title: "Deadline almost, five days out"
 slug: "deadline-almost-five-days-out"
 description: "I’ve been working on PZ blocks for a good long while now, but sometime early in the summer I realized I needed a deadline. Or, to be perfectly honest, it…"
-date: "2023-08-19T20:04:00"
+date: "2023-08-19"
 author: "robert"
 tags: ["Build in Public"]
 ---

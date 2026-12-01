@@ -2,7 +2,7 @@
 title: "The Limits of Open Source Software"
 slug: "the-limits-of-open-source-software"
 description: "Nothing has foregrounded the fundamental bargain of open source like the past couple months of WordPress drama. I’m not here to talk about that in…"
-date: "2024-11-30T16:14:14"
+date: "2024-11-30"
 author: "robert"
 tags: ["Business","WordPress"]
 ---

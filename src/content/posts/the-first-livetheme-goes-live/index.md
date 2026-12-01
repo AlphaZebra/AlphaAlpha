@@ -2,7 +2,7 @@
 title: "The first LiveTheme goes live"
 slug: "the-first-livetheme-goes-live"
 description: "I’ve gone back and forth a ridiculous number of times about what, exactly, PeakZebra should be. What was the offer? What was PeakZebra going to sell and how…"
-date: "2023-10-17T20:10:58"
+date: "2023-10-17"
 author: "robert"
 ---
 

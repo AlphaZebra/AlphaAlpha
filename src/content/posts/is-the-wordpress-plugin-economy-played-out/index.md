@@ -2,7 +2,7 @@
 title: "Is the WordPress Plugin Economy Played Out?"
 slug: "is-the-wordpress-plugin-economy-played-out"
 description: "People have made some very impressive business successes by offering non-free plugins and plugins that are extensions to other plugins that are big enough…"
-date: "2024-12-26T15:30:11"
+date: "2024-12-26"
 author: "robert"
 tags: ["Business","WordPress"]
 ---

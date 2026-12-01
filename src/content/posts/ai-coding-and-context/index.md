@@ -2,7 +2,7 @@
 title: "AI Coding and Context"
 slug: "ai-coding-and-context"
 description: "It’s clear that the way to get code “as if you’d coded it yourself” is to include your coding in the context that your LLM is using. Cursor, which I’ve been…"
-date: "2024-12-14T02:58:00"
+date: "2024-12-14"
 author: "robert"
 tags: ["AI","Build in Public","JavaScript","Programming","WordPress","WP DevOps"]
 ---

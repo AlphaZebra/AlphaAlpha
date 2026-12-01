@@ -2,7 +2,7 @@
 title: "It’s Raining Headless CMS Systems"
 slug: "its-raining-headless-cms-systems"
 description: "There are two competing dynamics in the world of JAMstack. First, there’s the idea that JAMstack is the approach of choice for creating lots of different…"
-date: "2021-01-13T18:01:02"
+date: "2021-01-13"
 author: "robert"
 tags: ["Web Stack"]
 ---

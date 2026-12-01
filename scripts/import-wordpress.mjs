@@ -197,8 +197,9 @@ for (const [type, collection] of [['posts', 'posts'], ['newsletter', 'newsletter
     const tags = (p.categories ?? []).map((id) => cats.get(id)).filter((n) => n && n !== 'Uncategorized');
     await convert(p, collection, slug, {
       description: description(p.excerpt.rendered),
-      date: p.date,
-      updated: p.modified.slice(0, 10) !== p.date.slice(0, 10) ? p.modified : undefined,
+      // calendar day only: WordPress times carry no time zone, and a full timestamp shifts the day
+      date: p.date.slice(0, 10),
+      updated: p.modified.slice(0, 10) !== p.date.slice(0, 10) ? p.modified.slice(0, 10) : undefined,
       author: authorOf(p.author),
       tags,
     });

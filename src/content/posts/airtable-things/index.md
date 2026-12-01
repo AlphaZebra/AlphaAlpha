@@ -2,7 +2,7 @@
 title: "Airtable things"
 slug: "airtable-things"
 description: "Since the stuff I’m building these days has similarities to some of the things Airtable does, I figured why not build a version of the request queue I’ve…"
-date: "2025-02-04T19:56:07"
+date: "2025-02-04"
 author: "robert"
 tags: ["Build in Public","Business","No Code","Programming"]
 ---

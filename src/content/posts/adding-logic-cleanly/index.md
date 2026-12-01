@@ -2,7 +2,7 @@
 title: "Adding Logic Cleanly"
 slug: "adding-logic-cleanly"
 description: "With the WordPress block editor, you get a reasonably good editor for managing the pieces that make up a typical web page. And that can include things like…"
-date: "2024-11-29T16:11:45"
+date: "2024-11-29"
 author: "robert"
 tags: ["Blocks","Build in Public","Programming","WordPress"]
 ---

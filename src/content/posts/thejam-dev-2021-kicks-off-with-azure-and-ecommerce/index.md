@@ -2,7 +2,7 @@
 title: "TheJam.dev 2021 kicks off with azure and ecommerce"
 slug: "thejam-dev-2021-kicks-off-with-azure-and-ecommerce"
 description: "Today was the first day of a two-day Jam.Dev event online. The event had a lot to offer people who are presently trying to sort out the lay of the land in…"
-date: "2021-01-28T22:28:03"
+date: "2021-01-28"
 author: "robert"
 tags: ["JavaScript","Programming","Web Stack"]
 ---

@@ -2,8 +2,8 @@
 title: "4 — A Stream of Notes, Rationalized"
 slug: "4-a-stream-of-notes-rationalized"
 description: "Last week I said it was time to figure out what kinds of automated tasks it actually made sense to have an AI agent do for you. Thinking about this kind of…"
-date: "2026-06-11T15:22:41"
-updated: "2026-06-18T21:27:05"
+date: "2026-06-11"
+updated: "2026-06-18"
 author: "robert"
 tags: ["AI","Build in Public","No Code","Second Brain"]
 ---

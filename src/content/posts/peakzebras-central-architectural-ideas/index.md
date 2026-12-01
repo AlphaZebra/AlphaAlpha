@@ -2,7 +2,7 @@
 title: "PeakZebra’s central architectural ideas"
 slug: "peakzebras-central-architectural-ideas"
 description: "While your first encounter with PeakZebra may catch you a little off guard, especially if you’re coming from a WordPress background, the ideas behind it are…"
-date: "2024-11-23T14:59:39"
+date: "2024-11-23"
 author: "robert"
 tags: ["Build in Public","Business","WordPress"]
 ---

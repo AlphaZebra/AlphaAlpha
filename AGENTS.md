@@ -49,7 +49,14 @@ conventions below, and if a request doesn't fit them, say so rather than working
 
 ## Components
 
-- Start from the components that exist: `Header`, `Footer`, `Button`, `Prose`, `ContactDetails`.
+- Start from the components that exist:
+  - Site frame: `Header`, `Footer`, `Prose`, `Button`, `ContactDetails`
+  - Page sections (for `.mdx` pages): `Section` (full-width band: `tone` plain/surface/brand/dark,
+    `rounded`, `align`), `SectionHeader` (small label + heading), `Hero`, `FeatureCards`,
+    `PullQuote`, `LatestPosts` / `PostCard`, `PhotoPanel`, `Embed`
+  - `Placeholder` marks a WordPress feature not yet rebuilt (forms, booking); keep it visible
+- A page with a designed layout is an `.mdx` file that imports these components and puts its
+  text between them as Markdown (see `src/content/pages/home/index.mdx`).
 - Phone, email and address are always read from `site.json`, never typed into a page.
 - A new kind of section (testimonials, service grid, gallery…) becomes a new component in
   `src/components/` with typed `Props`, not markup repeated across pages.

@@ -2,7 +2,7 @@
 title: "Headless CMS Options: ContentStack"
 slug: "headless-cms-options-contentstack"
 description: "I got a chance to look at another one of the major headless CMS (hCMS—the ‘h’ is decapitated) contenders, namely ContentStack. In a world where it’s hard to…"
-date: "2021-03-04T23:14:58"
+date: "2021-03-04"
 author: "robert"
 tags: ["Business","Web Stack"]
 ---

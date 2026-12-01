@@ -2,7 +2,7 @@
 title: "Basecamp HEY: Why’d You Have to Change Everything?"
 slug: "basecamp-hey-whyd-you-have-to-change-everything"
 description: "Hey is a mail service you may have heard of. It’s been one of the trendy new things on the internet this year and it’s intriguing because it so solidly…"
-date: "2020-12-10T01:59:04"
+date: "2020-12-10"
 author: "robert"
 tags: ["Business"]
 ---

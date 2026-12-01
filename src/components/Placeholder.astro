@@ -1,0 +1,21 @@
+---
+/**
+ * Marks a dynamic feature from the WordPress site that hasn't been rebuilt yet (a form, booking
+ * calendar, member area…). Visible on purpose, so nobody mistakes the gap for finished work.
+ */
+interface Props {
+  label: string;     // what goes here, e.g. "Booking calendar"
+  note?: string;     // what it was on the WordPress site
+}
+const { label, note } = Astro.props;
+---
+<div class="placeholder" role="note">
+  <p class="label">{label}: coming soon</p>
+  {note && <p class="note">{note}</p>}
+</div>
+
+<style>
+  .placeholder { border: 2px dashed var(--color-border); border-radius: var(--radius); padding: var(--space-lg); margin: var(--space-lg) 0; text-align: center; color: var(--color-text-muted); }
+  .label { font-weight: 600; margin: 0; }
+  .note { font-size: var(--font-size-sm); margin: var(--space-xs) 0 0; }
+</style>

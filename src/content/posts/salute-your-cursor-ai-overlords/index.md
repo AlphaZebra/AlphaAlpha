@@ -2,7 +2,7 @@
 title: "Salute Your Cursor AI Overlords"
 slug: "salute-your-cursor-ai-overlords"
 description: "I’m not sure yet, but I’m pretty close to sure that AI can’t do anything genuinely complicated when it comes to writing code. Or, more accurately, it’s…"
-date: "2024-12-12T13:30:36"
+date: "2024-12-12"
 author: "robert"
 tags: ["AI","Build in Public","Programming","WordPress","WP DevOps"]
 ---

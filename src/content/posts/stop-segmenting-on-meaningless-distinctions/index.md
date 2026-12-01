@@ -2,7 +2,7 @@
 title: "Stop Segmenting on Meaningless Distinctions"
 slug: "stop-segmenting-on-meaningless-distinctions"
 description: "Most segmentation strategies go wrong before they even start. They sort prospects into neat little boxes based on company size, industry, or job…"
-date: "2025-07-11T23:38:40"
+date: "2025-07-11"
 author: "robert"
 tags: ["Business","Marketing"]
 ---

@@ -2,7 +2,7 @@
 title: "A play.js detour"
 slug: "a-play-js-detour"
 description: "Even in this age of contagion, I had a situation where it really made sense to fly out on a morning and back that evening. I decided to take the iPad…"
-date: "2020-10-29T21:53:41"
+date: "2020-10-29"
 author: "robert"
 tags: ["Programming"]
 ---

@@ -2,7 +2,7 @@
 title: "Creating a Block with Cursor AI"
 slug: "creating-a-block-with-cursor-ai"
 description: "I’ve been trying to figure out what the best approach to getting the most productivity out of AI-assisted coding in Cursor. Some things work jaw-droppingly…"
-date: "2025-01-04T17:04:02"
+date: "2025-01-04"
 author: "robert"
 tags: ["AI","Blocks","Build in Public","WordPress","WP DevOps"]
 ---

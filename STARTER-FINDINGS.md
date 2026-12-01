@@ -24,6 +24,16 @@ into the starter.
 10. **Category archives with WordPress slugs kept** (`src/data/categories.json`, `/category/<slug>/`), for URL parity. Category names alone don't reproduce WordPress slugs (PeakZebra's "PZP" is `peakzebra-project`).
 11. **One folder per entry** (`posts/<slug>/index.md` with images beside it). The importer needs this; the starter's samples are flat files. Pick one convention.
 
+## Components built for PeakZebra (starter candidates)
+
+Built as general building blocks; each joins the starter once it turns up on about three sites.
+
+12. **`Section`** (full-width band with tone, rounded corners, alignment) and **`SectionHeader`** (small label + heading). Almost certainly universal: block themes and page builders both build pages from sections.
+13. **`Hero`** (headline, text, button, secondary link, gradient over a background image; gradient from `--gradient-hero`).
+14. **`FeatureCards`**, **`PullQuote`**, **`PostCard` / `LatestPosts`**, **`PhotoPanel`** (photo with a text card over it), **`Embed`** (third-party iframe).
+15. **`Placeholder`** for dynamic features not yet rebuilt. Useful on every migration.
+16. **Designed pages as MDX with components**, rendered without the page container (the home page). New tokens this needed: `--color-dark-background`, `--color-on-dark`, `--gradient-hero`, `--radius-section`.
+
 ## Hosting
 
-12. **Redirects for dropped URLs.** PeakZebra drops 19 WordPress URLs (membership pages, login, demo pages, `sample-page`) plus `/category/uncategorized/` and `/author/robert/`. Needs a convention for where redirects live (Astro `redirects` or the host's `_redirects` file).
+17. **Redirects for dropped URLs.** PeakZebra drops 19 WordPress URLs (membership pages, login, demo pages, `sample-page`) plus `/category/uncategorized/` and `/author/robert/`. Needs a convention for where redirects live (Astro `redirects` or the host's `_redirects` file).
