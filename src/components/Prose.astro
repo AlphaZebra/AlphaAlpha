@@ -1,13 +1,16 @@
 ---
-/** Wraps rendered Markdown so headings, lists, quotes and images get consistent spacing. */
+/** Wraps rendered Markdown so headings, lists, quotes and images get consistent spacing. `center` centres the column. */
+interface Props { center?: boolean }
+const { center = false } = Astro.props;
 ---
-<div class="prose"><slot /></div>
+<div class:list={['prose', { center }]}><slot /></div>
 
 <style>
   .prose { max-width: var(--width-prose); }
+  .center { margin-inline: auto; }
   .prose :global(> :first-child) { margin-top: 0; }
-  .prose :global(p), .prose :global(ul), .prose :global(ol) { margin: 0 0 var(--space-md); }
-  .prose :global(li) { margin-bottom: var(--space-xs); }
+  .prose :global(p), .prose :global(ul), .prose :global(ol) { margin: 0 0 var(--space-lg); }
+  .prose :global(li) { margin-bottom: var(--space-sm); }
   .prose :global(blockquote) {
     margin: var(--space-lg) 0;
     padding-left: var(--space-lg);
@@ -15,5 +18,5 @@
     color: var(--color-text-muted);
   }
   .prose :global(img) { border-radius: var(--radius); margin: var(--space-md) 0; }
-  .prose :global(hr) { border: 0; border-top: 1px solid var(--color-border); margin: var(--space-xl) 0; }
+  .prose :global(hr) { border: 0; border-top: 2px solid var(--color-text); margin: var(--space-xl) 0; }
 </style>

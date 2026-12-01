@@ -32,8 +32,12 @@ Built as general building blocks; each joins the starter once it turns up on abo
 13. **`Hero`** (headline, text, button, secondary link, gradient over a background image; gradient from `--gradient-hero`).
 14. **`FeatureCards`**, **`PullQuote`**, **`PostCard` / `LatestPosts`**, **`PhotoPanel`** (photo with a text card over it), **`Embed`** (third-party iframe).
 15. **`Placeholder`** for dynamic features not yet rebuilt. Useful on every migration.
-16. **Designed pages as MDX with components**, rendered without the page container (the home page). New tokens this needed: `--color-dark-background`, `--color-on-dark`, `--gradient-hero`, `--radius-section`.
+16. **Designed pages as MDX with components**, opted in with `fullWidth: true` so they render without the page container (home, Start). New tokens this needed: `--color-dark-background`, `--color-on-dark`, `--gradient-hero`, `--gradient-shade`, `--radius-section`.
+17. **Icons as SVG files imported as components** (Start page). They inherit the brand colour through `currentColor`, so no colour is hard-coded. Page-builder and block-theme icon widgets map onto this.
+18. **Ollie's block spacing.** Paragraphs and lists sit a full block gap apart; `Prose` spacing now uses `--space-lg`. Block themes all space blocks this way, so the starter's `Prose` probably should too.
+19. **`Faq` / `FaqItem`** (questions that open to show Markdown answers, using `<details>`, no JavaScript, with schema.org FAQPage markup). Common on small-business sites; maps from the WordPress core Accordion block and page-builder accordion/toggle widgets.
+20. **Centred reading column** on ordinary pages and posts, as block themes lay them out. The starter's text column is left-aligned.
 
 ## Hosting
 
-17. **Redirects for dropped URLs.** PeakZebra drops 19 WordPress URLs (membership pages, login, demo pages, `sample-page`) plus `/category/uncategorized/` and `/author/robert/`. Needs a convention for where redirects live (Astro `redirects` or the host's `_redirects` file).
+21. **Redirects for dropped URLs.** PeakZebra drops 19 WordPress URLs (membership pages, login, demo pages, `sample-page`) plus `/category/uncategorized/` and `/author/robert/`. Needs a convention for where redirects live (Astro `redirects` or the host's `_redirects` file).

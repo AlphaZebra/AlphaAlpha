@@ -1,5 +1,8 @@
 ---
-/** A content page: title, optional hero image, and the Markdown body. */
+/**
+ * A content page: title, optional hero image, and the Markdown body in a text column.
+ * Pages with `fullWidth: true` (designed .mdx pages built from Sections) get the whole width instead.
+ */
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
@@ -14,15 +17,19 @@ const showTitle = Astro.props.showTitle ?? !page.data.hideTitle;
 const { title, description, image, imageAlt } = page.data;
 ---
 <BaseLayout title={page.id === 'home' ? undefined : title} description={description} image={image?.src}>
-  <article class="container page">
-    {showTitle && <h1>{title}</h1>}
-    {image && <Image src={image} alt={imageAlt ?? ''} class="hero" />}
-    <Prose><slot /></Prose>
-  </article>
+  {page.data.fullWidth
+    ? <slot />
+    : (
+      <article class="container page">
+        {showTitle && <h1>{title}</h1>}
+        {image && <Image src={image} alt={imageAlt ?? ''} class="hero" />}
+        <Prose><slot /></Prose>
+      </article>
+    )}
 </BaseLayout>
 
 <style>
-  .page { padding-block: var(--space-xl); }
+  .page { padding-block: var(--space-xl); max-width: calc(var(--width-prose) + 2 * var(--space-lg)); } /* centred reading column, as on the WordPress site */
   .page h1 { margin-top: 0; }
   .hero { border-radius: var(--radius-lg); margin-bottom: var(--space-xl); }
 </style>

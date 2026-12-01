@@ -4,19 +4,24 @@ interface Props {
   kicker?: string;          // small uppercase label above the heading
   title?: string;           // optional: some sections have only the small label
   size?: 'lg' | 'md';       // md: a smaller, quieter heading
+  level?: 1 | 2;            // 1 when this is the page's main heading
 }
-const { kicker, title, size = 'lg' } = Astro.props;
+const { kicker, title, size = 'lg', level = 2 } = Astro.props;
+const Heading = level === 1 ? 'h1' : 'h2';
 ---
 <header class:list={['section-header', size]}>
   {kicker && <p class="kicker">{kicker}</p>}
-  {title && <h2>{title}</h2>}
+  {title && <Heading class="heading">{title}</Heading>}
   {Astro.slots.has('default') && <div class="intro"><slot /></div>}
 </header>
 
 <style>
   .section-header { margin-bottom: var(--space-lg); }
   .kicker { font-size: var(--font-size-sm); font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; opacity: 0.85; margin: 0 0 var(--space-sm); }
-  h2 { margin: 0 0 var(--space-md); }
-  .md h2 { font-size: var(--font-size-lg); color: var(--color-text-muted); }
+  .heading { margin: 0 0 var(--space-md); }
+  h1.heading { font-size: var(--font-size-2xl); }
+  .intro { color: var(--color-text-muted); max-width: 46rem; }
+  :global(.center) .intro { margin-inline: auto; }
+  .md .heading { font-size: var(--font-size-lg); color: var(--color-text-muted); }
   .intro :global(p) { margin: 0; }
 </style>

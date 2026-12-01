@@ -1,0 +1,18 @@
+---
+/**
+ * A list of questions that open to show their answers. Put FaqItem blocks inside:
+ *
+ *   <Faq>
+ *   <FaqItem question="Who owns the content on my site?">
+ *   You do. (Markdown answer, as many paragraphs as needed.)
+ *   </FaqItem>
+ *   </Faq>
+ *
+ * Includes schema.org FAQPage markup, which search engines read.
+ */
+---
+<div class="faq" itemscope itemtype="https://schema.org/FAQPage"><slot /></div>
+
+<style>
+  .faq { margin: var(--space-lg) 0; }
+</style>

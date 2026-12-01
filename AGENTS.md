@@ -29,7 +29,7 @@ conventions below, and if a request doesn't fit them, say so rather than working
 - Pages and posts are Markdown (MDX when they need a component). Never paste raw HTML blobs.
 - Front matter is checked against the schemas in `src/content.config.ts`. A missing or misspelled
   field fails the build, which is intended.
-  - Pages: `title`, optional `description`, `image`, `imageAlt`, `hideTitle` (the page's content has its own heading), `draft`
+  - Pages: `title`, optional `description`, `image`, `imageAlt`, `hideTitle` (the page's content has its own heading), `fullWidth` (a designed `.mdx` page that lays out its own `Section`s), `draft`
   - Posts and newsletter issues: `title`, `date`, optional `description`, `updated`, `author` (an author file name),
     `tags`, `image`, `imageAlt`, `draft`
 - URLs: a page or post is served at its file path (`pages/about.md` → `/about/`) unless its front
@@ -54,6 +54,7 @@ conventions below, and if a request doesn't fit them, say so rather than working
   - Page sections (for `.mdx` pages): `Section` (full-width band: `tone` plain/surface/brand/dark,
     `rounded`, `align`), `SectionHeader` (small label + heading), `Hero`, `FeatureCards`,
     `PullQuote`, `LatestPosts` / `PostCard`, `PhotoPanel`, `Embed`
+  - `Faq` with `FaqItem question="…"` blocks; the answer is the Markdown inside each (see `src/content/pages/faqs/index.mdx`)
   - `Placeholder` marks a WordPress feature not yet rebuilt (forms, booking); keep it visible
 - A page with a designed layout is an `.mdx` file that imports these components and puts its
   text between them as Markdown (see `src/content/pages/home/index.mdx`).

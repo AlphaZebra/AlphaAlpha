@@ -17,6 +17,7 @@ const pages = defineCollection({
       image: image().optional(),
       imageAlt: z.string().optional(),
       hideTitle: z.boolean().default(false), // the page's own content supplies its heading
+      fullWidth: z.boolean().default(false), // a designed .mdx page that lays out its own Sections
       draft: z.boolean().default(false),
     }),
 });

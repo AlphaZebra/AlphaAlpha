@@ -1,0 +1,33 @@
+---
+/** One question in a Faq. The answer is the Markdown inside it. Opens and closes without JavaScript. */
+interface Props {
+  question: string;
+  open?: boolean;       // start opened
+}
+const { question, open = false } = Astro.props;
+---
+<details class="item" open={open} itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+  <summary>
+    <h3 class="question" itemprop="name">{question}</h3>
+    <span class="icon" aria-hidden="true"></span>
+  </summary>
+  <div class="answer" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+    <div itemprop="text"><slot /></div>
+  </div>
+</details>
+
+<style>
+  .item { border-bottom: 1px solid transparent; }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); cursor: pointer; list-style: none; padding-block: var(--space-md); }
+  summary::-webkit-details-marker { display: none; }
+  .question { font-size: var(--font-size-lg); margin: 0; }
+  summary:hover .question { color: var(--color-primary); }
+  /* a plus that turns into a minus when open */
+  .icon { position: relative; flex: none; width: 0.75rem; height: 0.75rem; }
+  .icon::before, .icon::after { content: ''; position: absolute; background: currentColor; left: 0; right: 0; top: calc(50% - 1px); height: 2px; }
+  .icon::after { transform: rotate(90deg); transition: transform 0.2s; }
+  .item[open] .icon::after { transform: rotate(0deg); }
+  .answer { padding-block: var(--space-sm) var(--space-md); }
+  .answer :global(p) { margin: 0 0 var(--space-md); }
+  .answer :global(p:last-child) { margin-bottom: 0; }
+</style>

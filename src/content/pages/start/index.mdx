@@ -2,25 +2,43 @@
 title: "Start"
 slug: "start"
 hideTitle: true
+fullWidth: true
 ---
+import Section from '../../../components/Section.astro';
+import SectionHeader from '../../../components/SectionHeader.astro';
+import Hero from '../../../components/Hero.astro';
+import FeatureCards from '../../../components/FeatureCards.astro';
+import Prose from '../../../components/Prose.astro';
+import deskPhoto from './IMG_3340.jpeg';
+import ArchitectureIcon from './icon-architecture.svg';
+import ToolingIcon from './icon-tooling.svg';
+import FailuresIcon from './icon-failures.svg';
+import TradeoffsIcon from './icon-tradeoffs.svg';
 
-## Follow the Build
-
+<Section tone="surface" align="center">
+<SectionHeader title="Follow the Build" level={1}>
 I’m building a local-first system that helps me think, organize decisions, maintain context, and reduce operational friction without handing control over to AI.
+</SectionHeader>
 
-The elements involved
+<Hero
+  variant="photo"
+  level={2}
+  kicker="The elements involved"
+  title={"This site documents\nthe process in real time"}
+  text="It’s AI building process isn’t always pretty, but there’s a lamp with a model train and its wheels turn when you switch on the light"
+  image={deskPhoto}
+/>
 
-## This site documents the process in real time
+<FeatureCards variant="plain" items={[
+  { icon: ArchitectureIcon, title: 'The Architecture' },
+  { icon: ToolingIcon, title: 'The tooling' },
+  { icon: FailuresIcon, title: 'The failures' },
+  { icon: TradeoffsIcon, title: 'The tradeoffs' },
+]} />
+</Section>
 
-It’s AI building process isn’t always pretty, but there’s a lamp with a model train and its wheels turn when you switch on the light
-
-### The Architecture
-
-### The tooling
-
-### The failures
-
-### The tradeoffs
+<Section>
+<Prose center>
 
 * * *
 
@@ -155,3 +173,6 @@ You can follow along through:
 Because the interesting part is not the final system.
 
 It’s learning what survives contact with reality.
+
+</Prose>
+</Section>

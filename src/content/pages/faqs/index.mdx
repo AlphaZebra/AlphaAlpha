@@ -2,8 +2,11 @@
 title: "FAQS"
 slug: "faqs"
 ---
+import Faq from '../../../components/Faq.astro';
+import FaqItem from '../../../components/FaqItem.astro';
 
-### What about “lock-in”+
+<Faq>
+<FaqItem question="What about “lock-in”">
 
 Lord knows there are other options out there for running a website. But in one way or another, all the other options make it hard for you to take your business somewhere else. This is what people call “lock in.”
 
@@ -17,11 +20,15 @@ WordPress is the most widely used Content Management System in the world. It run
 
 If you let your license with PeakZebra lapse, you’ll no longer have access to our tools and interface, but the setup is such that any reasonably skilled WordPress developer should have no trouble making further modifications. With PeakZebra, we have to continue earning your support because, ultimately, you’ve got other options.
 
-### Who owns the content on my site?+
+</FaqItem>
+
+<FaqItem question="Who owns the content on my site?">
 
 You do, whether you put it in for yourself or we put it in for you, you own what you create. If you decide to use template copy or images that we’ve provided, you can use it both here and elsewhere, but you don’t own the copyright. For the most part, it’s open source material that anyone could, in theory, use. But again, what you create is yours entirely.
 
-### StudioQueue… what’s that again? +
+</FaqItem>
+
+<FaqItem question="StudioQueue… what’s that again?">
 
 Most of the time, you can very easily change the content on your site by logging in as an administrator, finding the place you want to change, clicking on it, and making your changes in the popup window.
 
@@ -33,8 +40,13 @@ With StudioQueue, you add your requests to our queueing system. We work through 
 
 You can get an enormous amount of stuff done using StudioQueue and it’s a flat-out bargain compared to asking a traditional agency to handle it. Learn more about what you can get us to do for you.
 
-### What about security?+
+</FaqItem>
+
+<FaqItem question="What about security?">
 
 Glad you asked. PeakZebra software is secure as long as the WordPress installation you’re running your site on is secure. PeakZebra does all the right things when it comes to verifying and cleaning up user input so that it can’t do malicious things. We do smart things to provide guardrails that keep you safe and sound.
 
 Straight out of the box, WordPress is pretty darned secure. If you poke around the usual internet forums, you run across critics who say it’s got weak security, we won’t lie. But bear in mind that WordPress has an enormous footprint of sites on the web, many of which aren’t maintained over time and which aren’t up to date on their software. If you look at sites running the current version of WordPress, using well chosen plugins to add functionality, and kept up to date with plugin updates, you’re looking at great security with an excellent track record.
+
+</FaqItem>
+</Faq>

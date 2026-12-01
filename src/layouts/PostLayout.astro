@@ -30,7 +30,7 @@ const author = post.data.author ? await getEntry(post.data.author) : undefined;
 </BaseLayout>
 
 <style>
-  .post { padding-block: var(--space-xl); }
+  .post { padding-block: var(--space-xl); max-width: calc(var(--width-prose) + 2 * var(--space-lg)); } /* centred reading column, as on the WordPress site */
   .post h1 { margin: 0 0 var(--space-sm); }
   .meta { color: var(--color-text-muted); font-size: var(--font-size-sm); margin: 0 0 var(--space-xl); }
   .hero { border-radius: var(--radius-lg); margin-bottom: var(--space-xl); }

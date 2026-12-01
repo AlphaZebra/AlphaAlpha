@@ -27,6 +27,7 @@ const { tone = 'plain', rounded = false, align = 'left', id } = Astro.props;
   .brand :global(a:not(.button)), .dark :global(a:not(.button)) { color: inherit; }
   .inner > :global(:first-child) { margin-top: 0; }
   .inner > :global(:last-child) { margin-bottom: 0; }
-  .inner :global(p) { margin: 0 0 var(--space-md); }
-  .inner :global(h3) { margin: var(--space-lg) 0 var(--space-sm); }
+  /* only text placed directly in the section; Prose and other components keep their own spacing */
+  .inner > :global(p) { margin: 0 0 var(--space-md); }
+  .inner > :global(h3) { margin: var(--space-lg) 0 var(--space-sm); }
 </style>
