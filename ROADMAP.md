@@ -2,7 +2,7 @@
 
 **Goal:** hand the pipeline a WordPress site URL and get back a finished Astro site, with dynamic plugin features replaced. Host the site, and give the client an interface where they request changes in plain language and AI makes them.
 
-**Guiding principle:** every migrated site uses the same code layout: content as Markdown in fixed folders, a shared set of components, and all settings and design values in a few known files. Sites can look completely different, but an edit of a given kind always goes in the same place. That predictability is what lets AI make client edits safely, so the layout is defined first (item 1) and everything else produces sites in it.
+**Guiding principle:** every migrated site uses the same code layout: content as Markdown in fixed folders, the same starter set of components, and all settings and design values in a few known files. Sites can look completely different, but an edit of a given kind always goes in the same place. That predictability is what lets AI make client edits safely, so the layout is defined first (item 1) and everything else produces sites in it.
 
 PeakZebra.com is the first test case and the reference migration.
 
@@ -10,27 +10,34 @@ PeakZebra.com is the first test case and the reference migration.
 
 ## Phase 0: Foundations
 
-- [ ] **1. Define the standard site structure**
+- [ ] **1. Define the conventions and a thin starter skeleton.** The full component set is not designed up front: it comes out of real migrations in Phase 1.
+  - Folder layout: `content/`, `components/`, `layouts/`, `data/`, `styles/`
   - Content collections (posts, pages, authors) with schemas; content in Markdown/MDX, never raw HTML blobs
-  - Component library (Header, Footer, Hero, CTA, PostCard, Gallery, …) with typed props
-  - Design tokens: one fixed set of semantic CSS variable names (colours, fonts, spacing, radius) shared by every site, with per-site values in one file; components use only these variables, never literal values
+  - Only the obvious components to start (BaseLayout, Header, Footer, Prose, Button), with typed props
+  - Design tokens: one fixed set of semantic CSS variable names (colours, fonts, spacing, radius) shared by every site, with per-site values in one file; components use only these variables, never literal values. Names align with the globals Elementor, Divi and `theme.json` already store (primary, secondary, text, accent), so migration can map them directly
   - Site settings (name, navigation, social links) in data files, not hard-coded
   - Per-site `AGENTS.md` describing the conventions
   - Banned: inline styles, generated class names
-- [ ] **2. Set up repos:** converter tool, starter template (the standard structure), one repo per migrated site
-- [ ] **3. Install tooling:** Playwright, screenshot comparison (e.g. pixelmatch), link checker
+- [ ] **2. Repo layout:** each migrated site gets its own repo when it's migrated (growing-graham is PeakZebra's). Each site gets its own copy of the starter components and owns them; a client's request only ever changes that client's repo. Fixes worth spreading (bugs, accessibility, security) are rolled out site by site by script or AI, each checked with screenshot comparison before deploy.
+- [ ] **3. Browser testing (Playwright + pixelmatch),** added when the first task needs it. Three jobs:
+  - *Capture:* screenshot each WordPress page at phone, tablet and desktop widths, and record the rendered page including JavaScript-loaded content
+  - *Migration check:* compare old and new pages, with a looser threshold for page-builder sites; old vs new Lighthouse scores go in the migration report
+  - *Edit check:* before/after screenshots of every page for each AI edit or fix rollout; block the deploy if a page changes that shouldn't have; also check forms, mobile menu and links
+  - Pause animations and mask changing areas (carousels, dates, maps) to avoid false alarms
 - [ ] **4. Assemble a test set:** PeakZebra plus 8–12 public WordPress sites (block theme, classic theme, WooCommerce, large blog, brochure site)
   - Weight it toward page builders, which are about half the market (wp-survey: Elementor 24%, Divi 13%, WPBakery 6%, Beaver Builder 5%, Avada 4%): 2–3 Elementor sites from simple to complex (including one using an add-on widget pack), and 1–2 Divi sites
   - Draw them from real wp-survey prospects
 
-*Done when:* the starter template exists and is documented.
+*Done when:* the skeleton builds and its conventions are documented in its `AGENTS.md`.
 
 ## Phase 1: PeakZebra by hand
 
-- [ ] **5. Migrate PeakZebra into the standard structure,** partly by hand, to get a known-good example of correct output
-- [ ] **6. Revise the standard structure** wherever the migration showed problems
+- [ ] **5. Migrate PeakZebra into the skeleton,** partly by hand, adding components as the site needs them, to get a known-good example of correct output
+- [ ] **6. Grow the starter template from real sites:** migrate 2–3 test-set prospects by hand or half by hand (at least one Elementor site)
+  - A component joins the starter set once it has turned up on about three sites (PeakZebra included); one-offs stay in their site
+  - Revise the conventions wherever these migrations showed problems
 
-*Done when:* PeakZebra looks right in Astro and the structure feels right to work in.
+*Done when:* PeakZebra looks right in Astro, and the starter template can take each of these sites without needing new components.
 
 ## Phase 2: Inventory
 
