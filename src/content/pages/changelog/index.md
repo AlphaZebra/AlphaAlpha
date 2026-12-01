@@ -1,6 +1,7 @@
 ---
 title: "Changelog"
 slug: "changelog"
+draft: true # retired: described the old PeakZebra platform
 ---
 
 ## Recently added features:

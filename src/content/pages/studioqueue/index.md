@@ -1,6 +1,7 @@
 ---
 title: "StudioQueue"
 slug: "studioqueue"
+draft: true # retired: described the old PeakZebra platform
 ---
 
 There are times when you need something more along the lines of what an agency might do for you. Lucky for you, there’s StudioQueue!

@@ -4,10 +4,11 @@
  * icon: a character ("✴") or an imported SVG file (drawn in the brand colour).
  *   variant "cards": bordered cards (default)   variant "plain": no card, icon in a small box
  *   variant "list":  one under another, icon beside the title
+ *   variant "stats": cards whose title is a large figure ("65 out of 100")
  */
 import type { SvgComponent } from 'astro/types';
 interface Item { title: string; text?: string; icon?: string | SvgComponent }
-interface Props { items: Item[]; variant?: 'cards' | 'plain' | 'list' }
+interface Props { items: Item[]; variant?: 'cards' | 'plain' | 'list' | 'stats' }
 const { items, variant = 'cards' } = Astro.props;
 ---
 <ul class:list={['cards', variant]}>
@@ -24,12 +25,13 @@ const { items, variant = 'cards' } = Astro.props;
 </ul>
 
 <style>
-  .cards { list-style: none; margin: var(--space-xl) 0 0; padding: 0; display: grid; gap: var(--space-lg); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .cards { list-style: none; margin: var(--space-xl) 0 var(--space-lg); padding: 0; display: grid; gap: var(--space-lg); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
   .card { background: var(--color-background); border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space-lg); }
   .icon { color: var(--color-primary); display: block; margin-bottom: var(--space-sm); }
   .plain .card { background: none; border: 0; padding: 0; text-align: left; }
   .plain .icon { display: inline-flex; background: var(--color-background); border-radius: var(--radius); padding: var(--space-xs); margin-bottom: var(--space-md); }
   .plain .title { font-weight: var(--font-weight-heading); }
+  .stats .title { font-family: var(--font-heading); font-size: var(--font-size-2xl); font-weight: var(--font-weight-heading); letter-spacing: var(--letter-spacing-heading); color: var(--color-primary); line-height: var(--line-height-heading); }
   .list { display: flex; flex-direction: column; gap: var(--space-md); }
   .list .card { background: none; border: 0; padding: 0 0 0 calc(20px + var(--space-sm)); position: relative; text-align: left; }
   .list .icon { position: absolute; left: 0; top: 0.15em; margin: 0; }

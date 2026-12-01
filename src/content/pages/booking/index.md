@@ -8,7 +8,7 @@ hideTitle: true
 
 ### Let’s see if this is a fit
 
-PeakZebra is currently offered as a **small, founder-led engagement** for creators who want their business set up properly — not as a self-serve product.
+PeakZebra is a **small, founder-led service**: I move small-business WordPress sites to Astro, host them, and make the changes you ask for. During the pilot I’m working with a handful of sites.
 
 The purpose of this call is simple:  
 to decide whether it makes sense to work together.
@@ -21,10 +21,10 @@ This is a **20-minute Zoom conversation**, not a sales pitch.
 
 During the call, we’ll:
 
--   Talk through what you’re currently doing with AI (if anything)
--   Look at what’s working — and what feels fragile or limiting. And what could be handled with AI automation.
--   Explain how PeakZebra works and the structure we start from
--   Decide whether this approach is a good fit for your situation
+-   Talk through what your site does for your business
+-   Look at what’s working, and what feels slow, fragile or a chore to keep up
+-   Go over your plugins and what would replace them
+-   Decide whether moving is a good fit for your situation
 
 If it’s not a fit, you’ll know quickly. No pressure, no follow-ups.
 

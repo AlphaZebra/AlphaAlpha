@@ -1,34 +1,91 @@
 {
   "name": "PeakZebra",
   "tagline": null,
-  "description": "PeakZebra: small business websites built and edited with AI.",
+  "description": "PeakZebra moves small-business WordPress sites to fast Astro sites, hosts them, and makes the changes you ask for in plain language.",
   "url": "https://peakzebra.com",
-  "logo": { "src": "/images/logo.png", "alt": "PeakZebra", "width": 151, "height": 56 },
+  "logo": {
+    "src": "/images/logo.png",
+    "alt": "PeakZebra",
+    "width": 151,
+    "height": 56
+  },
   "phone": null,
   "email": null,
   "address": null,
   "nav": [
-    { "label": "Start here", "href": "/start/" },
-    { "label": "Newsletter", "href": "/newsletters/" },
-    { "label": "Lab Notes", "href": "/blog/" }
+    {
+      "label": "How it works",
+      "href": "/how-it-works/"
+    },
+    {
+      "label": "Start here",
+      "href": "/start/"
+    },
+    {
+      "label": "Newsletter",
+      "href": "/newsletters/"
+    },
+    {
+      "label": "Lab Notes",
+      "href": "/blog/"
+    }
   ],
-  "cta": null,
+  "cta": {
+    "label": "Request a call",
+    "href": "/booking/"
+  },
   "footer": {
-    "logo": { "src": "/images/logo-footer.png", "alt": "", "width": 160, "height": 160 },
+    "logo": {
+      "src": "/images/logo-footer.png",
+      "alt": "",
+      "width": 160,
+      "height": 160
+    },
     "columns": [
+      {
+        "heading": "Service",
+        "links": [
+          {
+            "label": "How it works",
+            "href": "/how-it-works/"
+          },
+          {
+            "label": "Pricing",
+            "href": "/pricing/"
+          },
+          {
+            "label": "FAQs",
+            "href": "/faqs/"
+          }
+        ]
+      },
       {
         "heading": "Company",
         "links": [
-          { "label": "About PeakZebra", "href": "/about/" },
-          { "label": "Contact Us", "href": "/contact-page/" },
-          { "label": "Terms of Service", "href": "/terms-of-service/" }
+          {
+            "label": "About PeakZebra",
+            "href": "/about/"
+          },
+          {
+            "label": "Contact Us",
+            "href": "/contact-page/"
+          },
+          {
+            "label": "Terms of Service",
+            "href": "/terms-of-service/"
+          }
         ]
       }
     ],
     "copyright": "©2020-26 Robert Richardson for PeakZebra LLC. All rights reserved.",
     "legal": [
-      { "label": "Privacy Policy" },
-      { "label": "Terms of Service", "href": "/terms-of-service/" }
+      {
+        "label": "Privacy Policy"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms-of-service/"
+      }
     ]
   },
   "social": {}

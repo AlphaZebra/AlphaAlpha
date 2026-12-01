@@ -2,6 +2,7 @@
 title: "Ownsite"
 slug: "ownsite"
 hideTitle: true
+draft: true # retired: described the old PeakZebra platform
 ---
 
 # Write Boldly, Publish Freely,  

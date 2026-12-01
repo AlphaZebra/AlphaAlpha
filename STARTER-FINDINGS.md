@@ -40,7 +40,8 @@ Built as general building blocks; each joins the starter once it turns up on abo
 21. **`Columns` and `Card`** (two-column layout; white box). Small, and common on contact and service pages.
 22. **Shared text lives in one file and is shown by a component**: the bio is the author entry, shown by `AuthorBio` on two pages. Migrated sites repeat blocks across pages (WordPress synced patterns/reusable blocks, page-builder global widgets); the converter should map those to one file plus a component, so an edit happens once.
 23. **`Hero` styles**: `dark` (photo darkened by `--color-overlay`), square corners, optional headline, extra content slot; `Button` gets a `brand` style.
+24. **`NewsletterSignup` instead of provider embeds.** The Substack iframe on PeakZebra's home page loaded about 7 MB of scripts plus Google Tag Manager and Datadog; a plain email form that hands off to the provider's subscribe page weighs nothing. Same idea applies to Mailchimp/Brevo/ConvertKit embeds on client sites.
 
 ## Hosting
 
-24. **Redirects for dropped URLs.** PeakZebra drops 19 WordPress URLs (membership pages, login, demo pages, `sample-page`) plus `/category/uncategorized/` and `/author/robert/`. Needs a convention for where redirects live (Astro `redirects` or the host's `_redirects` file).
+25. **Redirects for dropped URLs.** PeakZebra drops 19 WordPress URLs (membership pages, login, demo pages, `sample-page`) plus `/category/uncategorized/` and `/author/robert/`, and the content rewrite retired 8 more pages (`draft: true`: ownsite, studioqueue, peakzebra-compared, examples, changelog, thanks, confirmation, resources). Needs a convention for where redirects live (Astro `redirects` or the host's `_redirects` file).

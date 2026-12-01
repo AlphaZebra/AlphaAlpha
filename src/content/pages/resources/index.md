@@ -2,6 +2,7 @@
 title: "Startup Blog"
 slug: "resources"
 hideTitle: true
+draft: true # retired: described the old PeakZebra platform
 ---
 
 ## Resources and Blog

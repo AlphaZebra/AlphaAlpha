@@ -8,99 +8,93 @@ import Section from '../../../components/Section.astro';
 import SectionHeader from '../../../components/SectionHeader.astro';
 import Hero from '../../../components/Hero.astro';
 import FeatureCards from '../../../components/FeatureCards.astro';
-import PullQuote from '../../../components/PullQuote.astro';
 import LatestPosts from '../../../components/LatestPosts.astro';
 import PhotoPanel from '../../../components/PhotoPanel.astro';
-import Placeholder from '../../../components/Placeholder.astro';
-import Embed from '../../../components/Embed.astro';
+import NewsletterSignup from '../../../components/NewsletterSignup.astro';
 import Button from '../../../components/Button.astro';
 import AuthorBio from '../../../components/AuthorBio.astro';
 import heroBackground from './hero-phone-background.webp';
 import robertPhoto from './robert-smaller-1000-x-400-px.png';
 
-<Section>
-<SectionHeader kicker="AI that remembers your work" title="MemPress" />
-
-MemPress keeps a self-organizing memory store of your work. Start a new conversation and it already knows what you were working on and what’s changed since. You stay in charge of that memory — if a project takes a real pivot and an old note no longer fits, you can edit it directly, the same way you’d edit any document. Nothing gets silently overwritten behind your back.
-
-**Who It’s For**<br />
-Right now: people who write. Bloggers, newsletter writers — anyone with an archive of their own thinking who’s tired of an AI that isn’t aware of it.
-
-**Where Things Stand**<br />
-Mempress is early. It’s a working product, not a demo — but it’s still small, and I’m looking for a handful of people to actually use it and tell me what works well and what’s in need of fixing. If that’s you:
-
-<Placeholder label="Booking calendar" note="“PeakZebra fit discussion” (30 minutes), booked through Simply Schedule Appointments on the WordPress site." />
-</Section>
-
-<Section>
-<SectionHeader kicker="The newsletter" title="Building the Assistant" />
-
-My field notes capture the process in real time; the newsletter is where I synthesize what’s actually working as well as what I’ve learned. It will come as no surprise that I write it using MemPress.
-
-### From the latest issue:
-
-<PullQuote>
-If you really want a real assistant that helps you with real-life work, you need a functional memory component. The work I’ve been doing on that in the MemPress project has dominated the past several issues.
-
-But of course an assistant also needs to actually do things, and for that it’s going to need to run some automations outside its own system environment. This issue, you’ll be shocked to learn, focuses on that.
-</PullQuote>
-
-<Button href="/newsletters/">Read the full issue</Button>
-
-<Embed src="https://robertrichardson.substack.com/embed" title="Subscribe to the PeakZebra newsletter on Substack" />
-</Section>
-
-<Section tone="brand" rounded>
-## What I’m working on now…
-
-### Local AI Workflows
-Testing practical local-model setups on small hardware, including routing between local and frontier models based on task complexity.
-
-### Creator Metrics Aggregation
-Building a unified dashboard for newsletter, website, and social metrics across fragmented platforms.
-
-### AI-Assisted Publishing Systems
-Exploring workflows that turn notes, transcripts, and research into durable long-form publishing pipelines.
-
-### Operational Automation
-Building lightweight systems that reduce repetitive administrative and organizational work without overcomplicating the stack.
-
-### WordPress + AI Experiments
-Testing ways AI can assist with structured publishing, editing, and site operations inside WordPress.ng it.
-</Section>
-
-<Section tone="surface">
-<LatestPosts title="Field Notes" intro="Details, downloads, configurations." count={2} linkLabel="View All Posts" />
-</Section>
-
 <Hero
-  title={"Building practical AI systems\nunder real constraints"}
-  text="PeakZebra is where I document and build AI-assisted systems for creators, independent businesses, and small teams— especially systems focused on ownership, privacy, autonomy, and operational sanity."
-  primary={{ label: 'Start here', href: '/start/' }}
-  secondary={{ label: 'Read the newsletter', href: '/newsletters/' }}
+  title={"Your WordPress site,\nfaster and easier to change"}
+  text="I move small-business WordPress sites to Astro: a fast, modern site that keeps your content, your look and every web address. I host it, and when you want something changed, you just ask."
+  primary={{ label: 'Request a call', href: '/booking/' }}
+  secondary={{ label: 'How it works', href: '/how-it-works/' }}
   image={heroBackground}
 />
 
-<Section tone="surface">
-<SectionHeader title="Here’s the question that interests me:" size="md" />
-
-How does a real person use AI to make work, communication, organization, publishing, and decision-making materially better — without becoming dependent on fragile systems or losing control of their own data and workflows?
-
-That’s what this site explores.
+<Section>
+<SectionHeader kicker="How it works" title="Three steps, and no more plugin updates" />
 
 <FeatureCards items={[
-  { icon: '✴', title: 'Local and Private AI', text: 'Running useful models on hardware you control.' },
-  { icon: '✴', title: 'Operational Systems', text: 'Reducing friction, cognitive overhead, and repetitive work.' },
-  { icon: '✴', title: 'Human-in-the-loop automation', text: 'AI (and simpler tools) where it helps. Human judgment where it matters.' },
+  { icon: '1', title: 'I move your site', text: 'Pages, posts, images and design come across, and every page keeps its web address, so links and search rankings keep working.' },
+  { icon: '2', title: 'I host it', text: 'No WordPress to update, no plugins to patch, no hosting control panel. Your site is served as fast, ready-made pages.' },
+  { icon: '3', title: 'You ask for changes', text: 'Describe the change in plain language. AI makes it, you check a preview, and it goes live when you approve it.' },
+]} />
+
+<p><a href="/how-it-works/">More about how it works →</a></p>
+</Section>
+
+<Section tone="surface">
+<SectionHeader kicker="Why move" title="Most small-business WordPress sites are slow on phones">
+I tested 1,804 small-business WordPress sites around Philadelphia with Google’s PageSpeed Insights. On phones, where most visitors arrive:
+</SectionHeader>
+
+<FeatureCards variant="stats" items={[
+  { title: '65 out of 100', text: 'The average mobile performance score. Google counts 90 or more as good; only 11% of the sites got there.' },
+  { title: '10.8 seconds', text: 'The average wait for the main content to appear on a phone. Google’s target is 2.5 seconds.' },
+  { title: '1 in 5', text: 'Sites built with page builders such as Elementor, Divi or WPBakery that score below 50, against 1 in 7 of the rest.' },
+]} />
+
+Speed affects how Google ranks you and whether visitors wait. An Astro site sends visitors finished pages instead of building each one on request, with a fraction of the code. This page, for example, arrives in 9 files totalling about 300 KB; the WordPress version of PeakZebra’s home page weighed 3.7 MB.
+</Section>
+
+<Section>
+<SectionHeader kicker="Editing by asking" title="Change your site the way you’d ask a person">
+There’s no editor to learn. Send a request; you get a preview of the change, and it goes live when you say so. Every change is kept, so anything can be undone.
+</SectionHeader>
+
+<FeatureCards items={[
+  { title: '“Our phone number is now 610-555-0199.”' },
+  { title: '“Add Dr. Patel to the team page, with this photo.”' },
+  { title: '“We’re closed December 24–26. Put a notice on the home page.”' },
+  { title: '“Make the buttons our new green.”' },
 ]} />
 </Section>
 
-<Section tone="brand" rounded align="center">
-<SectionHeader kicker="Consulting engagements" />
+<Section tone="brand" rounded>
+<SectionHeader kicker="Who it’s for" title="Small businesses with a WordPress site that works, but is slow or a chore to keep up" />
+
+Accountants, dentists, lawyers, contractors, therapists, consultants: businesses whose site is how new clients find them, and who would rather not think about plugins, updates and security warnings.
+
+Not yet: online stores (WooCommerce) and large membership sites.
+
+**I’m taking a few pilot clients now.**
 
 <Button href="/booking/">Request a call</Button>
+</Section>
 
-*I occasionally work with small businesses, creators, and operators who want help building calmer, more durable AI-assisted workflows and systems.*
+<Section tone="surface">
+<LatestPosts title="Lab Notes" intro="Building this in public: what works, what breaks, and why." count={2} linkLabel="View All Posts" />
+</Section>
+
+<Section>
+<SectionHeader kicker="The newsletter" title="Building the Assistant">
+My field notes capture the process in real time; the newsletter is where I synthesize what’s actually working as well as what I’ve learned.
+</SectionHeader>
+
+<NewsletterSignup action="https://robertrichardson.substack.com/subscribe" />
+
+<a href="/newsletters/">Read past issues →</a>
+</Section>
+
+<Section tone="surface">
+<SectionHeader kicker="Also in the lab" title="MemPress" size="md" />
+
+MemPress keeps a self-organizing memory store of your work. Start a new conversation and it already knows what you were working on and what’s changed since. You stay in charge of that memory — if a project takes a real pivot and an old note no longer fits, you can edit it directly, the same way you’d edit any document.
+
+It’s early: a working product, still small, and I’m looking for a handful of writers to use it and tell me what works. If that’s you, [get in touch](/contact-page/).
 </Section>
 
 <PhotoPanel image={robertPhoto} alt="Robert Richardson" focus="94% 56%">

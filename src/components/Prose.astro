@@ -18,5 +18,8 @@ const { center = false } = Astro.props;
     color: var(--color-text-muted);
   }
   .prose :global(img) { border-radius: var(--radius); margin: var(--space-md) 0; }
+  .prose :global(table) { width: 100%; border-collapse: collapse; margin: 0 0 var(--space-lg); font-size: var(--font-size-sm); }
+  .prose :global(th), .prose :global(td) { text-align: left; vertical-align: top; padding: var(--space-sm) var(--space-md) var(--space-sm) 0; border-bottom: 1px solid var(--color-border); }
+  .prose :global(th) { font-weight: 600; }
   .prose :global(hr) { border: 0; border-top: 2px solid var(--color-text); margin: var(--space-xl) 0; }
 </style>

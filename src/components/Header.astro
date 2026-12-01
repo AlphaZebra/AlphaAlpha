@@ -18,7 +18,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
       <ul>
         {site.nav.map((l) => <li><a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>)}
       </ul>
-      {site.cta && <Button href={site.cta.href} variant="accent">{site.cta.label}</Button>}
+      {site.cta && <Button href={site.cta.href}>{site.cta.label}</Button>}
     </nav>
 
     <!-- Small screens: a menu that opens without JavaScript. -->

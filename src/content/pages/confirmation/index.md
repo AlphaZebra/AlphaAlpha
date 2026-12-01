@@ -1,6 +1,7 @@
 ---
 title: "Confirmation"
 slug: "confirmation"
+draft: true # retired: described the old PeakZebra platform
 ---
 
 Thanks for coming on board!

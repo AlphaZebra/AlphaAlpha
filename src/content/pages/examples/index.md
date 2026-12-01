@@ -1,6 +1,7 @@
 ---
 title: "Examples"
 slug: "examples"
+draft: true # retired: described the old PeakZebra platform
 ---
 
 ## Just a few sites running on PeakZebra…

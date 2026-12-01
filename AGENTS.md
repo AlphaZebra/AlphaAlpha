@@ -57,6 +57,7 @@ conventions below, and if a request doesn't fit them, say so rather than working
   - `Faq` with `FaqItem question="…"` blocks; the answer is the Markdown inside each (see `src/content/pages/faqs/index.mdx`)
   - Layout helpers: `Columns` (two columns, `slot="left"` / `slot="right"`), `Card` (white box)
   - `AuthorBio author="robert"` shows the bio from `src/content/authors/robert.md`
+  - `NewsletterSignup action="…/subscribe"`: light email signup that hands off to the newsletter provider (no iframe embed)
   - `Placeholder` marks a WordPress feature not yet rebuilt (forms, booking); keep it visible
 - A page with a designed layout is an `.mdx` file that imports these components and puts its
   text between them as Markdown (see `src/content/pages/home/index.mdx`).
@@ -69,7 +70,7 @@ conventions below, and if a request doesn't fit them, say so rather than working
 
 Content was imported from the WordPress site with `node scripts/import-wordpress.mjs` (re-running
 it overwrites `src/content/{pages,posts,newsletters,authors}`, so don't re-run it after hand edits).
-Blockquotes starting **…placeholder:** mark forms, booking widgets, embeds and post lists that
+`Placeholder` components and blockquotes starting **…placeholder:** mark forms, booking widgets, embeds and post lists that
 still need building. Page layouts (covers, columns, buttons) were flattened to plain Markdown and
 are being rebuilt by hand with components; see ROADMAP.md Phase 1.
 

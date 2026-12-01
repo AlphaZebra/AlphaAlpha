@@ -2,6 +2,7 @@
 title: "PeakZebra Compared"
 slug: "peakzebra-compared"
 hideTitle: true
+draft: true # retired: described the old PeakZebra platform
 ---
 
 # PeakZebra vs. the Others
