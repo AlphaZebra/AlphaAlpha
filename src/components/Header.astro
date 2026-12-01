@@ -1,0 +1,57 @@
+---
+/** Site header: logo (or name), main navigation (from site.json) and the optional call-to-action button. */
+import { site } from '../lib/site';
+import Button from './Button.astro';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+<header class="header">
+  <div class="container bar">
+    <a class="name" href="/" rel="home">
+      {site.logo
+        ? <img src={site.logo.src} alt={site.logo.alt || site.name} width={site.logo.width} height={site.logo.height} />
+        : site.name}
+    </a>
+
+    <nav class="wide" aria-label="Main">
+      <ul>
+        {site.nav.map((l) => <li><a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>)}
+      </ul>
+      {site.cta && <Button href={site.cta.href} variant="accent">{site.cta.label}</Button>}
+    </nav>
+
+    <!-- Small screens: a menu that opens without JavaScript. -->
+    <details class="narrow">
+      <summary>Menu</summary>
+      <nav aria-label="Main">
+        <ul>
+          {site.nav.map((l) => <li><a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>)}
+          {site.cta && <li><a href={site.cta.href}>{site.cta.label}</a></li>}
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .header { background: var(--color-header-background); color: var(--color-header-text); border-bottom: 1px solid var(--color-border); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); padding-block: var(--space-md); }
+  .name { display: block; line-height: 0; color: var(--color-header-text); font-family: var(--font-heading); font-size: var(--font-size-xl); font-weight: var(--font-weight-heading); text-decoration: none; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .name img { display: block; }
+  nav a { color: var(--color-header-text); text-decoration: none; font-size: var(--font-size-sm); font-weight: 500; }
+  nav a:hover, nav a[aria-current='page'] { text-decoration: underline; text-underline-offset: 0.3em; }
+
+  .wide { display: flex; align-items: center; gap: var(--space-xl); }
+  .wide ul { display: flex; gap: var(--space-lg); }
+  .narrow { display: none; position: relative; }
+  .narrow summary { cursor: pointer; list-style: none; padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-header-text); border-radius: var(--radius); }
+  .narrow ul { position: absolute; right: 0; top: calc(100% + var(--space-sm)); min-width: 12rem; background: var(--color-header-background); border: 1px solid var(--color-border); padding: var(--space-md); border-radius: var(--radius); box-shadow: var(--shadow); z-index: 10; }
+  .narrow li + li { margin-top: var(--space-sm); }
+
+  @media (max-width: 48rem) {
+    .wide { display: none; }
+    .narrow { display: block; }
+  }
+</style>

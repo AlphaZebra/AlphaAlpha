@@ -1,0 +1,28 @@
+---
+/** A content page: title, optional hero image, and the Markdown body. */
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import Prose from '../components/Prose.astro';
+
+interface Props {
+  page: CollectionEntry<'pages'>;
+  showTitle?: boolean;
+}
+const { page } = Astro.props;
+const showTitle = Astro.props.showTitle ?? !page.data.hideTitle;
+const { title, description, image, imageAlt } = page.data;
+---
+<BaseLayout title={page.id === 'home' ? undefined : title} description={description} image={image?.src}>
+  <article class="container page">
+    {showTitle && <h1>{title}</h1>}
+    {image && <Image src={image} alt={imageAlt ?? ''} class="hero" />}
+    <Prose><slot /></Prose>
+  </article>
+</BaseLayout>
+
+<style>
+  .page { padding-block: var(--space-xl); }
+  .page h1 { margin-top: 0; }
+  .hero { border-radius: var(--radius-lg); margin-bottom: var(--space-xl); }
+</style>

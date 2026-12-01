@@ -1,0 +1,40 @@
+---
+/** A blog post or newsletter issue: title, date, author, tags, optional image, and the Markdown body. */
+import { Image } from 'astro:assets';
+import { getEntry, type CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import Prose from '../components/Prose.astro';
+import { formatDate, categorySlug } from '../lib/content';
+
+interface Props {
+  post: CollectionEntry<'posts'> | CollectionEntry<'newsletters'>;
+}
+const { post } = Astro.props;
+const { title, description, date, updated, tags, image, imageAlt } = post.data;
+const author = post.data.author ? await getEntry(post.data.author) : undefined;
+---
+<BaseLayout title={title} description={description} image={image?.src} type="article">
+  <article class="container post">
+    <header>
+      <h1>{title}</h1>
+      <p class="meta">
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        {author && <> · {author.data.name}</>}
+        {updated && <> · Updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time></>}
+      </p>
+    </header>
+    {image && <Image src={image} alt={imageAlt ?? ''} class="hero" />}
+    <Prose><slot /></Prose>
+    {tags.length > 0 && <ul class="tags">{tags.map((t) => <li><a href={`/category/${categorySlug(t)}/`}>{t}</a></li>)}</ul>}
+  </article>
+</BaseLayout>
+
+<style>
+  .post { padding-block: var(--space-xl); }
+  .post h1 { margin: 0 0 var(--space-sm); }
+  .meta { color: var(--color-text-muted); font-size: var(--font-size-sm); margin: 0 0 var(--space-xl); }
+  .hero { border-radius: var(--radius-lg); margin-bottom: var(--space-xl); }
+  .tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
+  .tags a { text-decoration: none; }
+  .tags li { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space-xs) var(--space-sm); font-size: var(--font-size-sm); }
+</style>

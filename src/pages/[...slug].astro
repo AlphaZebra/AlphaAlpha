@@ -1,0 +1,32 @@
+---
+/**
+ * Every page and post, at the root of the site: /about/, /spring-cleanup-tips/, or a WordPress
+ * style path like /2021/06/spring-cleanup-tips/ when the front matter sets `slug`. Serving both
+ * collections from one route is what lets migrated sites keep their existing URLs.
+ */
+import { render } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import PostLayout from '../layouts/PostLayout.astro';
+import { getPages, getPosts } from '../lib/content';
+
+export async function getStaticPaths() {
+  const pages = (await getPages()).filter((p) => p.id !== 'home');
+  const posts = await getPosts();
+  const seen = new Map<string, string>();
+  for (const e of [...pages, ...posts]) {
+    const other = seen.get(e.id);
+    if (other) throw new Error(`Two entries want the URL /${e.id}/: ${other} and ${e.collection}/${e.id}`);
+    seen.set(e.id, `${e.collection}/${e.id}`);
+  }
+  return [
+    ...pages.map((entry) => ({ params: { slug: entry.id }, props: { entry } })),
+    ...posts.map((entry) => ({ params: { slug: entry.id }, props: { entry } })),
+  ];
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+{entry.collection === 'posts'
+  ? <PostLayout post={entry}><Content /></PostLayout>
+  : <PageLayout page={entry}><Content /></PageLayout>}

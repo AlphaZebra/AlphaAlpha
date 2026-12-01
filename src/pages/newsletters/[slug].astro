@@ -1,0 +1,14 @@
+---
+/** One newsletter issue, at /newsletters/<slug>/ as on the WordPress site. */
+import { render } from 'astro:content';
+import PostLayout from '../../layouts/PostLayout.astro';
+import { getNewsletters } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getNewsletters()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<PostLayout post={entry}><Content /></PostLayout>

@@ -1,0 +1,30 @@
+---
+/** The blog ("Lab Notes"): every published post, newest first. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts, formatDate } from '../../lib/content';
+
+const posts = await getPosts();
+---
+<BaseLayout title="Lab Notes">
+  <div class="container list">
+    <h1>Lab Notes</h1>
+    {posts.length === 0 && <p>No posts yet.</p>}
+    {posts.map((p) => (
+      <article>
+        <h2><a href={`/${p.id}/`}>{p.data.title}</a></h2>
+        <p class="meta"><time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time></p>
+        {p.data.description && <p>{p.data.description}</p>}
+      </article>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .list { padding-block: var(--space-xl); max-width: var(--width-prose); }
+  .list h1 { margin-top: 0; }
+  article { border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-lg); margin-bottom: var(--space-lg); }
+  article h2 { font-size: var(--font-size-xl); margin: 0 0 var(--space-xs); }
+  article h2 a { text-decoration: none; }
+  .meta { color: var(--color-text-muted); font-size: var(--font-size-sm); margin: 0 0 var(--space-sm); }
+  article p { margin: 0; }
+</style>

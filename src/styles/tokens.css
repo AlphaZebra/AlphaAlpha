@@ -1,0 +1,61 @@
+/*
+ * Design tokens: the ONLY place this site's colours, fonts, sizes and spacing are set.
+ *
+ * Every site built from the starter has these same variable names; only the values differ.
+ * Components and layouts use var(--…) and never literal values. To change the look, change a
+ * value here. A site that genuinely needs a new token adds it here, with a role-based name
+ * (--color-highlight, not --orange).
+ *
+ * The colour and font names line up with the global settings WordPress page builders store
+ * (Elementor: Primary, Secondary, Text, Accent), so migrated values map across directly.
+ */
+:root {
+  /* Colours (from the Ollie theme's global styles on the WordPress site) */
+  --color-primary: #0693e3;      /* brand colour: links on hover, highlights */
+  --color-on-primary: #ffffff;   /* text on top of --color-primary */
+  --color-secondary: #3b5b6d;    /* second brand colour */
+  --color-accent: #96cbe9;       /* sparing emphasis: focus rings, quote borders */
+  --color-on-accent: #151e23;
+  --color-text: #151e23;
+  --color-text-muted: #3b5b6d;
+  --color-background: #ffffff;
+  --color-surface: #f7f8f8;      /* cards, alternating sections */
+  --color-border: #d9dfe3;
+  --color-header-background: #ffffff;
+  --color-header-text: #151e23;
+  --color-footer-background: #ffffff;
+  --color-button: #151e23;       /* default button; PeakZebra's buttons are dark, not brand blue */
+  --color-on-button: #ffffff;
+
+  /* Fonts. The web font is loaded in fonts.css. */
+  --font-heading: 'Mona Sans', system-ui, sans-serif;
+  --font-body: 'Mona Sans', system-ui, sans-serif;
+
+  /* Type scale (fluid, as on the WordPress site) */
+  --font-size-sm: clamp(0.9rem, 0.86rem + 0.25vw, 1.05rem);
+  --font-size-base: clamp(1rem, 0.95rem + 0.28vw, 1.165rem);
+  --font-size-lg: clamp(1.2rem, 1.05rem + 0.77vw, 1.65rem);
+  --font-size-xl: clamp(1.2rem, 1.05rem + 0.77vw, 1.65rem);
+  --font-size-2xl: clamp(1.5rem, 1.2rem + 1.45vw, 2.35rem);
+  --font-size-3xl: clamp(1.875rem, 1.53rem + 1.75vw, 2.9rem);
+  --line-height-body: 1.5;
+  --line-height-heading: 1.2;
+  --font-weight-body: 430;
+  --font-weight-heading: 800;
+  --letter-spacing-heading: -1px;
+
+  /* Spacing scale */
+  --space-xs: 0.44rem;
+  --space-sm: 0.67rem;
+  --space-md: 1rem;
+  --space-lg: clamp(1.5rem, 4vw, 2rem);
+  --space-xl: clamp(2rem, 5vw, 3rem);
+  --space-2xl: clamp(4rem, 9vw, 7rem);
+
+  /* Shape and layout */
+  --radius: 5px;
+  --radius-lg: 12px;
+  --shadow: 0 2px 8px rgb(0 0 0 / 0.08);
+  --width-page: 1260px;          /* Ollie "wide" size */
+  --width-prose: 740px;          /* Ollie "content" size */
+}

@@ -1,0 +1,31 @@
+{
+  "name": "PeakZebra",
+  "tagline": null,
+  "description": "PeakZebra: small business websites built and edited with AI.",
+  "url": "https://peakzebra.com",
+  "logo": { "src": "/images/logo.png", "alt": "PeakZebra", "width": 151, "height": 56 },
+  "phone": null,
+  "email": null,
+  "address": null,
+  "nav": [
+    { "label": "Start here", "href": "/start/" },
+    { "label": "Newsletter", "href": "/newsletters/" },
+    { "label": "Lab Notes", "href": "/blog/" }
+  ],
+  "cta": null,
+  "footer": {
+    "logo": { "src": "/images/logo-footer.png", "alt": "", "width": 160, "height": 160 },
+    "columns": [
+      {
+        "heading": "Company",
+        "links": [
+          { "label": "About PeakZebra", "href": "/about/" },
+          { "label": "Contact Us", "href": "/contact-page/" },
+          { "label": "Terms of Service", "href": "/terms-of-service/" }
+        ]
+      }
+    ],
+    "copyright": "©2020-26 Robert Richardson for PeakZebra LLC. All rights reserved."
+  },
+  "social": {}
+}

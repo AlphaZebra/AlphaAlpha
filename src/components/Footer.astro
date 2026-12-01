@@ -1,0 +1,52 @@
+---
+/** Site footer: logo, link columns, contact details and social links, all from site.json. */
+import { site } from '../lib/site';
+
+const socials = Object.entries(site.social).filter((e): e is [string, string] => Boolean(e[1]));
+const LABELS: Record<string, string> = { facebook: 'Facebook', linkedin: 'LinkedIn', instagram: 'Instagram', x: 'X', youtube: 'YouTube' };
+const a = site.address;
+const { logo, columns, copyright } = site.footer;
+const hasContact = Boolean(a || site.phone || site.email);
+---
+<footer class="footer">
+  <div class="container cols">
+    <div class="brand">
+      {logo
+        ? <a href="/"><img src={logo.src} alt={logo.alt || site.name} width={logo.width} height={logo.height} loading="lazy" /></a>
+        : <p class="name">{site.name}</p>}
+    </div>
+    {columns.map((col) => (
+      <nav aria-label={col.heading}>
+        <p class="heading">{col.heading}</p>
+        <ul>{col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </nav>
+    ))}
+    {hasContact && (
+      <div>
+        {a && <p>{a.street}<br />{a.town}, {a.region} {a.postcode}</p>}
+        {site.phone && <p><a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{site.phone}</a></p>}
+        {site.email && <p><a href={`mailto:${site.email}`}>{site.email}</a></p>}
+      </div>
+    )}
+    {socials.length > 0 && (
+      <ul class="social" aria-label="Social media">
+        {socials.map(([network, url]) => <li><a href={url} rel="me">{LABELS[network] ?? network}</a></li>)}
+      </ul>
+    )}
+  </div>
+  <p class="container small">{copyright ?? `© ${new Date().getFullYear()} ${site.name}`}</p>
+</footer>
+
+<style>
+  .footer { background: var(--color-footer-background); border-top: 1px solid var(--color-border); margin-top: var(--space-2xl); padding-block: var(--space-2xl) var(--space-xl); font-size: var(--font-size-sm); }
+  .cols { display: flex; flex-wrap: wrap; gap: var(--space-xl); justify-content: space-between; align-items: flex-start; }
+  .brand img { width: 154px; height: auto; display: block; }
+  p { margin: 0 0 var(--space-sm); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { margin-bottom: var(--space-sm); }
+  a { text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .name, .heading { font-family: var(--font-heading); font-weight: var(--font-weight-heading); font-size: var(--font-size-base); }
+  .social { display: flex; gap: var(--space-md); }
+  .small { color: var(--color-text-muted); margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-border); }
+</style>

@@ -1,3 +1,81 @@
+# How this site is built
+
+This is PeakZebra.com, an Astro site built from the standard starter (`~/site-starter`) and migrated from WordPress. Every site from the starter follows the same
+layout, so a change of a given kind always goes in the same place. Keep it that way: follow the
+conventions below, and if a request doesn't fit them, say so rather than working around them.
+
+## Where things go
+
+| To change… | Edit |
+|---|---|
+| Business name, tagline, phone, email, address | `src/data/site.json` |
+| Main menu items, the header button | `src/data/site.json` (`nav`, `cta`) |
+| Social media links | `src/data/site.json` (`social`; `null` hides one) |
+| Colours, fonts, text sizes, spacing, corner rounding | `src/styles/tokens.css` (values only) |
+| Web fonts | `src/styles/fonts.css`, then the font names in `tokens.css` |
+| Home page text | `src/content/pages/home/index.md` |
+| Any other page | `src/content/pages/<slug>/index.md` (or `.mdx`) |
+| Blog posts ("Lab Notes") | `src/content/posts/<slug>/index.md`, images beside it |
+| Newsletter issues | `src/content/newsletters/<slug>/index.md` (served at `/newsletters/<slug>/`) |
+| Category names and URLs | the post's `tags`; WordPress category slugs are kept in `src/data/categories.json` |
+| Logo, footer links, copyright line | `src/data/site.json` (`logo`, `footer`) |
+| Post authors | `src/content/authors/<name>.md` |
+| Images used by pages and posts | next to the content, referenced by relative path |
+| How a kind of element looks or works | its component in `src/components/` |
+| What wraps every page (head, header, footer) | `src/layouts/BaseLayout.astro` |
+
+## Content
+
+- Pages and posts are Markdown (MDX when they need a component). Never paste raw HTML blobs.
+- Front matter is checked against the schemas in `src/content.config.ts`. A missing or misspelled
+  field fails the build, which is intended.
+  - Pages: `title`, optional `description`, `image`, `imageAlt`, `hideTitle` (the page's content has its own heading), `draft`
+  - Posts and newsletter issues: `title`, `date`, optional `description`, `updated`, `author` (an author file name),
+    `tags`, `image`, `imageAlt`, `draft`
+- URLs: a page or post is served at its file path (`pages/about.md` → `/about/`) unless its front
+  matter sets `slug`. Migrated content sets `slug` to keep its WordPress URL. Don't change an
+  existing page's URL unless asked: other sites and search engines link to it.
+- `draft: true` hides an entry from the built site; it still shows in `astro dev`.
+
+## Styling rules
+
+- Every colour, font, size and spacing value comes from a token in `src/styles/tokens.css`, used
+  as `var(--…)`. No literal colours, font names or one-off sizes in components or layouts.
+- The token names are the same on every site. Change values freely; add a new token only when no
+  existing one fits, with a name describing its role (`--color-highlight`, not `--orange`).
+- No inline `style="…"` attributes. Style a component in its own `<style>` block.
+- `src/styles/global.css` holds base element styles only (body, headings, links).
+- `npm run check:conventions` enforces these rules.
+
+## Components
+
+- Start from the components that exist: `Header`, `Footer`, `Button`, `Prose`, `ContactDetails`.
+- Phone, email and address are always read from `site.json`, never typed into a page.
+- A new kind of section (testimonials, service grid, gallery…) becomes a new component in
+  `src/components/` with typed `Props`, not markup repeated across pages.
+- Components belong to this site. Changing one never affects another client's site.
+
+## Migration status
+
+Content was imported from the WordPress site with `node scripts/import-wordpress.mjs` (re-running
+it overwrites `src/content/{pages,posts,newsletters,authors}`, so don't re-run it after hand edits).
+Blockquotes starting **…placeholder:** mark forms, booking widgets, embeds and post lists that
+still need building. Page layouts (covers, columns, buttons) were flattened to plain Markdown and
+are being rebuilt by hand with components; see ROADMAP.md Phase 1.
+
+## Rules for edits
+
+- Change only what the request is about. A request about one page should not change others.
+- Run `npm run check` and `npm run build` before finishing; both must pass.
+
+## Commands
+
+| Command | Does |
+|---|---|
+| `npm run dev` | local preview at http://localhost:4321 |
+| `npm run build` | build the site into `dist/` |
+| `npm run check` | type check plus the styling-rules check |
+
 ## Development
 
 When starting the dev server, use background mode:
@@ -8,15 +86,4 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
-## Documentation
-
-Full documentation: https://docs.astro.build
-
-Consult these guides before working on related tasks:
-
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+Astro documentation: https://docs.astro.build (routing, components, content collections, styling).

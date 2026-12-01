@@ -1,0 +1,32 @@
+---
+/**
+ * Phone, email and address from site.json, so the contact page and anywhere else that shows
+ * them always agree. Anything missing from site.json is simply left out.
+ */
+import { site } from '../lib/site';
+
+const a = site.address;
+const oneLine = a ? `${a.street}, ${a.town}, ${a.region} ${a.postcode}` : null;
+const mapUrl = oneLine ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.name}, ${oneLine}`)}` : null;
+---
+<dl class="contact">
+  {site.phone && <div><dt>Phone</dt><dd><a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{site.phone}</a></dd></div>}
+  {site.email && <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>}
+  {a && (
+    <div>
+      <dt>Address</dt>
+      <dd>
+        <address>{a.street}<br />{a.town}, {a.region} {a.postcode}</address>
+        <a href={mapUrl} rel="noopener">Get directions</a>
+      </dd>
+    </div>
+  )}
+</dl>
+
+<style>
+  .contact { display: grid; gap: var(--space-lg); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin: var(--space-lg) 0 var(--space-xl); }
+  .contact div { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-lg); }
+  dt { font-family: var(--font-heading); font-weight: var(--font-weight-heading); font-size: var(--font-size-lg); margin-bottom: var(--space-sm); }
+  dd { margin: 0; }
+  address { font-style: normal; margin-bottom: var(--space-sm); }
+</style>

@@ -1,0 +1,41 @@
+---
+/** Posts and newsletter issues in one category, at /category/<slug>/ as on the WordPress site. Categories are the `tags` field. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts, getNewsletters, formatDate, categorySlug } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const entries = [...(await getPosts()), ...(await getNewsletters())].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  const names = new Map<string, string>();
+  for (const p of entries) for (const t of p.data.tags) names.set(categorySlug(t), t);
+  return [...names].map(([slug, name]) => ({
+    params: { slug },
+    props: { name, posts: entries.filter((p) => p.data.tags.some((t) => categorySlug(t) === slug)) },
+  }));
+}
+
+const { name, posts } = Astro.props;
+---
+<BaseLayout title={name}>
+  <div class="container list">
+    <p class="kicker">Category</p>
+    <h1>{name}</h1>
+    {posts.map((p) => (
+      <article>
+        <h2><a href={p.collection === 'newsletters' ? `/newsletters/${p.id}/` : `/${p.id}/`}>{p.data.title}</a></h2>
+        <p class="meta"><time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time></p>
+        {p.data.description && <p>{p.data.description}</p>}
+      </article>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .list { padding-block: var(--space-xl); max-width: var(--width-prose); }
+  .kicker { color: var(--color-text-muted); font-size: var(--font-size-sm); margin: 0; }
+  .list h1 { margin-top: 0; }
+  article { border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-lg); margin-bottom: var(--space-lg); }
+  article h2 { font-size: var(--font-size-xl); margin: 0 0 var(--space-xs); }
+  article h2 a { text-decoration: none; }
+  .meta { color: var(--color-text-muted); font-size: var(--font-size-sm); margin: 0 0 var(--space-sm); }
+  article p { margin: 0; }
+</style>
