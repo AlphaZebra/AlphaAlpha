@@ -2,7 +2,7 @@
 /** A link styled as a button. Use for calls to action; use a plain link inside running text. */
 interface Props {
   href: string;
-  variant?: 'primary' | 'accent' | 'outline';
+  variant?: 'primary' | 'brand' | 'accent' | 'outline';  // primary: the site's button colour; brand: the brand colour
   size?: 'md' | 'lg';
 }
 const { href, variant = 'primary', size = 'md' } = Astro.props;
@@ -23,6 +23,8 @@ const { href, variant = 'primary', size = 'md' } = Astro.props;
   .lg { font-size: var(--font-size-lg); padding: var(--space-md) var(--space-xl); }
   .primary { background: var(--color-button); color: var(--color-on-button); }
   .primary:hover { background: var(--color-primary); color: var(--color-on-primary); }
+  .brand { background: var(--color-primary); color: var(--color-on-primary); }
+  .brand:hover { background: var(--color-secondary); color: var(--color-on-primary); }
   .accent { background: var(--color-accent); color: var(--color-on-accent); }
   .accent:hover { background: var(--color-secondary); color: var(--color-on-primary); }
   .outline { border-color: var(--color-button); color: var(--color-button); }

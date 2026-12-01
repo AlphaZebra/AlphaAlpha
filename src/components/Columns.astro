@@ -1,0 +1,22 @@
+---
+/**
+ * Two columns side by side, stacked on small screens. Put the content in the "left" and "right" slots:
+ *   <Columns><div slot="left">…</div><div slot="right">…</div></Columns>
+ */
+interface Props {
+  align?: 'start' | 'center';   // vertical alignment of the two columns
+}
+const { align = 'center' } = Astro.props;
+---
+<div class:list={['columns', align]}>
+  <div class="col"><slot name="left" /></div>
+  <div class="col"><slot name="right" /></div>
+</div>
+
+<style>
+  .columns { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); }
+  .center { align-items: center; }
+  .start { align-items: start; }
+  .col > :global(:first-child) { margin-top: 0; }
+  @media (max-width: 48rem) { .columns { grid-template-columns: 1fr; } }
+</style>

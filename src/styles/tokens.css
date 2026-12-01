@@ -27,6 +27,7 @@
   --color-dark-background: #0f405c; /* dark sections (matches the About photo's background) */
   --color-on-dark: #ffffff;
   --gradient-hero: linear-gradient(135deg, #6d61bd 16%, #0693e3 100%);
+  --color-overlay: #151e23;      /* darkens photos behind white text (Ollie "main") */
   --gradient-shade: linear-gradient(to top, rgb(0 0 0 / 0.7), rgb(0 0 0 / 0.05) 75%); /* keeps text readable over photos */
   --color-button: #151e23;       /* default button; PeakZebra's buttons are dark, not brand blue */
   --color-on-button: #ffffff;

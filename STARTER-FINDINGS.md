@@ -37,7 +37,10 @@ Built as general building blocks; each joins the starter once it turns up on abo
 18. **Ollie's block spacing.** Paragraphs and lists sit a full block gap apart; `Prose` spacing now uses `--space-lg`. Block themes all space blocks this way, so the starter's `Prose` probably should too.
 19. **`Faq` / `FaqItem`** (questions that open to show Markdown answers, using `<details>`, no JavaScript, with schema.org FAQPage markup). Common on small-business sites; maps from the WordPress core Accordion block and page-builder accordion/toggle widgets.
 20. **Centred reading column** on ordinary pages and posts, as block themes lay them out. The starter's text column is left-aligned.
+21. **`Columns` and `Card`** (two-column layout; white box). Small, and common on contact and service pages.
+22. **Shared text lives in one file and is shown by a component**: the bio is the author entry, shown by `AuthorBio` on two pages. Migrated sites repeat blocks across pages (WordPress synced patterns/reusable blocks, page-builder global widgets); the converter should map those to one file plus a component, so an edit happens once.
+23. **`Hero` styles**: `dark` (photo darkened by `--color-overlay`), square corners, optional headline, extra content slot; `Button` gets a `brand` style.
 
 ## Hosting
 
-21. **Redirects for dropped URLs.** PeakZebra drops 19 WordPress URLs (membership pages, login, demo pages, `sample-page`) plus `/category/uncategorized/` and `/author/robert/`. Needs a convention for where redirects live (Astro `redirects` or the host's `_redirects` file).
+24. **Redirects for dropped URLs.** PeakZebra drops 19 WordPress URLs (membership pages, login, demo pages, `sample-page`) plus `/category/uncategorized/` and `/author/robert/`. Needs a convention for where redirects live (Astro `redirects` or the host's `_redirects` file).

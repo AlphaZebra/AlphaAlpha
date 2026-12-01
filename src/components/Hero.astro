@@ -4,6 +4,7 @@
  * button and an optional secondary link.
  *   variant "gradient": the brand gradient (--gradient-hero) over an optional background image
  *   variant "photo":    a photo with a dark shade (--gradient-shade) behind the text, text at the bottom
+ *   variant "dark":     a photo darkened all over (--color-overlay)
  * Put a line break in the title with "\n".
  */
 import type { ImageMetadata } from 'astro';
@@ -12,25 +13,26 @@ import Button from './Button.astro';
 
 interface Link { label: string; href: string }
 interface Props {
-  variant?: 'gradient' | 'photo';
+  variant?: 'gradient' | 'photo' | 'dark';
+  rounded?: boolean;       // rounded corners (default) or square, edge to edge
   kicker?: string;         // small pill label above the headline
-  title: string;
+  title?: string;          // optional: a panel can be just an image and a button
   text?: string;
   primary?: Link;
   secondary?: Link;
   image?: ImageMetadata;   // background image, shown under the gradient
   level?: 1 | 2;           // heading level; 1 when the hero is the page's main heading
 }
-const { variant = 'gradient', kicker, title, text, primary, secondary, image, level = 1 } = Astro.props;
+const { variant = 'gradient', rounded = true, kicker, title, text, primary, secondary, image, level = 1 } = Astro.props;
 const bg = image ? await getImage({ src: image, format: 'webp', width: 1800 }) : null;
-const lines = title.split('\n');
+const lines = title ? title.split('\n') : [];
 const Heading = level === 1 ? 'h1' : 'h2';
 ---
-<section class:list={['hero', variant]}>
+<section class:list={['hero', variant, { square: !rounded }]}>
   {bg && <img class="bg" src={bg.src} alt="" loading="lazy" decoding="async" />}
   <div class="container inner">
     {kicker && <p class="kicker">{kicker}</p>}
-    <Heading class="title">{lines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</Heading>
+    {title && <Heading class="title">{lines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</Heading>}
     {text && <p class="text">{text}</p>}
     {(primary || secondary) && (
       <div class="actions">
@@ -38,6 +40,7 @@ const Heading = level === 1 ? 'h1' : 'h2';
         {secondary && <a class="secondary" href={secondary.href}>{secondary.label}</a>}
       </div>
     )}
+    <slot />
   </div>
 </section>
 
@@ -46,6 +49,8 @@ const Heading = level === 1 ? 'h1' : 'h2';
   .hero::before { content: ''; position: absolute; inset: 0; background: var(--gradient-hero); opacity: 0.8; z-index: -1; }
   .photo { border-radius: var(--radius); min-height: 35rem; display: flex; align-items: flex-end; padding-block: var(--space-xl); margin-bottom: var(--space-lg); }
   .photo .inner { width: 100%; }
+  .dark::before { background: var(--color-overlay); opacity: 0.8; }
+  .square { border-radius: 0; }
   .photo::before { background: var(--gradient-shade); opacity: 1; }
   .photo .title { font-size: var(--font-size-2xl); margin-bottom: var(--space-md); }
   .photo .text { font-size: var(--font-size-sm); max-width: 40ch; margin-bottom: 0; }

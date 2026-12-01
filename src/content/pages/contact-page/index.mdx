@@ -1,0 +1,55 @@
+---
+title: "Contact"
+slug: "contact-page"
+hideTitle: true
+fullWidth: true
+---
+import Section from '../../../components/Section.astro';
+import Hero from '../../../components/Hero.astro';
+import Columns from '../../../components/Columns.astro';
+import Card from '../../../components/Card.astro';
+import FeatureCards from '../../../components/FeatureCards.astro';
+import Placeholder from '../../../components/Placeholder.astro';
+import Button from '../../../components/Button.astro';
+import heroBackground from './hero-phone-background.webp';
+import ctaPhoto from './startup-image-9.webp';
+import EmailIcon from './icon-email.svg';
+import ChatIcon from './icon-chat.svg';
+
+<Hero
+  variant="dark"
+  rounded={false}
+  title="Contact"
+  text="Contact us if you have any questions or want to learn more about the PeakZebra platform"
+  image={heroBackground}
+/>
+
+<Section tone="surface">
+<Columns>
+<div slot="left">
+
+## Have questions? We’re ready to help.
+
+<hr />
+
+<FeatureCards variant="list" items={[
+  { icon: EmailIcon, title: 'Expedited Email Support', text: 'Tried and true email. Send us an email and we’ll get back to you within 24 hours with a detailed and helpful answer.' },
+  { icon: ChatIcon, title: 'Chat with our sales team', text: 'Have a unique company structure that may need unique solutions? Chat with our sales team to see how we can help.' },
+]} />
+
+</div>
+<div slot="right">
+<Card>
+
+### Send us an email
+
+<Placeholder label="Contact form" note="Name, email and message, sent through Fluent Forms on the WordPress site." />
+
+</Card>
+</div>
+</Columns>
+</Section>
+
+<Hero variant="dark" rounded={false} image={ctaPhoto}>
+<Button href="/get-started-for-free/" variant="brand">Get started for free today</Button>
+</Hero>

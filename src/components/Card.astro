@@ -1,0 +1,10 @@
+---
+/** A white box with rounded corners, for setting something apart (a form, a highlighted note). */
+---
+<div class="card"><slot /></div>
+
+<style>
+  .card { background: var(--color-background); color: var(--color-text); border-radius: var(--radius); padding: var(--space-lg); }
+  .card > :global(:first-child) { margin-top: 0; }
+  .card > :global(:last-child) { margin-bottom: 0; }
+</style>

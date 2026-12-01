@@ -1,0 +1,18 @@
+---
+/**
+ * An author's biography, from src/content/authors/<author>.md (the Markdown body), with a heading.
+ * Keeping the bio in the author file means it is written once and shown wherever it's needed.
+ */
+import { getEntry, render } from 'astro:content';
+
+interface Props {
+  author: string;     // author file name, e.g. "robert"
+  heading?: string;
+}
+const { author, heading } = Astro.props;
+const entry = await getEntry('authors', author);
+if (!entry) throw new Error(`AuthorBio: no author file src/content/authors/${author}.md`);
+const { Content } = await render(entry);
+---
+{heading && <h2>{heading}</h2>}
+<Content />

@@ -19,7 +19,7 @@ conventions below, and if a request doesn't fit them, say so rather than working
 | Newsletter issues | `src/content/newsletters/<slug>/index.md` (served at `/newsletters/<slug>/`) |
 | Category names and URLs | the post's `tags`; WordPress category slugs are kept in `src/data/categories.json` |
 | Logo, footer links, copyright line | `src/data/site.json` (`logo`, `footer`) |
-| Post authors | `src/content/authors/<name>.md` |
+| Post authors; Robert's bio (shown on the home and About pages) | `src/content/authors/<name>.md` |
 | Images used by pages and posts | next to the content, referenced by relative path |
 | How a kind of element looks or works | its component in `src/components/` |
 | What wraps every page (head, header, footer) | `src/layouts/BaseLayout.astro` |
@@ -55,6 +55,8 @@ conventions below, and if a request doesn't fit them, say so rather than working
     `rounded`, `align`), `SectionHeader` (small label + heading), `Hero`, `FeatureCards`,
     `PullQuote`, `LatestPosts` / `PostCard`, `PhotoPanel`, `Embed`
   - `Faq` with `FaqItem question="…"` blocks; the answer is the Markdown inside each (see `src/content/pages/faqs/index.mdx`)
+  - Layout helpers: `Columns` (two columns, `slot="left"` / `slot="right"`), `Card` (white box)
+  - `AuthorBio author="robert"` shows the bio from `src/content/authors/robert.md`
   - `Placeholder` marks a WordPress feature not yet rebuilt (forms, booking); keep it visible
 - A page with a designed layout is an `.mdx` file that imports these components and puts its
   text between them as Markdown (see `src/content/pages/home/index.mdx`).

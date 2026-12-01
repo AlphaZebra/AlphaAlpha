@@ -1,0 +1,15 @@
+---
+title: "About"
+slug: "about"
+hideTitle: true
+fullWidth: true
+---
+import PhotoPanel from '../../../components/PhotoPanel.astro';
+import AuthorBio from '../../../components/AuthorBio.astro';
+import robertPhoto from './robert-smaller-1000-x-400-px.png';
+
+{/* The bio itself lives in src/content/authors/robert.md, shared with the home page. */}
+
+<PhotoPanel image={robertPhoto} alt="Robert Richardson" focus="94% 56%">
+<AuthorBio author="robert" heading="About Robert and PeakZebra" />
+</PhotoPanel>
