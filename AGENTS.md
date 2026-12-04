@@ -23,6 +23,7 @@ conventions below, and if a request doesn't fit them, say so rather than working
 | Images used by pages and posts | next to the content, referenced by relative path |
 | How a kind of element looks or works | its component in `src/components/` |
 | What wraps every page (head, header, footer) | `src/layouts/BaseLayout.astro` |
+| What the contact form does with a message | `src/actions/index.ts` (`contact`); recipient and sender are env vars, see below |
 
 ## Content
 
@@ -58,6 +59,7 @@ conventions below, and if a request doesn't fit them, say so rather than working
   - Layout helpers: `Columns` (two columns, `slot="left"` / `slot="right"`), `Card` (white box)
   - `AuthorBio author="robert"` shows the bio from `src/content/authors/robert.md`
   - `NewsletterSignup action="…/subscribe"`: light email signup that hands off to the newsletter provider (no iframe embed)
+  - `ContactForm` (optional `button`, `success` text): name/email/message form, sent by the `contact` Action. Use it wherever a WordPress form plugin's contact form was
   - `Placeholder` marks a WordPress feature not yet rebuilt (forms, booking); keep it visible
 - A page with a designed layout is an `.mdx` file that imports these components and puts its
   text between them as Markdown (see `src/content/pages/home/index.mdx`).
@@ -74,6 +76,18 @@ it overwrites `src/content/{pages,posts,newsletters,authors}`, so don't re-run i
 still need building. Page layouts (covers, columns, buttons) were flattened to plain Markdown and
 are being rebuilt by hand with components; see ROADMAP.md Phase 1.
 
+## Server code and hosting
+
+The site deploys to Cloudflare Workers (`@astrojs/cloudflare`, settings in `wrangler.jsonc`). Pages
+are still prebuilt static HTML; only Astro Actions (`src/actions/`) and pages with
+`export const prerender = false` (just `src/pages/contact-sent.astro`, the no-JavaScript fallback
+for `ContactForm`) run on the server. Keep it that way: don't make a content page on-demand.
+
+Server settings are declared in `astro.config.mjs` (`env.schema`) and read with `astro:env/server`,
+never `process.env`. The contact form needs `RESEND_API_KEY`, `CONTACT_TO` and `CONTACT_FROM`: in
+`.dev.vars` locally (see `.dev.vars.example`; never commit it) and as Worker secrets in Cloudflare
+(`npx wrangler secret put <NAME>`).
+
 ## Rules for edits
 
 - Change only what the request is about. A request about one page should not change others.
@@ -86,6 +100,7 @@ are being rebuilt by hand with components; see ROADMAP.md Phase 1.
 | `npm run dev` | local preview at http://localhost:4321 |
 | `npm run build` | build the site into `dist/` |
 | `npm run check` | type check plus the styling-rules check |
+| `npx wrangler deploy` | after `npm run build`, deploy to Cloudflare |
 
 ## Development
 

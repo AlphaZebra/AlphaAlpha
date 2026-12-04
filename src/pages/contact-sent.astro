@@ -1,0 +1,45 @@
+---
+/**
+ * Where the ContactForm posts when JavaScript is unavailable. Runs the `contact` Action on the
+ * server and reports the result. Rendered on demand (every other page is static).
+ */
+import { actions, isInputError } from 'astro:actions';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+
+export const prerender = false;
+
+const result = Astro.getActionResult(actions.contact);
+if (!result) return Astro.redirect('/contact-page/');
+
+const problems = result.error && isInputError(result.error)
+  ? Object.values(result.error.fields).flatMap((m) => m ?? [])
+  : [];
+// Send people back to the page the form was on, if it was on this site.
+const referer = URL.parse(Astro.request.headers.get('referer') ?? '');
+const back = referer?.origin === Astro.url.origin ? referer.pathname : '/contact-page/';
+---
+<BaseLayout title={result.error ? 'Message not sent' : 'Message sent'}>
+  <div class="container result">
+    {result.error ? (
+      <>
+        <h1>Your message wasn’t sent</h1>
+        {problems.length > 0
+          ? <ul>{problems.map((p) => <li>{p}</li>)}</ul>
+          : <p>Something went wrong on our side. Please try again in a few minutes.</p>}
+        <Button href={back}>Go back to the form</Button>
+      </>
+    ) : (
+      <>
+        <h1>Thanks for your message</h1>
+        <p>It’s on its way, and we’ll reply soon.</p>
+        <Button href="/">Go to the home page</Button>
+      </>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .result { padding-block: var(--space-2xl); }
+  .result h1 { margin-top: 0; }
+</style>

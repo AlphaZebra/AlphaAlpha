@@ -14,8 +14,10 @@
     "check:conventions": "node scripts/check-conventions.mjs"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^14.4.10",
     "@astrojs/mdx": "^8.1.6",
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "wrangler": "^4.170.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

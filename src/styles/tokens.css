@@ -31,6 +31,7 @@
   --gradient-shade: linear-gradient(to top, rgb(0 0 0 / 0.7), rgb(0 0 0 / 0.05) 75%); /* keeps text readable over photos */
   --color-button: #151e23;       /* default button; PeakZebra's buttons are dark, not brand blue */
   --color-on-button: #ffffff;
+  --color-error: #b3261e;        /* form validation and failure messages */
 
   /* Fonts. The web font is loaded in fonts.css. */
   --font-heading: 'Mona Sans', system-ui, sans-serif;

@@ -1,0 +1,8 @@
+// Cloudflare Worker settings. The Astro adapter fills in the entry point and the static
+// assets binding at build time; deploy with `npm run build && npx wrangler deploy`.
+// Secrets (RESEND_API_KEY, CONTACT_TO, CONTACT_FROM): `npx wrangler secret put <NAME>`.
+{
+  "name": "peakzebra",
+  "compatibility_date": "2026-11-23",
+  "observability": { "enabled": true }
+}
