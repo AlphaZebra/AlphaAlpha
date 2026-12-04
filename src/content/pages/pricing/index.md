@@ -4,7 +4,7 @@ slug: "pricing"
 description: "How PeakZebra pricing works during the pilot: a one-time move and a monthly fee for hosting and changes."
 ---
 
-PeakZebra is in its pilot phase, and I’m pricing site by site. Every quote has the same two parts.
+PeakZebra is in its pilot phase, and we’re pricing site by site. Every quote has the same two parts.
 
 ## Moving your site
 
@@ -22,4 +22,4 @@ A monthly fee that covers hosting on your own domain, keeping the site running, 
 
 ## Getting a number
 
-[Request a call](/booking/). I’ll look at your site first, and you’ll have a quote for both parts afterwards.
+[Request a call](/booking/). We’ll look at your site first, and you’ll have a quote for both parts afterwards.
