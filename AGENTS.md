@@ -1,6 +1,6 @@
 # How this site is built
 
-This is PeakZebra.com, an Astro site built from the standard starter (`~/site-starter`) and migrated from WordPress. Every site from the starter follows the same
+This is PeakZebra.com, an Astro site built from the standard starter (`~/Projects/site-starter`) and migrated from WordPress. Every site from the starter follows the same
 layout, so a change of a given kind always goes in the same place. Keep it that way: follow the
 conventions below, and if a request doesn't fit them, say so rather than working around them.
 
@@ -70,8 +70,11 @@ conventions below, and if a request doesn't fit them, say so rather than working
 
 ## Migration status
 
-Content was imported from the WordPress site with `node scripts/import-wordpress.mjs` (re-running
-it overwrites `src/content/{pages,posts,newsletters,authors}`, so don't re-run it after hand edits).
+Content was imported from the WordPress site with the general importer in `~/Projects/wp-migrate`
+(`node ~/Projects/wp-migrate/src/import.mjs --out .`, settings in `migrate.json`). Re-running it replaces
+`src/content/{pages,posts,newsletters,authors}`, so don't re-run it after hand edits.
+`node ~/Projects/wp-migrate/src/compare.mjs --old https://peakzebra.com --new http://localhost:4321 <paths>`
+scores how closely pages match the WordPress originals.
 `Placeholder` components and blockquotes starting **…placeholder:** mark forms, booking widgets, embeds and post lists that
 still need building. Page layouts (covers, columns, buttons) were flattened to plain Markdown and
 are being rebuilt by hand with components; see ROADMAP.md Phase 1.

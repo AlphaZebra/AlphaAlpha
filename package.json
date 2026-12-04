@@ -22,8 +22,6 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "playwright": "^1.65.1",
-    "turndown": "^7.2.5",
-    "turndown-plugin-gfm": "^1.0.2",
     "typescript": "^6.0.3"
   }
 }

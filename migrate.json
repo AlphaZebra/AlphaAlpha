@@ -1,0 +1,5 @@
+{
+  "site": "https://peakzebra.com",
+  "skipPages": ["^startup-", "^membership-", "^sample-page$", "^login$", "^your-profile$", "^blog$", "^newsletters$"],
+  "postTypes": { "newsletter": "newsletters" }
+}

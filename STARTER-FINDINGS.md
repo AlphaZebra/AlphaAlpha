@@ -1,6 +1,6 @@
 # Starter findings from the PeakZebra migration
 
-Things the PeakZebra migration needed that the starter (`~/site-starter`) doesn't have. Input
+Things the PeakZebra migration needed that the starter (`~/Projects/site-starter`) doesn't have. Input
 for ROADMAP item 6: anything that also turns up on the next two or three migrated sites moves
 into the starter.
 
