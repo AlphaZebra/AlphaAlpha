@@ -1,8 +1,8 @@
 # Roadmap: WordPress → Astro migration service
 
-**Goal:** hand the pipeline a WordPress site URL and get back a finished Astro site, with dynamic plugin features replaced. Host the site, and give the client an interface where they request changes in plain language and AI makes them.
+**Goal:** hand the pipeline a WordPress site URL and get back a finished Astro site, with dynamic plugin features replaced. Host the site, and give the client an interface where they can edit text and images directly, or request bigger changes in plain language and have AI make them.
 
-**Guiding principle:** every migrated site uses the same code layout: content as Markdown in fixed folders, the same starter set of components, and all settings and design values in a few known files. Sites can look completely different, but an edit of a given kind always goes in the same place. That predictability is what lets AI make client edits safely, so the layout is defined first (item 1) and everything else produces sites in it.
+**Guiding principle:** every migrated site uses the same code layout: content as Markdown in fixed folders, the same starter set of components, and all settings and design values in a few known files. Sites can look completely different, but an edit of a given kind always goes in the same place. That predictability is what lets AI make client edits safely, and lets an editor show clients the text they can change, so the layout is defined first (item 1) and everything else produces sites in it.
 
 PeakZebra.com is the first test case and the reference migration.
 
@@ -16,6 +16,7 @@ PeakZebra.com is the first test case and the reference migration.
   - Only the obvious components to start (BaseLayout, Header, Footer, Prose, Button), with typed props
   - Design tokens: one fixed set of semantic CSS variable names (colours, fonts, spacing, radius) shared by every site, with per-site values in one file; components use only these variables, never literal values. Names align with the globals Elementor, Divi and `theme.json` already store (primary, secondary, text, accent), so migration can map them directly
   - Site settings (name, navigation, social links) in data files, not hard-coded
+  - Editable text in fields: any text a client might change (headlines, intros, button labels, card text) lives in content fields or data files, and components only lay it out. Designed pages read their text from fields instead of having it written into component markup, so a direct editor can show it as a form field or edit it on the page
   - Per-site `AGENTS.md` describing the conventions
   - Banned: inline styles, generated class names
 - [ ] **2. Repo layout:** each migrated site gets its own repo when it's migrated (growing-graham is PeakZebra's). Each site gets its own copy of the starter components and owns them; a client's request only ever changes that client's repo. Fixes worth spreading (bugs, accessibility, security) are rolled out site by site by script or AI, each checked with screenshot comparison before deploy.
@@ -33,6 +34,8 @@ PeakZebra.com is the first test case and the reference migration.
 ## Phase 1: PeakZebra by hand
 
 - [ ] **5. Migrate PeakZebra into the skeleton,** partly by hand, adding components as the site needs them, to get a known-good example of correct output
+  - Move the text of its designed pages (home, about, how it works, start, contact, FAQs) out of component markup into editable fields, so they follow the editable-text convention
+  - Trial direct editors on it (item 31): Keystatic, which runs locally now, against TinaCMS and CloudCannon. The test: a client changes the home page headline, sees it on the page straight away, and publishes it through a draft
 - [ ] **6. Grow the starter template from real sites:** migrate 2–3 test-set prospects by hand or half by hand (at least one Elementor site)
   - A component joins the starter set once it has turned up on about three sites (PeakZebra included); one-offs stay in their site
   - Revise the conventions wherever these migrations showed problems
@@ -114,18 +117,26 @@ PeakZebra.com is the first test case and the reference migration.
 - [ ] **28. Go-live script:** domains and DNS, redirects, checks that leave the client's email records untouched
 - [ ] **29. Backend for dynamic features:** where form submissions, member data, etc. live on the platform
 
-## Phase 11: Client change-request interface
+## Phase 11: Client editing
+
+Two ways to change a site, sharing one publishing path: direct edits for small changes the client wants to try out themselves, and AI requests for anything else.
 
 - [ ] **30. Request flow:** client types a request → agent makes the change in an isolated environment → preview link → client approves → deploy
-- [ ] **31. Safety rails:** limits on what a request can change, cost and usage caps, git history with one-click rollback, escalation for out-of-scope requests
-- [ ] **32. Accounts, billing, and change history** per client
+  - A request can ask for options ("three versions of this headline") and get a preview of each to choose from
+- [ ] **31. Direct editing:** clients change text and images themselves, without a GitHub account
+  - The change shows on the page as they type, so trying several wordings takes seconds, not a rebuild each time
+  - Covers the editable fields from item 1 on every page, designed pages included; layout, components and design tokens change only by request
+  - Edits are saved as a draft (a branch), not straight to the live site; publishing goes through the same checks as an AI edit
+  - Editor chosen from the trial in item 5
+- [ ] **32. Safety rails** for both kinds of change: drafts until published, screenshot checks before deploy, limits on what a request can change, cost and usage caps, git history with one-click rollback, escalation for out-of-scope requests
+- [ ] **33. Accounts, billing, and change history** per client
 
 ## Phase 12: Commercial launch
 
-- [ ] **33. Pricing:** one-time migration fee plus monthly hosting and editing
-- [ ] **34. Onboarding:** client intake and permission to access their site
-- [ ] **35. Legal:** terms of service, content ownership, licences (premium theme assets and commercial fonts don't always transfer)
-- [ ] **36. Launch:** PeakZebra as showcase, then a few pilot clients
+- [ ] **34. Pricing:** one-time migration fee plus monthly hosting and editing
+- [ ] **35. Onboarding:** client intake and permission to access their site
+- [ ] **36. Legal:** terms of service, content ownership, licences (premium theme assets and commercial fonts don't always transfer)
+- [ ] **37. Launch:** PeakZebra as showcase, then a few pilot clients
 
 ---
 
@@ -134,6 +145,7 @@ PeakZebra.com is the first test case and the reference migration.
 - **Phases 0–1 matter most,** because everything later depends on the standard structure.
 - **Phase 3 comes before conversion on purpose,** so each converter step is checked as it's built.
 - **Phases 7–8 can run alongside 4–6** if dynamic features or AI editing need to be shown to prospects sooner.
+- **Direct editing is built in Phase 11, but its groundwork comes early:** the editable-text convention (item 1) and the editor trial (item 5) shape how content is stored, so every site migrated before then would need converting.
 
 ### Existing tools to reuse or study
 
@@ -141,3 +153,4 @@ PeakZebra.com is the first test case and the reference migration.
 - [wp-astro-mcp](https://awesome.ecosyste.ms/projects/github.com%2Fvapvarun%2Fwp-astro-mcp): early MCP server for WordPress → Astro via the REST API; reference, not foundation
 - [Astro: Migrating from WordPress](https://docs.astro.build/en/guides/migrate-to-astro/from-wordpress/) and [Headless WordPress & Astro](https://docs.astro.build/en/guides/cms/wordpress/)
 - Libraries: turndown / rehype (HTML → Markdown), Playwright, pixelmatch
+- Direct editors (item 31): [Keystatic](https://keystatic.com/) (form editor, git-based; local mode set up in growing-graham), [TinaCMS](https://tina.io/) (git-based, edits on the page with a live preview), [CloudCannon](https://cloudcannon.com/) (commercial visual editor with Astro support)
