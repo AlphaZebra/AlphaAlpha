@@ -80,7 +80,8 @@
     "copyright": "©2020-26 Robert Richardson for PeakZebra LLC. All rights reserved.",
     "legal": [
       {
-        "label": "Privacy Policy"
+        "label": "Privacy Policy",
+        "href": "/privacy-policy/"
       },
       {
         "label": "Terms of Service",

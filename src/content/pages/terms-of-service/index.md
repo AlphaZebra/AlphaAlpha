@@ -1,150 +1,94 @@
 ---
 title: "Terms of Service"
 slug: "terms-of-service"
+description: "The terms for PeakZebra's service: moving your WordPress site to Astro, hosting it, and making the changes you ask for."
 hideTitle: true
 ---
 
 ## PeakZebra Terms of Service
 
-**Last Updated:** October 28, 2025
+**Last updated:** December 4, 2026
 
-These Terms of Service (“**Terms**”) govern your access to and use of the PeakZebra software-as-a-service platform, related products, integrations, and websites (collectively, the “**Service**”).
+These terms cover the services PeakZebra LLC (“PeakZebra”, “we”, “us”) provides: moving your website from WordPress to a new site, hosting that site, and making the changes you ask for (together, the “Service”). They apply alongside the quote you accept from us. If your quote and these terms disagree, the quote wins.
 
-By registering an account, subscribing, or otherwise using the Service, you agree to be bound by these Terms. If you do not agree to these Terms, you may not access or use the Service.
+By accepting a quote or using the Service, you agree to these terms on behalf of yourself and the business you represent.
 
-* * *
+PeakZebra is in its pilot phase. Some parts of the Service are done by hand while we build them out, and we’ll tell you plainly if something you need isn’t something we can do yet.
 
-## 1\. **Description of the Service**
+## 1. Moving your site
 
-PeakZebra provides a hosted, fully configured publishing and monetization platform designed to support newsletters, membership programs, courses, video content, and related creator offerings.
+- Before we start, we agree a quote that says what we’ll move, which plugin features we’ll replace and how, and what the move costs.
+- We aim to bring across your pages, posts, images and design, and to keep every page at its current web address. Pages we agree to drop are redirected. The new site won’t be identical to the old one in every detail, and features that depend on WordPress plugins are rebuilt or replaced as described in your quote.
+- You’ll review the new site before it goes live, and it goes live only when you approve it.
+- Some things can’t legally come across: premium themes, plugins, commercial fonts and stock images are licensed to you for WordPress or for one site, and those licences don’t always allow reuse. Where that’s the case, we’ll use a licensed or free alternative and tell you.
+- Your WordPress site stays with your current host until you cancel it there; we don’t cancel it for you. When we move your domain to the new site, we leave your email settings as they are.
 
-The Service enables you to manage your content, build and engage with your audience, and integrate with third-party services, including but not limited to payment processors (e.g., Stripe) and email service providers. You retain ownership and administrative control over your connected third-party accounts.
+## 2. Hosting
 
-* * *
+- We host your site on third-party infrastructure (currently Cloudflare) on your own domain.
+- We work to keep your site fast, secure and available, but we can’t guarantee it will never be down or that it will be free of errors.
+- Every version of your site is kept in version history, so a change can be undone.
 
-## 2\. **Eligibility**
+## 3. Changes you ask for
 
-You must be at least 18 years of age and have the legal capacity to enter into a binding contract to use the Service. By registering an account, you represent and warrant that all information you provide is accurate and complete.
+- Your monthly fee includes the changes you ask for, within the scope set out in your quote. Typical included changes are editing text, adding posts and pages, swapping images and adjusting colours.
+- Larger work, such as a redesign, a new feature or a new integration, isn’t included. We’ll tell you when a request falls outside the included scope and, if you’d like, quote it separately before doing any work.
+- Changes are made with the help of AI tools and checked before you see them. You’ll get a preview, and the change goes live when you approve it. You’re responsible for checking that what you approve is accurate.
+- We may decline a request that would break the law, infringe someone else’s rights, or put the site or our systems at risk.
 
-* * *
+## 4. Fees and payment
 
-## 3\. **Account Registration and Security**
+- The move is a one-time fee, and hosting and changes are a monthly fee. Both are set in your quote, along with when they’re due.
+- Monthly fees are billed in advance and aren’t refundable for a month already started, except where the law requires.
+- We may change our monthly prices with at least 30 days’ notice by email. Pilot pricing stays as quoted for the period stated in your quote.
+- You’re responsible for applicable taxes and for the services you pay for directly, such as your domain registration, your email provider and your newsletter provider.
+- If a payment is more than 30 days late, we may pause changes until it’s paid. We’ll tell you before we do.
 
--   You are responsible for maintaining the confidentiality of your account credentials and for all activity that occurs under your account.
--   You agree to notify PeakZebra immediately of any unauthorized access or use of your account.
--   You are responsible for ensuring that your use of the Service complies with all applicable laws, including but not limited to privacy, consumer protection, and intellectual property laws.
+## 5. Ownership
 
-* * *
+- Your content is yours: text, images, logos, posts and anything else you supply or we move from your old site. We claim no ownership of it.
+- Your site is yours too. Once your fees are paid, you may have a full copy of your site’s code and content at any time, and use, change and host it anywhere you like.
+- PeakZebra keeps ownership of its own tools: the software we use to move, check and maintain sites. We may reuse general-purpose building blocks we develop on other sites, but never your content or anything specific to your business.
 
-## 4\. **Ownership and Control**
+## 6. Your responsibilities
 
--   You retain full ownership of all content you create, your subscriber and customer data, your Stripe account, and any other third-party accounts you connect to the Service.
--   PeakZebra does not claim any ownership rights in your content or audience data.
--   You may export your data at any time, subject to the terms and technical limitations of third-party services.
--   PeakZebra retains all rights, title, and interest in and to the Service, including all software, technology, and related intellectual property.
+- You confirm you have the right to use the content you give us or ask us to move, and to give us access to your WordPress site, domain and related accounts.
+- You agree not to use your site for anything unlawful, deceptive, infringing or harmful, including spam and malware. We may suspend a site that breaks this rule, telling you why.
+- You’re responsible for the legal requirements that apply to your own business and site, such as the privacy notices your visitors need.
 
-* * *
+## 7. Information on your site
 
-## 5\. **Subscription Plans and Payment**
+- Messages people send through forms on your site are delivered to you. We don’t sell them or use them for anything except delivering them and running the Service.
+- How we handle personal information is described in our Privacy Policy.
 
--   Access to the Service requires an active subscription. Subscription tiers, pricing, and features are set forth at the time of enrollment.
--   Subscription fees are billed in advance and are non-refundable, except as required by applicable law.
--   If you downgrade or cancel your subscription, your access will continue through the end of the current billing period.
--   PeakZebra reserves the right to modify subscription pricing or features with reasonable advance notice.
--   All payments you collect from your audience flow directly to your own Stripe account. PeakZebra does not hold or process your subscriber funds.
+## 8. Third-party services
 
-* * *
+The Service relies on other companies, such as Cloudflare for hosting and email-sending services for your site’s forms. Their own terms apply to them, and we aren’t responsible for their outages or failures, though we’ll work to keep your site running if one of them has a problem.
 
-## 6\. **Fees and Taxes**
+## 9. Cancelling and leaving
 
--   You are responsible for all taxes, duties, and government charges related to your use of the Service and to any payments received from your audience.
--   Third-party services you use (e.g., Stripe or email service providers) may charge their own fees, which are your sole responsibility.
--   PeakZebra may charge additional service fees for optional add-ons or upgrades, which will be disclosed prior to activation.
+- You can cancel your monthly plan at any time by telling us. Your site stays live and supported until the end of the month you’ve paid for.
+- When you leave, we’ll give you a full copy of your site’s code and content and help you point your domain wherever you’re moving to, for up to 30 days after your last paid month. There’s no fee for leaving.
+- We may end the Service for repeated non-payment or a serious breach of these terms, with notice by email. You still get your site copy, once outstanding fees are paid.
+- We may also stop offering the Service altogether. If we do, we’ll give you at least 60 days’ notice and the same help to move your site.
 
-* * *
+## 10. Warranties and liability
 
-## 7\. **Acceptable Use**
+- We’ll do the work with reasonable skill and care. Beyond that, and as far as the law allows, the Service is provided without other warranties, express or implied.
+- As far as the law allows, we aren’t liable for indirect or consequential losses, such as lost profits, revenue, data or business opportunities.
+- Our total liability to you for any claim is limited to the fees you paid us in the 12 months before the claim.
+- You agree to cover our reasonable costs if someone brings a claim against us because of content you supplied or a change you asked for and approved.
 
-You agree not to use the Service to:
+## 11. Governing law
 
--   Send spam or other unsolicited communications in violation of applicable laws.
--   Publish, distribute, or promote unlawful, infringing, defamatory, or fraudulent content.
--   Mislead or defraud subscribers, customers, or other users.
--   Interfere with or attempt to disrupt the integrity, security, or performance of the Service.
+These terms are governed by the laws of the Commonwealth of Pennsylvania. Any dispute will be handled in the state or federal courts for Delaware County, Pennsylvania.
 
-PeakZebra reserves the right to suspend or terminate accounts found to be in violation of this section.
+## 12. Changes to these terms
 
-* * *
+We may update these terms. If a change matters to you, we’ll email you at least 30 days before it takes effect. If you don’t agree to the change, you can cancel before then.
 
-## 8\. **Third-Party Services and Integrations**
+## 13. Contact
 
--   The Service enables integrations with third-party providers, including but not limited to Stripe, email service providers, analytics platforms, and WordPress plugins.
--   Your use of third-party services is governed solely by their respective terms and policies.
--   PeakZebra is not responsible for the performance, security, or availability of third-party services.
--   If you disconnect or lose access to a third-party service, certain functionality may be impaired or unavailable.
+Questions about these terms can be sent through our [contact page](/contact-page/).
 
-* * *
-
-## 9\. **Data and Privacy**
-
--   You own your subscriber and customer data and are responsible for complying with all applicable privacy and data protection laws, including any required consents or notices.
--   PeakZebra will not sell or share your subscriber data with third parties for marketing purposes.
--   Additional details regarding the collection and use of personal data are provided in our Privacy Policy.
-
-* * *
-
-## 10\. **Service Availability and Modifications**
-
--   PeakZebra strives to maintain reliable and secure service but does not guarantee uninterrupted uptime or error-free operation.
--   PeakZebra may update, enhance, or modify the Service at any time, including the addition or removal of features.
--   Material changes that impact your use of the Service will be communicated in advance when feasible.
-
-* * *
-
-## 11\. **Cancellation and Termination**
-
--   You may cancel your subscription at any time through your account settings. Your subscription will remain active until the end of the billing period.
--   PeakZebra may suspend or terminate your account for material violations of these Terms, non-payment, or legal requirements.
--   Upon termination, you may export your content and subscriber data, subject to third-party service terms.
--   PeakZebra may also terminate or suspend access to the Service in the event of technical, operational, or security risks.
-
-* * *
-
-## 12\. **Disclaimers**
-
--   The Service is provided on an “as is” and “as available” basis, without warranties of any kind, whether express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, or non-infringement.
--   PeakZebra does not warrant that the Service will be uninterrupted, error-free, or free of harmful components.
-
-* * *
-
-## 13\. **Limitation of Liability**
-
--   To the maximum extent permitted by law, PeakZebra shall not be liable for indirect, incidental, special, consequential, or punitive damages, including loss of revenue, profits, data, goodwill, or business opportunities.
--   In no event shall PeakZebra’s total liability to you exceed the total amount of subscription fees paid by you to PeakZebra during the twelve (12) months preceding the claim.
-
-* * *
-
-## 14\. **Governing Law and Jurisdiction**
-
-These Terms shall be governed by and construed in accordance with the laws of the State of \[Your State\], without regard to conflict of law principles.
-
-Any disputes arising out of or in connection with these Terms shall be brought exclusively in the state or federal courts located in Delaware County, Pennsylvania, and you consent to the personal jurisdiction of such courts.
-
-* * *
-
-## 15\. **Changes to These Terms**
-
-PeakZebra may amend these Terms from time to time. If material changes are made, we will provide notice through the platform or by email. Your continued use of the Service following the effective date of any changes constitutes acceptance of the revised Terms.
-
-* * *
-
-## 16\. **Contact Information**
-
-For questions regarding these Terms or the Service, please contact:
-
-**PeakZebra**  
-PeakZebra LLC  
-info@peakzebra.com  
-PeakZebra.com  
-
-* * *
+PeakZebra LLC
