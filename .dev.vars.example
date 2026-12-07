@@ -3,3 +3,5 @@
 RESEND_API_KEY=re_xxxxxxxxxxxx
 CONTACT_TO=you@example.com
 CONTACT_FROM="Website <website@yourdomain.com>"
+# Optional: where booking-form call requests go (defaults to CONTACT_TO)
+BOOKING_TO=you@example.com

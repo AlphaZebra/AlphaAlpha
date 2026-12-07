@@ -26,6 +26,8 @@ export default defineConfig({
       RESEND_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
       CONTACT_TO: envField.string({ context: 'server', access: 'secret', optional: true }),
       CONTACT_FROM: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // Where Zoom call requests from the booking form go; CONTACT_TO if not set.
+      BOOKING_TO: envField.string({ context: 'server', access: 'secret', optional: true }),
     },
   },
 });

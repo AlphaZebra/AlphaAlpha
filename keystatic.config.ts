@@ -224,12 +224,63 @@ const homePage = singleton({
   },
 });
 
+// ---- Call booking times: src/data/booking.json ------------------------------------------
+// The BookingForm offers every listed day at every listed time (src/lib/booking.ts).
+
+const timeOptions = Array.from({ length: 25 }, (_, i) => {
+  const minutes = 7 * 60 + i * 30; // 7:00 AM to 7:00 PM, every half hour
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  const value = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+  const label = `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
+  return { label, value };
+});
+
+const booking = singleton({
+  label: 'Booking times',
+  path: 'src/data/booking',
+  format: { data: 'json' },
+  schema: {
+    timeZone: fields.select({
+      label: 'Time zone',
+      description: 'The times below are in this zone, and the form shows them in it.',
+      options: [
+        { label: 'Eastern (New York)', value: 'America/New_York' },
+        { label: 'Central (Chicago)', value: 'America/Chicago' },
+        { label: 'Mountain (Denver)', value: 'America/Denver' },
+        { label: 'Arizona (Phoenix)', value: 'America/Phoenix' },
+        { label: 'Pacific (Los Angeles)', value: 'America/Los_Angeles' },
+      ],
+      defaultValue: 'America/New_York',
+    }),
+    days: fields.array(fields.date({ label: 'Day', validation: { isRequired: true } }), {
+      label: 'Days',
+      description: 'Each day you can take calls. Past days are hidden automatically, so old ones can stay.',
+      itemLabel: (props) =>
+        props.value ? new Date(`${props.value}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : 'New day',
+      validation: { length: { min: 1 } },
+    }),
+    times: fields.array(fields.select({ label: 'Time', options: timeOptions, defaultValue: '09:00' }), {
+      label: 'Times',
+      description: 'Offered on every day above.',
+      itemLabel: (props) => timeOptions.find((o) => o.value === props.value)?.label ?? props.value,
+      validation: { length: { min: 1 } },
+    }),
+    noticeHours: fields.integer({
+      label: 'Notice (hours)',
+      description: 'Times closer than this are greyed out.',
+      defaultValue: 1,
+      validation: { isRequired: true, min: 0 },
+    }),
+  },
+});
+
 export default config({
   storage: { kind: 'local' },
   ui: {
     brand: { name: ' ', mark: SiteLink },
     navigation: {
-      Site: ['siteSettings', 'homePage', 'pages'],
+      Site: ['siteSettings', 'homePage', 'pages', 'booking'],
       Writing: ['posts', 'newsletters'],
       People: ['authors'],
     },
@@ -237,6 +288,7 @@ export default config({
   singletons: {
     siteSettings,
     homePage,
+    booking,
   },
   collections: {
     pages: collection({
