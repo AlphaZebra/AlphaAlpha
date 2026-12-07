@@ -1,6 +1,5 @@
 {
   "name": "PeakZebra",
-  "tagline": null,
   "description": "PeakZebra moves small-business WordPress sites to fast Astro sites, hosts them, and makes the changes you ask for in plain language.",
   "url": "https://peakzebra.com",
   "logo": {
@@ -9,9 +8,7 @@
     "width": 151,
     "height": 56
   },
-  "phone": null,
-  "email": null,
-  "address": null,
+  "address": {},
   "nav": [
     {
       "label": "How it works",
@@ -37,7 +34,6 @@
   "footer": {
     "logo": {
       "src": "/images/logo-footer.png",
-      "alt": "",
       "width": 160,
       "height": 160
     },

@@ -15,52 +15,42 @@ import Button from '../../../components/Button.astro';
 import AuthorBio from '../../../components/AuthorBio.astro';
 import heroBackground from './hero-phone-background.webp';
 import robertPhoto from './robert-smaller-1000-x-400-px.png';
+import fields from './fields.json';
+
+{/* Text a client can change lives in fields.json (edited on Keystatic's Home page screen); this file lays it out. */}
 
 <Hero
-  title={"WordPress isn’t dying,\nbut it’s not the default anymore"}
-  text="We move small-business WordPress sites to Astro: a fast, modern site that keeps your content, your look and every web address. We host it, and when you want something changed, you just ask."
-  primary={{ label: 'Request a call', href: '/booking/' }}
-  secondary={{ label: 'How it works', href: '/how-it-works/' }}
+  title={fields.hero.title}
+  text={fields.hero.text}
+  primary={fields.hero.primary}
+  secondary={fields.hero.secondary}
   image={heroBackground}
 />
 
 <Section>
-<SectionHeader kicker="How it works" title="Three steps, and no more plugin updates" />
+<SectionHeader kicker={fields.howItWorks.kicker} title={fields.howItWorks.title} />
 
-<FeatureCards items={[
-  { icon: '1', title: 'We move your site', text: 'Pages, posts, images and design come across, and every page keeps its web address, so links and search rankings keep working.' },
-  { icon: '2', title: 'We host it', text: 'No WordPress to update, no plugins to patch, no hosting control panel. Your site is served as fast, ready-made pages.' },
-  { icon: '3', title: 'You ask for changes', text: 'Describe the change in plain language. AI makes it, you check a preview, and it goes live when you approve it.' },
-]} />
+<FeatureCards items={fields.howItWorks.steps.map((step, i) => ({ icon: String(i + 1), ...step }))} />
 
 <p><a href="/how-it-works/">More about how it works →</a></p>
 </Section>
 
 <Section tone="surface">
-<SectionHeader kicker="Why move" title="Most small-business WordPress sites are slow on phones">
-We tested 1,804 small-business WordPress sites around Philadelphia with Google’s PageSpeed Insights. On phones, where most visitors arrive:
+<SectionHeader kicker={fields.whyMove.kicker} title={fields.whyMove.title}>
+<p>{fields.whyMove.intro}</p>
 </SectionHeader>
 
-<FeatureCards variant="stats" items={[
-  { title: '65 out of 100', text: 'The average mobile performance score. Google counts 90 or more as good; only 11% of the sites got there.' },
-  { title: '10.8 seconds', text: 'The average wait for the main content to appear on a phone. Google’s target is 2.5 seconds.' },
-  { title: '1 in 5', text: 'Sites built with page builders such as Elementor, Divi or WPBakery that score below 50, against 1 in 7 of the rest.' },
-]} />
+<FeatureCards variant="stats" items={fields.whyMove.stats.map((s) => ({ title: s.figure, text: s.text }))} />
 
-Speed affects how Google ranks you and whether visitors wait. An Astro site sends visitors finished pages instead of building each one on request, with a fraction of the code. This page, for example, arrives in 9 files totalling about 300 KB; the WordPress version of PeakZebra’s home page weighed 3.7 MB.
+<p>{fields.whyMove.note}</p>
 </Section>
 
 <Section>
-<SectionHeader kicker="Editing by asking" title="Change your site the way you’d ask a person">
-There’s no editor to learn. Send a request; you get a preview of the change, and it goes live when you say so. Every change is kept, so anything can be undone.
+<SectionHeader kicker={fields.examples.kicker} title={fields.examples.title}>
+<p>{fields.examples.intro}</p>
 </SectionHeader>
 
-<FeatureCards items={[
-  { title: '“Our phone number is now 610-555-0199.”' },
-  { title: '“Add Dr. Patel to the team page, with this photo.”' },
-  { title: '“We’re closed December 24–26. Put a notice on the home page.”' },
-  { title: '“Make the buttons our new green.”' },
-]} />
+<FeatureCards items={fields.examples.requests.map((title) => ({ title }))} />
 </Section>
 
 <Section tone="brand" rounded>
