@@ -1,12 +1,13 @@
 ---
-title: "Ownsite"
-slug: "ownsite"
+title: Ownsite
+slug: ownsite
 hideTitle: true
-draft: true # retired: described the old PeakZebra platform
+fullWidth: false
+draft: true
 ---
+# Write Boldly, Publish Freely,
 
-# Write Boldly, Publish Freely,  
-Earn Without Compromise
+Earn Without Compromise – Fly without Wings
 
 Own the core of your **content creator platform**. With no lock-in and no percentage cut from your revenues.
 
@@ -26,7 +27,7 @@ this is where the info will pop up.
 
 ![Zapier](./zapier-logo.png)
 
-* * *
+---
 
 Build your own lists, make your own way
 
@@ -74,7 +75,8 @@ See your toolset
 
 **Power without grief**
 
-## Get the lowest possible learning curve for easily  
+## Get the lowest possible learning curve for easily
+
 the most powerful platform…
 
 Learn about WordPress
@@ -95,7 +97,7 @@ Learn about WordPress
 
 substack wants their 10%
 
-## Paid or free newsletters at low cost and no revenue cut…  
+## Paid or free newsletters at low cost and no revenue cut…
 
 Compare PZ to the rest
 
@@ -157,7 +159,8 @@ See your options
 
 Your Secret Advantage
 
-## PeakZebra offers the most powerful user data management and personalization tools  
+## PeakZebra offers the most powerful user data management and personalization tools
+
 in the online creator ecosystem
 
 Learn about your site visitors, your newly arrived subscribers, and longest retained customers on a continuing basis and reward them by making their experiences more and more tailored to their needs.
@@ -178,7 +181,7 @@ Learn how to get personalized
 
 **Built into the core:** No extra tools, no add-ons — personalization is part of the platform from day one.
 
-* * *
+---
 
 ### Features that scale with you
 
