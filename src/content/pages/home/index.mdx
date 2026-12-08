@@ -54,15 +54,13 @@ import fields from './fields.json';
 </Section>
 
 <Section tone="brand" rounded>
-<SectionHeader kicker="Who it’s for" title="Small businesses with a WordPress site that works, but is slow or a chore to keep up" />
+<SectionHeader kicker={fields.whoFor.kicker} title={fields.whoFor.title} />
 
-Accountants, dentists, lawyers, contractors, therapists, consultants: businesses whose site is how new clients find them, and who would rather not think about plugins, updates and security warnings.
+{fields.whoFor.paragraphs.map((text) => <p>{text}</p>)}
 
-Not yet: online stores (WooCommerce) and large membership sites.
+{fields.whoFor.highlight && <p><strong>{fields.whoFor.highlight}</strong></p>}
 
-**We’re taking a few pilot clients now.**
-
-<Button href="/booking/">Request a call</Button>
+<Button href={fields.whoFor.button.href}>{fields.whoFor.button.label}</Button>
 </Section>
 
 <Section tone="surface">

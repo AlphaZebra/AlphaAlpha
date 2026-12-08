@@ -221,6 +221,19 @@ const homePage = singleton({
       },
       { label: 'Editing by asking' },
     ),
+    whoFor: fields.object(
+      {
+        kicker: fields.text({ label: 'Small label' }),
+        title: fields.text({ label: 'Heading', multiline: true }),
+        paragraphs: fields.array(fields.text({ label: 'Paragraph', multiline: true }), {
+          label: 'Paragraphs',
+          itemLabel: (props) => (props.value.length > 70 ? `${props.value.slice(0, 70)}…` : props.value) || 'New paragraph',
+        }),
+        highlight: fields.text({ label: 'Highlighted line', description: 'Shown in bold above the button. Leave empty to leave it out.' }),
+        button: link('Button'),
+      },
+      { label: 'Who it’s for' },
+    ),
   },
 });
 
