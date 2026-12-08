@@ -1,12 +1,18 @@
 ---
-title: "World’s Simplest CRM"
-slug: "worlds-simplest-crm"
-description: "Here’s a use case for PeakZebra that I think makes all the sense in the world. We begin with the thought that most of us actually don’t need lead scoring…"
-date: "2025-01-03"
-author: "robert"
-tags: ["Build in Public","Business","WordPress"]
+title: World’s Simplest CRM
+slug: worlds-simplest-crm
+description: >-
+  Here’s a use case for PeakZebra that I think makes all the sense in the world.
+  We begin with the thought that most of us actually don’t need lead scoring…
+date: 2025-01-03
+updated: 2026-12-05
+author: robert
+tags:
+  - Build in Public
+  - Business
+  - WordPress
+draft: false
 ---
-
 Here’s a use case for PeakZebra that I think makes all the sense in the world.
 
 We begin with the thought that most of us actually don’t need [lead scoring automation](https://blog.hubspot.com/marketing/lead-scoring-instructions).

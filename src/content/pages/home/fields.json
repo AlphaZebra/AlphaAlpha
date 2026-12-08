@@ -1,0 +1,80 @@
+{
+  "hero": {
+    "title": "Your \"WordPress and Beyond\" \nPlan Starts Here",
+    "text": "We simplify your WordPress changes, or migrate to a faster, easier, more secure site on Astro or EmDash.",
+    "primary": {
+      "label": "Request a call",
+      "href": "/booking/"
+    },
+    "secondary": {
+      "label": "How it works",
+      "href": "/how-it-works/"
+    }
+  },
+  "howItWorks": {
+    "kicker": "How it works",
+    "title": "Three steps, and no more plugin updates",
+    "steps": [
+      {
+        "title": "Life is suddenly easier",
+        "text": "If you want to stay with WordPress for now, we can give you change management through an AI-backed-by-humans instant interface. We think most WordPress sites run better on an Astro or EmDash framework, but we have years of experience with WordPress and if it's working for you, stay with it! "
+      },
+      {
+        "title": "Move to warp speed",
+        "text": "Migrate to Astro for lightning-speed results. Your current posts, images and design come across, and every page keeps its web address, so links and search rankings keep working."
+      },
+      {
+        "title": "Serene and safe",
+        "text": "If you're on WordPress, we host and manage your site (with no-stress plugin and core updates. If you're on Astro or EmDash, there are no plugins to patch, no hosting control panel. Your site is served as fast, ready-made pages."
+      },
+      {
+        "title": "Changes are plain-English requests",
+        "text": "Describe the change in plain language. AI makes it, you check a preview, and it goes live when you approve it. If it's more than AI can handle, there's a human developer as a backstop (you're not just stuck!). If you want to edit directly, that's utterly simple too. If WordPress updates tested your faith, you want this. "
+      }
+    ]
+  },
+  "whyMove": {
+    "kicker": "Why move",
+    "title": "Most small-business WordPress sites are slow on phones",
+    "intro": "We tested 1,804 small-business WordPress sites around Philadelphia with Google’s PageSpeed Insights. On phones, where most visitors arrive:",
+    "stats": [
+      {
+        "figure": "65 out of 100",
+        "text": "The average mobile performance score. Google counts 90 or more as good; only 11% of the sites got there."
+      },
+      {
+        "figure": "10.8 seconds",
+        "text": "The average wait for the main content to appear on a phone. Google’s target is 2.5 seconds."
+      },
+      {
+        "figure": "1 in 5",
+        "text": "Sites built with page builders such as Elementor, Divi or WPBakery that score below 50, against 1 in 7 of the rest."
+      }
+    ],
+    "note": "Speed affects how Google ranks you and whether visitors wait. An Astro site sends visitors finished pages instead of building each one on request, with a fraction of the code. This page, for example, arrives in 9 files totalling about 300 KB; the WordPress version of PeakZebra’s home page weighed 3.7 MB. Mobile phone scores are how Google now ranks search results, but note that Desktop scores were dismal too. We even found an website agency (!) that scored 34 on the desktop test."
+  },
+  "examples": {
+    "kicker": "Editing by asking",
+    "title": "Change your site the way you’d ask a person",
+    "intro": "You can just ask for the changes you want. Send a request; you get a preview of the change, and it goes live when you say so. Every change is kept, so anything can be undone. If you prefer working with an editor (to see how a series of quick changes looks on the fly, for example), there's a dead-simple editor where you simply _cannot_ cause horrifying messes by accident.",
+    "requests": [
+      "“Our phone number is now 610-555-0199.”",
+      "“Add Dr. Patel to the team page, with this photo.”",
+      "“We’re closed December 24–26. Put a notice on the home page.”",
+      "“Make the buttons our new green.”"
+    ]
+  },
+  "whoFor": {
+    "kicker": "Who it’s for",
+    "title": "Small businesses (and tech startups) with a WordPress site that works, but is slow or a chore to keep up",
+    "paragraphs": [
+      "Accountants, dentists, lawyers, contractors, therapists, consultants: businesses whose site is how new clients find them, and who would rather not think about plugins, updates and security warnings.",
+      "Not yet: online stores (WooCommerce) and large membership sites."
+    ],
+    "highlight": "A limited number of pilot bookings are available through February 2027.",
+    "button": {
+      "label": "Request a call",
+      "href": "/booking/"
+    }
+  }
+}

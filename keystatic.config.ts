@@ -1,0 +1,356 @@
+// Keystatic: a local, git-based editor for the site's Markdown content.
+// Open it at http://localhost:4322/keystatic while `npm run edit` is running. Saving writes the
+// Markdown file in src/content/ directly; nothing is committed or published until you commit.
+//
+// The editor is only added under `npm run edit` (see astro.config.mjs), so `npm run dev`, the
+// build and the deployed site are unchanged.
+//
+// Every front-matter field from src/content.config.ts is declared here, because Keystatic drops
+// fields it doesn't know about when it saves. Designed .mdx pages (home, about, contact, FAQs,
+// how it works, start) are left out on purpose: their layout lives in components, so they are
+// changed by request rather than in a form editor.
+import { createElement } from 'react';
+import { config, collection, singleton, fields } from '@keystatic/core';
+
+// Keystatic shows the brand name as plain text and has no link option, but it renders `mark`
+// beside it. So the name goes in the mark as a link to the site preview (opened in a new tab,
+// showing saved edits). `name` is a single space: an empty name makes Keystatic show its own.
+const SiteLink = () =>
+  createElement(
+    'a',
+    {
+      href: '/',
+      target: '_blank',
+      rel: 'noopener',
+      title: 'Open the site preview in a new tab',
+      // Keystatic's own header text style; the mark doesn't inherit it.
+      style: {
+        color: 'inherit',
+        textDecoration: 'none',
+        fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+        fontSize: '14px',
+        fontWeight: 500,
+      },
+    },
+    'PeakZebra ↗',
+  );
+
+// Markdown body. Images are stored next to the entry and referenced by relative path,
+// the same convention the rest of the site uses.
+const body = (label = 'Content') =>
+  fields.markdoc({
+    label,
+    extension: 'md',
+    options: {
+      image: { publicPath: './' },
+    },
+  });
+
+const title = (folderLabel: string) =>
+  fields.slug({
+    name: { label: 'Title' },
+    slug: {
+      label: folderLabel,
+      description: 'Only used when creating an entry. Changing it renames the folder.',
+    },
+  });
+
+// The page's web address (front-matter `slug`). Migrated content keeps its WordPress URL here.
+// Kept exactly as it is and not shown in the editor, so a client can't break inbound links.
+const urlSlug = fields.ignored();
+
+const description = fields.text({ label: 'Description', description: 'Shown in search results and link previews.', multiline: true });
+const image = fields.image({ label: 'Image', description: 'Social/preview image.', publicPath: './' });
+const imageAlt = fields.text({ label: 'Image alt text' });
+const draft = fields.checkbox({ label: 'Draft', description: 'Hidden from the published site.', defaultValue: false });
+
+const articleSchema = {
+  title: title('Folder name'),
+  slug: urlSlug,
+  description,
+  date: fields.date({ label: 'Date', validation: { isRequired: true } }),
+  updated: fields.date({ label: 'Updated' }),
+  author: fields.relationship({ label: 'Author', collection: 'authors' }),
+  tags: fields.array(fields.text({ label: 'Tag' }), {
+    label: 'Categories',
+    itemLabel: (props) => props.value,
+  }),
+  image,
+  imageAlt,
+  draft,
+  content: body(),
+};
+
+// ---- Site settings: src/data/site.json --------------------------------------------------
+// Every key in site.json is declared, because Keystatic drops keys it doesn't know about when
+// it saves. Empty fields are saved as "" and read as "not set" by src/lib/site.ts.
+
+const link = (label: string) =>
+  fields.object(
+    {
+      label: fields.text({ label: 'Label', validation: { length: { min: 1 } } }),
+      href: fields.text({ label: 'Link to', description: 'A page on this site such as /pricing/, or a full web address.', validation: { length: { min: 1 } } }),
+    },
+    { label },
+  );
+
+const logo = (label: string, description: string) =>
+  fields.object(
+    {
+      src: fields.text({ label: 'File', description: 'The logo file in public/images, e.g. /images/logo.png.' }),
+      alt: fields.text({ label: 'Alt text', description: 'Leave empty to use the site name.' }),
+      width: fields.integer({ label: 'Width (pixels)' }),
+      height: fields.integer({ label: 'Height (pixels)' }),
+    },
+    { label, description, layout: [4, 4, 2, 2] },
+  );
+
+const optionalUrl = (label: string) => fields.url({ label });
+
+const siteSettings = singleton({
+  label: 'Site settings',
+  path: 'src/data/site',
+  format: { data: 'json' },
+  schema: {
+    name: fields.text({ label: 'Site name', validation: { length: { min: 1 } } }),
+    tagline: fields.text({ label: 'Tagline', description: 'Optional. Added to the home page title in browser tabs and search results.' }),
+    description: fields.text({ label: 'Description', description: 'Used in search results and link previews for any page without its own description, including the home page.', multiline: true, validation: { length: { min: 1 } } }),
+    url: fields.url({ label: 'Site address', description: 'Change only if the domain changes.', validation: { isRequired: true } }),
+    logo: logo('Header logo', 'Shown in the header instead of the site name.'),
+    phone: fields.text({ label: 'Phone' }),
+    email: fields.text({ label: 'Email' }),
+    address: fields.object(
+      {
+        street: fields.text({ label: 'Street' }),
+        town: fields.text({ label: 'Town' }),
+        region: fields.text({ label: 'State' }),
+        postcode: fields.text({ label: 'ZIP code' }),
+      },
+      { label: 'Address', description: 'Leave empty to keep the address off the site.', layout: [5, 3, 2, 2] },
+    ),
+    nav: fields.array(link('Menu item'), {
+      label: 'Main menu',
+      itemLabel: (props) => props.fields.label.value || 'New item',
+      validation: { length: { min: 1 } },
+    }),
+    cta: link('Header button'),
+    footer: fields.object(
+      {
+        logo: logo('Footer logo', 'Shown at the left of the footer.'),
+        columns: fields.array(
+          fields.object({
+            heading: fields.text({ label: 'Heading' }),
+            links: fields.array(link('Link'), { label: 'Links', itemLabel: (props) => props.fields.label.value || 'New link' }),
+          }),
+          { label: 'Link columns', itemLabel: (props) => props.fields.heading.value || 'New column' },
+        ),
+        copyright: fields.text({ label: 'Copyright line', description: 'Leave empty for "© <year> <site name>".' }),
+        legal: fields.array(link('Link'), { label: 'Links beside the copyright line', itemLabel: (props) => props.fields.label.value || 'New link' }),
+      },
+      { label: 'Footer' },
+    ),
+    social: fields.object(
+      {
+        facebook: optionalUrl('Facebook'),
+        linkedin: optionalUrl('LinkedIn'),
+        instagram: optionalUrl('Instagram'),
+        x: optionalUrl('X'),
+        youtube: optionalUrl('YouTube'),
+      },
+      { label: 'Social links', description: 'Full profile addresses. Empty ones are left off the footer.' },
+    ),
+  },
+});
+
+// ---- Home page text: src/content/pages/home/fields.json ---------------------------------
+// The layout stays in home/index.mdx; this screen edits the words it shows.
+
+const homePage = singleton({
+  label: 'Home page',
+  path: 'src/content/pages/home/fields',
+  format: { data: 'json' },
+  schema: {
+    hero: fields.object(
+      {
+        title: fields.text({ label: 'Headline', description: 'Start a new line where the headline should break.', multiline: true, validation: { length: { min: 1 } } }),
+        text: fields.text({ label: 'Text', multiline: true }),
+        primary: link('Main button'),
+        secondary: link('Second link'),
+      },
+      { label: 'Hero' },
+    ),
+    howItWorks: fields.object(
+      {
+        kicker: fields.text({ label: 'Small label' }),
+        title: fields.text({ label: 'Heading' }),
+        steps: fields.array(
+          fields.object({
+            title: fields.text({ label: 'Step', validation: { length: { min: 1 } } }),
+            text: fields.text({ label: 'Text', multiline: true }),
+          }),
+          { label: 'Steps', description: 'Numbered in this order.', itemLabel: (props) => props.fields.title.value || 'New step' },
+        ),
+      },
+      { label: 'How it works' },
+    ),
+    whyMove: fields.object(
+      {
+        kicker: fields.text({ label: 'Small label' }),
+        title: fields.text({ label: 'Heading' }),
+        intro: fields.text({ label: 'Introduction', multiline: true }),
+        stats: fields.array(
+          fields.object({
+            figure: fields.text({ label: 'Figure', validation: { length: { min: 1 } } }),
+            text: fields.text({ label: 'Text', multiline: true }),
+          }),
+          { label: 'Statistics', itemLabel: (props) => props.fields.figure.value || 'New statistic' },
+        ),
+        note: fields.text({ label: 'Closing paragraph', multiline: true }),
+      },
+      { label: 'Why move' },
+    ),
+    examples: fields.object(
+      {
+        kicker: fields.text({ label: 'Small label' }),
+        title: fields.text({ label: 'Heading' }),
+        intro: fields.text({ label: 'Introduction', multiline: true }),
+        requests: fields.array(fields.text({ label: 'Example request' }), {
+          label: 'Example requests',
+          itemLabel: (props) => props.value || 'New example',
+        }),
+      },
+      { label: 'Editing by asking' },
+    ),
+    whoFor: fields.object(
+      {
+        kicker: fields.text({ label: 'Small label' }),
+        title: fields.text({ label: 'Heading', multiline: true }),
+        paragraphs: fields.array(fields.text({ label: 'Paragraph', multiline: true }), {
+          label: 'Paragraphs',
+          itemLabel: (props) => (props.value.length > 70 ? `${props.value.slice(0, 70)}…` : props.value) || 'New paragraph',
+        }),
+        highlight: fields.text({ label: 'Highlighted line', description: 'Shown in bold above the button. Leave empty to leave it out.' }),
+        button: link('Button'),
+      },
+      { label: 'Who it’s for' },
+    ),
+  },
+});
+
+// ---- Call booking times: src/data/booking.json ------------------------------------------
+// The BookingForm offers every listed day at every listed time (src/lib/booking.ts).
+
+const timeOptions = Array.from({ length: 25 }, (_, i) => {
+  const minutes = 7 * 60 + i * 30; // 7:00 AM to 7:00 PM, every half hour
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  const value = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+  const label = `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
+  return { label, value };
+});
+
+const booking = singleton({
+  label: 'Booking times',
+  path: 'src/data/booking',
+  format: { data: 'json' },
+  schema: {
+    timeZone: fields.select({
+      label: 'Time zone',
+      description: 'The times below are in this zone, and the form shows them in it.',
+      options: [
+        { label: 'Eastern (New York)', value: 'America/New_York' },
+        { label: 'Central (Chicago)', value: 'America/Chicago' },
+        { label: 'Mountain (Denver)', value: 'America/Denver' },
+        { label: 'Arizona (Phoenix)', value: 'America/Phoenix' },
+        { label: 'Pacific (Los Angeles)', value: 'America/Los_Angeles' },
+      ],
+      defaultValue: 'America/New_York',
+    }),
+    days: fields.array(fields.date({ label: 'Day', validation: { isRequired: true } }), {
+      label: 'Days',
+      description: 'Each day you can take calls. Past days are hidden automatically, so old ones can stay.',
+      itemLabel: (props) =>
+        props.value ? new Date(`${props.value}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : 'New day',
+      validation: { length: { min: 1 } },
+    }),
+    times: fields.array(fields.select({ label: 'Time', options: timeOptions, defaultValue: '09:00' }), {
+      label: 'Times',
+      description: 'Offered on every day above.',
+      itemLabel: (props) => timeOptions.find((o) => o.value === props.value)?.label ?? props.value,
+      validation: { length: { min: 1 } },
+    }),
+    noticeHours: fields.integer({
+      label: 'Notice (hours)',
+      description: 'Times closer than this are greyed out.',
+      defaultValue: 1,
+      validation: { isRequired: true, min: 0 },
+    }),
+  },
+});
+
+export default config({
+  storage: { kind: 'local' },
+  ui: {
+    brand: { name: ' ', mark: SiteLink },
+    navigation: {
+      Site: ['siteSettings', 'homePage', 'pages', 'booking'],
+      Writing: ['posts', 'newsletters'],
+      People: ['authors'],
+    },
+  },
+  singletons: {
+    siteSettings,
+    homePage,
+    booking,
+  },
+  collections: {
+    pages: collection({
+      label: 'Pages',
+      slugField: 'title',
+      path: 'src/content/pages/*/index',
+      format: { contentField: 'content' },
+      entryLayout: 'content',
+      schema: {
+        title: title('Folder name'),
+        slug: urlSlug,
+        description,
+        image,
+        imageAlt,
+        hideTitle: fields.checkbox({ label: 'Hide title', description: 'The content supplies its own heading.', defaultValue: false }),
+        fullWidth: fields.checkbox({ label: 'Full width', defaultValue: false }),
+        draft,
+        content: body(),
+      },
+    }),
+    posts: collection({
+      label: 'Lab Notes',
+      slugField: 'title',
+      path: 'src/content/posts/*/index',
+      format: { contentField: 'content' },
+      entryLayout: 'content',
+      columns: ['title', 'date'],
+      schema: articleSchema,
+    }),
+    newsletters: collection({
+      label: 'Newsletter issues',
+      slugField: 'title',
+      path: 'src/content/newsletters/*/index',
+      format: { contentField: 'content' },
+      entryLayout: 'content',
+      columns: ['title', 'date'],
+      schema: articleSchema,
+    }),
+    authors: collection({
+      label: 'Authors',
+      slugField: 'name',
+      path: 'src/content/authors/*',
+      format: { contentField: 'content' },
+      schema: {
+        name: fields.slug({ name: { label: 'Name' } }),
+        role: fields.text({ label: 'Role' }),
+        avatar: fields.image({ label: 'Avatar', directory: 'src/content/authors', publicPath: './' }),
+        content: body('Bio'),
+      },
+    }),
+  },
+});

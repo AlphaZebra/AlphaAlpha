@@ -2,14 +2,22 @@
 import { defineConfig, envField } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import cloudflare from '@astrojs/cloudflare';
+import react from '@astrojs/react';
+import keystatic from '@keystatic/astro';
 import site from './src/data/site.json' with { type: 'json' };
+
+// `npm run edit` starts a separate local preview with the Keystatic editor at /keystatic (see
+// keystatic.config.ts). The editor writes files with Node, which the Cloudflare dev runtime can't
+// do, so that preview runs without the adapter. `npm run dev`, the build and the deployed site
+// are unchanged: no editor routes, no extra server code.
+const editor = process.env.KEYSTATIC === '1';
 
 export default defineConfig({
   site: site.url,
-  integrations: [mdx()],
+  integrations: [mdx(), ...(editor ? [react(), keystatic()] : [])],
   // Pages are still built to static HTML. The adapter only adds a Worker for server code:
   // the Actions in src/actions/ (the contact form). 'compile' optimises images at build time.
-  adapter: cloudflare({ imageService: 'compile' }),
+  adapter: editor ? undefined : cloudflare({ imageService: 'compile' }),
   env: {
     schema: {
       // Contact form delivery (src/actions/index.ts). Set in .dev.vars locally and as
@@ -18,6 +26,8 @@ export default defineConfig({
       RESEND_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
       CONTACT_TO: envField.string({ context: 'server', access: 'secret', optional: true }),
       CONTACT_FROM: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // Where Zoom call requests from the booking form go; CONTACT_TO if not set.
+      BOOKING_TO: envField.string({ context: 'server', access: 'secret', optional: true }),
     },
   },
 });

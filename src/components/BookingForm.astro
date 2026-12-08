@@ -1,0 +1,219 @@
+---
+/**
+ * Call booking form: the visitor picks one of the offered times (a pane per day and time, from
+ * src/data/booking.json), enters name, email and phone, and sends a Zoom call request. The
+ * `booking` Action (src/actions/index.ts) checks the time and emails the request to the site
+ * owner, who confirms by reply. Nothing is reserved automatically, so two people can ask for the
+ * same time. Replaces WordPress booking plugins (Simply Schedule Appointments, Amelia…).
+ *
+ * Times that have passed, or are too close to book, are greyed out in the browser and refused
+ * by the server. With JavaScript the form submits in place and shows the result; without it, the
+ * browser posts to /booking-sent/ (src/pages/booking-sent.astro), which runs the same Action.
+ *
+ *   <BookingForm />
+ *   <BookingForm button="Request this time" />
+ */
+import { actions } from 'astro:actions';
+import { slotsByWeek, noticeMs } from '../lib/booking';
+
+interface Props {
+  button?: string;    // submit button text
+}
+const { button = 'Request a Zoom call' } = Astro.props;
+const weeks = slotsByWeek();
+---
+<form class="booking-form" method="POST" action={`/booking-sent/${actions.booking}`} data-booking-form data-notice={noticeMs} novalidate>
+  <fieldset class="times" aria-describedby="booking-slot-error">
+    <legend>Choose a time</legend>
+    {weeks.map(({ week, days }) => (
+      <div class="week">
+        <p class="week-label">Week of {week}</p>
+        <div class="days">
+          {days.map(({ day, slots }) => (
+            <div class="day" role="group" aria-label={day}>
+              {slots.map((slot) => (
+                <label class="slot" data-start={slot.start.getTime()}>
+                  <input type="radio" name="slot" value={slot.id} required />
+                  <span class="slot-day">{day}</span>
+                  <span class="slot-time">{slot.time}</span>
+                  <span class="slot-gone">No longer available</span>
+                </label>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+    <p class="field-error" id="booking-slot-error" data-error-for="slot"></p>
+  </fieldset>
+
+  <div class="details">
+    <div class="field">
+      <label for="booking-name">Name</label>
+      <input id="booking-name" name="name" type="text" required maxlength="200" autocomplete="name" aria-describedby="booking-name-error" />
+      <p class="field-error" id="booking-name-error" data-error-for="name"></p>
+    </div>
+    <div class="field">
+      <label for="booking-email">Email</label>
+      <input id="booking-email" name="email" type="email" required maxlength="320" autocomplete="email" aria-describedby="booking-email-error" />
+      <p class="field-error" id="booking-email-error" data-error-for="email"></p>
+    </div>
+    <div class="field">
+      <label for="booking-phone">Phone</label>
+      <input id="booking-phone" name="phone" type="tel" required maxlength="40" autocomplete="tel" aria-describedby="booking-phone-error" />
+      <p class="field-error" id="booking-phone-error" data-error-for="phone"></p>
+    </div>
+  </div>
+
+  <div class="honeypot" aria-hidden="true">
+    <label for="booking-website">Leave this empty</label>
+    <input id="booking-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <button type="submit">{button}</button>
+  <p class="status" role="status" aria-live="polite" data-status></p>
+</form>
+
+<script>
+  import { actions, isInputError } from 'astro:actions';
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-booking-form]')) {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const notice = Number(form.dataset.notice ?? 0);
+
+    // Grey out times that have passed or are too close to book. Rechecked every minute, so a
+    // page left open doesn't offer stale times.
+    const markPast = () => {
+      const cutoff = Date.now() + notice;
+      for (const slot of form.querySelectorAll<HTMLElement>('.slot')) {
+        const input = slot.querySelector('input')!;
+        if (Number(slot.dataset.start) >= cutoff) continue;
+        input.disabled = true;
+        input.checked = false;
+        slot.classList.add('past');
+      }
+    };
+    markPast();
+    setInterval(markPast, 60_000);
+
+    const clearErrors = () => {
+      form.querySelectorAll<HTMLElement>('[data-error-for]').forEach((el) => (el.textContent = ''));
+      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+      status.textContent = '';
+      status.classList.remove('error', 'success');
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      clearErrors();
+      button.disabled = true;
+      status.textContent = 'Sending…';
+
+      const { data, error } = await actions.booking(new FormData(form));
+      button.disabled = false;
+
+      if (!error) {
+        form.reset();
+        status.textContent = `Thanks! Your request for ${data.slot} is in. We’ll email you to confirm, with the Zoom link.`;
+        status.classList.add('success');
+        return;
+      }
+      if (isInputError(error)) {
+        status.textContent = '';
+        let first: HTMLElement | null = null;
+        for (const [name, messages] of Object.entries(error.fields)) {
+          const slot = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+          if (!slot || !messages?.length) continue;
+          slot.textContent = messages[0];
+          const input = name === 'slot'
+            ? form.querySelector<HTMLElement>('.times')
+            : (form.elements.namedItem(name) as HTMLElement | null);
+          input?.setAttribute('aria-invalid', 'true');
+          first ??= name === 'slot' ? form.querySelector<HTMLElement>('.slot:not(.past) input') : input;
+        }
+        first?.focus();
+        return;
+      }
+      // A time that was free when the page loaded may have passed since.
+      if (error.code === 'BAD_REQUEST') {
+        markPast();
+        status.textContent = error.message;
+      } else {
+        status.textContent = 'Sorry, your request could not be sent. Please try again in a few minutes.';
+      }
+      status.classList.add('error');
+    });
+  }
+</script>
+
+<style>
+  .booking-form { display: grid; gap: var(--space-lg); margin: var(--space-lg) 0; }
+  .times { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: var(--space-lg); }
+  .times[aria-invalid='true'] .slot:not(.past) { border-color: var(--color-error); }
+  legend { font-weight: 600; font-size: var(--font-size-lg); margin-bottom: var(--space-sm); padding: 0; }
+  /* .booking-form prefix: the page's Prose styles give every <p> a large bottom margin. */
+  .booking-form .week-label { font-weight: 600; margin: 0 0 var(--space-sm); color: var(--color-text-muted); }
+  .days { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: var(--space-sm); }
+  .day { display: grid; gap: var(--space-xs); align-content: start; }
+
+  .slot {
+    position: relative;
+    display: grid;
+    gap: 2px;
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-background);
+    cursor: pointer;
+  }
+  .slot input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .slot-day { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+  .slot-time { font-weight: 600; }
+  .slot-gone { display: none; font-size: var(--font-size-sm); }
+  .slot:hover { border-color: var(--color-primary); }
+  .slot:has(input:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+  .slot:has(input:checked) { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-on-primary); }
+  .slot:has(input:checked) .slot-day { color: var(--color-on-primary); }
+  .slot.past { cursor: not-allowed; background: var(--color-surface); color: var(--color-text-muted); border-style: dashed; }
+  .slot.past:hover { border-color: var(--color-border); }
+  .slot.past .slot-time { text-decoration: line-through; font-weight: 400; }
+  .slot.past .slot-gone { display: block; }
+
+  /* One field per line: label on the left, vertically centred on its box; any error sits under the box. */
+  .details { display: grid; gap: var(--space-md); max-width: 32rem; }
+  .field { display: grid; grid-template-columns: 4.5rem 1fr; align-items: center; column-gap: var(--space-md); row-gap: var(--space-xs); }
+  .field label { font-weight: 600; }
+  .field .field-error { grid-column: 2; }
+  .field input {
+    font: inherit;
+    padding: var(--space-sm) var(--space-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-background);
+    color: var(--color-text);
+  }
+  .field input:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+  .field input[aria-invalid='true'] { border-color: var(--color-error); }
+  .booking-form .field-error { margin: 0; font-size: var(--font-size-sm); color: var(--color-error); }
+  .field-error:empty { display: none; }
+  .honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+  button {
+    justify-self: start;
+    font: inherit;
+    font-weight: 500;
+    padding: var(--space-sm) var(--space-lg);
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--color-button);
+    color: var(--color-on-button);
+    cursor: pointer;
+  }
+  button:hover { background: var(--color-primary); color: var(--color-on-primary); }
+  button:disabled { opacity: 0.6; cursor: wait; }
+  .booking-form .status { margin: 0; }
+  .status:empty { display: none; }
+  .status.success { font-weight: 600; }
+  .status.error { color: var(--color-error); }
+</style>
