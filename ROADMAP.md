@@ -36,6 +36,7 @@ PeakZebra.com is the first test case and the reference migration.
 - [ ] **5. Migrate PeakZebra into the skeleton,** partly by hand, adding components as the site needs them, to get a known-good example of correct output
   - Move the text of its designed pages (home, about, how it works, start, contact, FAQs) out of component markup into editable fields, so they follow the editable-text convention
   - Trial direct editors on it (item 31): Keystatic, which runs locally now, against TinaCMS and CloudCannon. The test: a client changes the home page headline, sees it on the page straight away, and publishes it through a draft
+  - Test-deploy PeakZebra to Cloudflare with Keystatic in GitHub mode, to check the whole loop works: sign in at `/keystatic` on the live site, edit, commit to the repo, rebuild, and see the change live. Confirm the admin screens run in the Worker alongside the Cloudflare adapter (they clashed in local dev), what client editors need (a GitHub account or Keystatic Cloud), and how long a change takes to appear
 - [ ] **6. Grow the starter template from real sites:** migrate 2–3 test-set prospects by hand or half by hand (at least one Elementor site)
   - A component joins the starter set once it has turned up on about three sites (PeakZebra included); one-offs stay in their site
   - Revise the conventions wherever these migrations showed problems
