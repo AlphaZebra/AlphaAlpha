@@ -28,6 +28,7 @@ const { question, open = false } = Astro.props;
   .icon::after { transform: rotate(90deg); transition: transform 0.2s; }
   .item[open] .icon::after { transform: rotate(0deg); }
   .answer { padding-block: var(--space-sm) var(--space-md); }
-  .answer :global(p) { margin: 0 0 var(--space-md); }
-  .answer :global(p:last-child) { margin-bottom: 0; }
+  /* .item raises these above Prose's paragraph spacing, whichever stylesheet loads first */
+  .item .answer :global(p) { margin: 0 0 var(--space-md); }
+  .item .answer :global(p:last-child) { margin-bottom: 0; }
 </style>

@@ -6,11 +6,13 @@
 // build and the deployed site are unchanged.
 //
 // Every front-matter field from src/content.config.ts is declared here, because Keystatic drops
-// fields it doesn't know about when it saves. Designed .mdx pages (home, about, contact, FAQs,
-// how it works, start) are left out on purpose: their layout lives in components, so they are
-// changed by request rather than in a form editor.
+// fields it doesn't know about when it saves. Designed .mdx pages are handled one by one: the
+// home page's text is in fields (homePage), the FAQs page is edited as a document with its
+// question blocks registered (faqsPage), and the rest (about, contact, how it works, start,
+// booking) are not in the editor yet.
 import { createElement } from 'react';
 import { config, collection, singleton, fields } from '@keystatic/core';
+import { repeating, wrapper } from '@keystatic/core/content-components';
 
 // Keystatic shows the brand name as plain text and has no link option, but it renders `mark`
 // beside it. So the name goes in the mark as a link to the site preview (opened in a new tab,
@@ -285,6 +287,50 @@ const homePage = singleton({
   },
 });
 
+// ---- FAQs page: src/content/pages/faqs/index.mdx -----------------------------------------
+// Edited as a document. The question list (Faq) and each question (FaqItem) are registered
+// here, so the editor shows them as blocks: edit, add, reorder or remove questions, with the
+// answer written as normal text inside each one. The page has no import lines: the route
+// ([...slug].astro) supplies Faq and FaqItem, since Keystatic doesn't keep imports.
+
+const faqsPage = singleton({
+  label: 'FAQs page',
+  path: 'src/content/pages/faqs/index',
+  format: { contentField: 'content' },
+  entryLayout: 'content',
+  schema: {
+    title: fields.text({ label: 'Title', validation: { isRequired: true } }),
+    slug: urlSlug,
+    description,
+    content: fields.mdx({
+      label: 'Questions and answers',
+      extension: 'mdx',
+      options: { image: false },
+      components: {
+        Faq: repeating({
+          label: 'Question list',
+          description: 'A list of questions that open to show their answers.',
+          children: ['FaqItem'],
+          schema: {},
+        }),
+        FaqItem: wrapper({
+          label: 'Question',
+          forSpecificLocations: true,
+          schema: {
+            question: fields.text({ label: 'Question', validation: { isRequired: true } }),
+            open: fields.checkbox({ label: 'Start opened', defaultValue: false }),
+          },
+          // Shows the question above its answer in the editor; change it with the block's Edit button.
+          ContentView: ({ value, children }) =>
+            createElement('div', null,
+              createElement('p', { style: { fontWeight: 600, fontSize: '1.05rem', margin: '0 0 0.5rem' } }, value.question || 'New question'),
+              children),
+        }),
+      },
+    }),
+  },
+});
+
 // ---- Call booking times: src/data/booking.json ------------------------------------------
 // The BookingForm offers every listed day at every listed time (src/lib/booking.ts).
 
@@ -341,7 +387,7 @@ export default config({
   ui: {
     brand: { name: ' ', mark: SiteLink },
     navigation: {
-      Site: ['siteSettings', 'homePage', 'pages', 'booking'],
+      Site: ['siteSettings', 'homePage', 'faqsPage', 'pages', 'booking'],
       Writing: ['posts', 'newsletters'],
       People: ['authors'],
     },
@@ -349,6 +395,7 @@ export default config({
   singletons: {
     siteSettings,
     homePage,
+    faqsPage,
     booking,
   },
   collections: {

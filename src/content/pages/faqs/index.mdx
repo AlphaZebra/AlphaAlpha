@@ -1,59 +1,40 @@
 ---
-title: "FAQs"
-slug: "faqs"
-description: "Common questions about moving a WordPress site to Astro with PeakZebra."
+title: FAQs
+slug: faqs
+description: Common questions about moving a WordPress site to Astro with PeakZebra.
 ---
-import Faq from '../../../components/Faq.astro';
-import FaqItem from '../../../components/FaqItem.astro';
-
 <Faq>
-<FaqItem question="Will my site look the same?">
+  <FaqItem question="Will my site look the same?" open={false}>
+    Very close. Your colours, fonts, images and layout come across. Pages built with a page builder such as Elementor or Divi are rebuilt from clean building blocks, so they usually come out a little tidier. You see the new site side by side with the old one before anything new goes live.
+  </FaqItem>
 
-Very close. Your colours, fonts, images and layout come across. Pages built with a page builder such as Elementor or Divi are rebuilt from clean building blocks, so they usually come out a little tidier. You see the new site side by side with the old one before anything changes.
+  <FaqItem question="Will I lose my Google rankings?" open={false}>
+    Moving shouldn’t cost you rankings. Every page keeps its web address, pages that go away are redirected, and page titles and descriptions come across. Most sites also get much faster, which Google rewards.
+  </FaqItem>
 
-</FaqItem>
+  <FaqItem question="What happens to my plugins?" open={false}>
+    Plugins that add a feature, such as forms, booking or newsletter signups, are replaced with a lighter equivalent. Plugins that exist to patch or speed up WordPress itself (security, caching, optimisation) simply aren’t needed. [How it works](/how-it-works/) has the details.
+  </FaqItem>
 
-<FaqItem question="Will I lose my Google rankings?">
+  <FaqItem question="How do I make changes to my site?" open={false}>
+    You ask, in plain language: “Update our holiday hours,” “Add this photo to the About page.” AI makes the change, automatic checks make sure nothing else was disturbed, and you approve a preview before it goes live. Every change is kept, so anything can be undone.
 
-Moving shouldn’t cost you rankings. Every page keeps its web address, pages that go away are redirected, and page titles and descriptions come across. Most sites also get much faster, which Google rewards.
+    If you’d rather edit things yourself, your site comes with an editing system that you have exclusive access to&#x20;
+  </FaqItem>
 
-</FaqItem>
+  <FaqItem question="Who owns the site?" open={false}>
+    You do: the content, the design and the code. Your site is a standard Astro project in its own repository. If you leave, you take all of it, and any web developer can work on it. There’s nothing proprietary holding it with us.
+  </FaqItem>
 
-<FaqItem question="What happens to my plugins?">
+  <FaqItem question="What about security?" open={false}>
+    An Astro site is a set of finished pages. There’s no login page, no database and no plugins on the server, which removes the things attackers usually go after on WordPress sites, and the security updates that go with them.
+  </FaqItem>
 
-Plugins that add a feature, such as forms, booking or newsletter signups, are replaced with a lighter equivalent. Plugins that exist to patch or speed up WordPress itself (security, caching, optimisation) simply aren’t needed. [How it works](/how-it-works/) has the details.
+  <FaqItem question="What can’t you move?" open={false}>
+    Not yet: online stores (WooCommerce), large membership sites, and sites that are really custom applications. If your site does something unusual, ask; we’ll tell you plainly whether it fits.
+  </FaqItem>
 
-</FaqItem>
-
-<FaqItem question="How do I make changes to my site?">
-
-You ask, in plain language: “Update our holiday hours,” “Add this photo to the About page.” AI makes the change, automatic checks make sure nothing else was disturbed, and you approve a preview before it goes live. Every change is kept, so anything can be undone.
-
-If you’d rather edit things yourself, your content is in plain-text files that you, or any web developer, can change directly.
-
-</FaqItem>
-
-<FaqItem question="Who owns the site?">
-
-You do: the content, the design and the code. Your site is a standard Astro project in its own repository. If you leave, you take all of it, and any web developer can work on it. There’s nothing proprietary holding it in place.
-
-</FaqItem>
-
-<FaqItem question="What about security?">
-
-An Astro site is a set of finished pages. There’s no login page, no database and no plugins on the server, which removes the things attackers usually go after on WordPress sites, and the security updates that go with them.
-
-</FaqItem>
-
-<FaqItem question="What can’t you move?">
-
-Not yet: online stores (WooCommerce), large membership sites, and sites that are really custom applications. If your site does something unusual, ask; we’ll tell you plainly whether it fits.
-
-</FaqItem>
-
-<FaqItem question="What does it cost?">
-
-During the pilot we’re pricing site by site, based on the size of the site and what its plugins do. [Request a call](/booking/) and we’ll give you a number for yours.
-
-</FaqItem>
+  <FaqItem question="What does it cost?" open={false}>
+    During the pilot we’re pricing site by site, based on the size of the site and what its plugins do. [Request a call](/booking/) and we’ll give you a number for yours.
+  </FaqItem>
 </Faq>
