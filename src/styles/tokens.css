@@ -11,7 +11,7 @@
  */
 :root {
   /* Colours (from the Ollie theme's global styles on the WordPress site) */
-  --color-primary: #0693e3;      /* brand colour: links on hover, highlights */
+  --color-primary: #0575b5;      /* brand colour: links on hover, highlights. Darkened from the WordPress site's #0693e3 so white text on it (and it as text on white) passes WCAG AA, about 5:1 */
   --color-on-primary: #ffffff;   /* text on top of --color-primary */
   --color-secondary: #3b5b6d;    /* second brand colour */
   --color-accent: #96cbe9;       /* sparing emphasis: focus rings, quote borders */
