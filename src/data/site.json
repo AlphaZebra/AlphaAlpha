@@ -15,16 +15,8 @@
       "href": "/how-it-works/"
     },
     {
-      "label": "Start here",
-      "href": "/start/"
-    },
-    {
-      "label": "Newsletter",
-      "href": "/newsletters/"
-    },
-    {
-      "label": "Lab Notes",
-      "href": "/blog/"
+      "label": "Pricing",
+      "href": "/pricing/"
     }
   ],
   "cta": {
