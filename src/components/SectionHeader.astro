@@ -18,6 +18,8 @@ const Heading = level === 1 ? 'h1' : 'h2';
 <style>
   .section-header { margin-bottom: var(--space-lg); }
   .kicker { font-size: var(--font-size-sm); font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; opacity: 0.85; margin: 0 0 var(--space-sm); }
+  /* full strength on coloured bands: faded white on the brand blue fails contrast (4.0:1) */
+  :global(.brand) .kicker, :global(.dark) .kicker { opacity: 1; }
   .heading { margin: 0 0 var(--space-md); }
   h1.heading { font-size: var(--font-size-2xl); }
   .intro { color: var(--color-text-muted); max-width: 46rem; }
