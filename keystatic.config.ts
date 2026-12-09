@@ -234,6 +234,54 @@ const homePage = singleton({
       },
       { label: 'Who it’s for' },
     ),
+    stats: fields.object(
+      {
+        label: fields.text({ label: 'Name for screen readers', description: 'Not shown on the page: read out to blind visitors before the slides.' }),
+        slides: fields.array(
+          fields.object({
+            title: fields.text({ label: 'Heading', validation: { isRequired: true } }),
+            stat: fields.text({ label: 'Big figure', description: 'Short ones (like 3x or +27%) are shown very large; longer ones smaller.', validation: { isRequired: true } }),
+            text: fields.text({ label: 'Sentence', multiline: true }),
+            note: fields.text({ label: 'Note', multiline: true }),
+            tone: fields.select({ label: 'Background', options: [{ label: 'Dark', value: 'dark' }, { label: 'Light', value: 'light' }], defaultValue: 'dark' }),
+            source: link('Source'),
+            visual: fields.conditional(
+              fields.select({
+                label: 'Picture',
+                options: [
+                  { label: 'Donut chart', value: 'donut' },
+                  { label: 'Stopwatch', value: 'stopwatch' },
+                  { label: 'Bar chart', value: 'bars' },
+                ],
+                defaultValue: 'donut',
+              }),
+              {
+                donut: fields.object({
+                  percent: fields.integer({ label: 'Percent', defaultValue: 50, validation: { isRequired: true, min: 0, max: 100 } }),
+                  label: fields.text({ label: 'What the percent counts', description: 'For screen readers, e.g. “skipped a purchase”.' }),
+                  restLabel: fields.text({ label: 'What the rest counts', description: 'For screen readers, e.g. “did not”.' }),
+                }),
+                stopwatch: fields.empty(),
+                bars: fields.object({
+                  title: fields.text({ label: 'Chart title' }),
+                  unit: fields.text({ label: 'Unit after each number', description: 'e.g. %' }),
+                  max: fields.integer({ label: 'Top of the scale', description: 'Leave empty to use the biggest bar.' }),
+                  bars: fields.array(
+                    fields.object({
+                      label: fields.text({ label: 'Label', validation: { isRequired: true } }),
+                      value: fields.integer({ label: 'Value', validation: { isRequired: true } }),
+                    }, { layout: [8, 4] }),
+                    { label: 'Bars', itemLabel: (props) => `${props.fields.label.value}: ${props.fields.value.value ?? ''}` },
+                  ),
+                }),
+              },
+            ),
+          }),
+          { label: 'Slides', itemLabel: (props) => props.fields.title.value || 'New slide' },
+        ),
+      },
+      { label: 'Statistics slides' },
+    ),
   },
 });
 

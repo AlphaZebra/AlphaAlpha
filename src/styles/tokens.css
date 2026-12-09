@@ -26,6 +26,7 @@
   --color-footer-background: #ffffff;
   --color-dark-background: #0f405c; /* dark sections (matches the About photo's background) */
   --color-on-dark: #ffffff;
+  --color-ink: #1a1a1a;          /* near-black panels: the statistics slides on the home page */
   --gradient-hero: linear-gradient(135deg, #6d61bd 16%, #0693e3 100%);
   --color-overlay: #151e23;      /* darkens photos behind white text (Ollie "main") */
   --gradient-shade: linear-gradient(to top, rgb(0 0 0 / 0.7), rgb(0 0 0 / 0.05) 75%); /* keeps text readable over photos */

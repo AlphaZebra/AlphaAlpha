@@ -76,5 +76,76 @@
       "label": "Request a call",
       "href": "/booking/"
     }
+  },
+  "stats": {
+    "label": "Why your website's look and speed matter",
+    "slides": [
+      {
+        "title": "An outdated website costs you sales",
+        "stat": "3 in 4 consumers",
+        "text": "have skipped an online purchase because a website looked outdated or unprofessional.",
+        "note": "Your site is often the first impression. If it looks neglected, customers assume the business is too.",
+        "tone": "dark",
+        "source": {
+          "label": "HostingAdvice survey of 500 U.S. consumers, Sept. 2024",
+          "href": "https://www.hostingadvice.com/studies/smb-websites-survey/"
+        },
+        "visual": {
+          "discriminant": "donut",
+          "value": {
+            "percent": 75,
+            "label": "skipped a purchase",
+            "restLabel": "did not"
+          }
+        }
+      },
+      {
+        "title": "One second faster can mean more sales",
+        "stat": "+27%",
+        "text": "more conversions from a one-second boost in site speed",
+        "note": "Visitors don't wait. A faster site keeps them on the page long enough to buy, book or call.",
+        "tone": "light",
+        "source": {
+          "label": "Liquid Web, “Lost value in site speed”, survey of 1,000+ consumers, Jan. 2025",
+          "href": "https://www.liquidweb.com/press-releases/website-speed-study/"
+        },
+        "visual": {
+          "discriminant": "stopwatch"
+        }
+      },
+      {
+        "title": "Every second of load time lowers conversions",
+        "stat": "3x",
+        "text": "A lead-gen site that loads in 1 second converts 3x better than one that loads in 5 seconds.",
+        "note": "The biggest losses happen in the first few seconds, so small speed gains pay off fast.",
+        "tone": "dark",
+        "source": {
+          "label": "Portent, “Site Speed is (Still) Impacting Your Conversion Rate”, 27,000+ landing pages, 2022",
+          "href": "https://www.portent.com/blog/analytics/research-site-speed-hurting-everyone.htm"
+        },
+        "visual": {
+          "discriminant": "bars",
+          "value": {
+            "title": "Lead-gen conversion rate by page load time",
+            "unit": "%",
+            "max": 50,
+            "bars": [
+              {
+                "label": "1 second",
+                "value": 40
+              },
+              {
+                "label": "2 seconds",
+                "value": 34
+              },
+              {
+                "label": "3 seconds",
+                "value": 29
+              }
+            ]
+          }
+        }
+      }
+    ]
   }
 }

@@ -1,0 +1,236 @@
+---
+/**
+ * A row of statistic slides that slide sideways: swipe or scroll on touch screens, arrow
+ * buttons and dots elsewhere. Without JavaScript the row still scrolls sideways.
+ *
+ *   <StatSlides label="Why site speed matters" slides={fields.stats.slides} />
+ *
+ * Each slide has a title, a big figure, a sentence and a note, a source link, and a picture:
+ * a donut chart, a stopwatch, or a bar chart.
+ */
+interface Bar { label: string; value: number }
+type Visual =
+  | { discriminant: 'donut'; value: { percent: number; label?: string | null; restLabel?: string | null } }
+  | { discriminant: 'stopwatch'; value?: null }
+  | { discriminant: 'bars'; value: { title?: string | null; unit?: string | null; max?: number | null; bars: Bar[] } };
+interface Slide {
+  title: string;
+  stat: string;
+  text?: string | null;
+  note?: string | null;
+  tone?: 'dark' | 'light';
+  source: { label: string; href: string };
+  visual: Visual;
+}
+interface Props {
+  label: string;   // names the slides for screen readers
+  slides: Slide[];
+}
+const { label, slides } = Astro.props;
+// the value a full-height bar stands for: the chart's own maximum, or else its biggest bar
+const barMax = slides.map(({ visual: v }) =>
+  v.discriminant === 'bars' ? v.value.max || Math.max(...v.value.bars.map((b) => b.value), 1) : 1);
+---
+<div class="stat-slides" role="region" aria-roledescription="carousel" aria-label={label} data-stat-slides>
+  <ul class="track" tabindex="0" aria-label={`${label}, ${slides.length} slides; scroll sideways to see more`}>
+    {slides.map((slide, i) => (
+      <li class:list={['slide', slide.tone ?? 'dark']} aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
+        <h2 class="title">{slide.title}</h2>
+
+        <div class:list={['body', `with-${slide.visual.discriminant}`]}>
+          <div class="visual">
+            {slide.visual.discriminant === 'donut' && (
+              <figure class="donut">
+                <svg viewBox="0 0 42 42" aria-hidden="true">
+                  <circle class="rest" cx="21" cy="21" r="15.9" pathLength="100" />
+                  <circle class="part" cx="21" cy="21" r="15.9" pathLength="100"
+                    stroke-dasharray={`${slide.visual.value.percent} ${100 - slide.visual.value.percent}`} />
+                </svg>
+                <span class="donut-figure">{slide.visual.value.percent}%</span>
+                {slide.visual.value.label && (
+                  <figcaption class="visually-hidden">
+                    {slide.visual.value.percent}% {slide.visual.value.label}
+                    {slide.visual.value.restLabel && `, ${100 - slide.visual.value.percent}% ${slide.visual.value.restLabel}`}
+                  </figcaption>
+                )}
+              </figure>
+            )}
+
+            {slide.visual.discriminant === 'stopwatch' && (
+              <div class="icon-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="14" r="8" />
+                  <path d="M12 14V10M10 2h4M12 2v4M19 6l-1.5 1.5" />
+                </svg>
+              </div>
+            )}
+
+            {slide.visual.discriminant === 'bars' && ((chart) => (
+              <figure class="bars">
+                {chart.title && <figcaption class="bars-title">{chart.title}</figcaption>}
+                <div class="bars-plot">
+                  {chart.bars.map((bar) => (
+                    <div class="bar">
+                      <div class="bar-column">
+                        <svg class="bar-fill" viewBox="0 0 1 100" preserveAspectRatio="none" aria-hidden="true">
+                          <rect x="0" y={100 - Math.min(100, (bar.value / barMax[i]) * 100)} width="1" height={Math.min(100, (bar.value / barMax[i]) * 100)} />
+                        </svg>
+                        <span class="bar-value">{bar.value}{chart.unit}</span>
+                      </div>
+                      <span class="bar-label">{bar.label}</span>
+                    </div>
+                  ))}
+                </div>
+              </figure>
+            ))(slide.visual.value)}
+          </div>
+
+          <div class="words">
+            <p class:list={['stat', { long: slide.stat.length > 6 }]}>{slide.stat}</p>
+            {slide.text && <p class="text">{slide.text}</p>}
+            {slide.note && <p class="note">{slide.note}</p>}
+          </div>
+        </div>
+
+        <p class="source">Source: <a href={slide.source.href} rel="noopener" target="_blank">{slide.source.label}</a></p>
+      </li>
+    ))}
+  </ul>
+
+  <div class="controls" hidden>
+    <button type="button" class="arrow" data-prev aria-label="Previous slide">‹</button>
+    <div class="dots">
+      {slides.map((_, i) => (
+        <button type="button" class="dot" data-dot={i} aria-label={`Go to slide ${i + 1}`}></button>
+      ))}
+    </div>
+    <button type="button" class="arrow" data-next aria-label="Next slide">›</button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-stat-slides]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('.track')!;
+    const slides = [...track.querySelectorAll<HTMLElement>('.slide')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+    root.querySelector<HTMLElement>('.controls')!.hidden = false;
+
+    const current = () => Math.round(track.scrollLeft / (slides[0].offsetWidth || 1));
+    const go = (i: number) => {
+      const to = Math.max(0, Math.min(slides.length - 1, i));
+      track.scrollTo({ left: slides[to].offsetLeft - slides[0].offsetLeft, behavior: 'smooth' });
+    };
+    const update = () => {
+      const i = current();
+      dots.forEach((d, n) => d.setAttribute('aria-current', String(n === i)));
+      prev.disabled = i === 0;
+      next.disabled = i === slides.length - 1;
+    };
+
+    prev.addEventListener('click', () => go(current() - 1));
+    next.addEventListener('click', () => go(current() + 1));
+    dots.forEach((d, n) => d.addEventListener('click', () => go(n)));
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
+    });
+    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    update();
+  });
+</script>
+
+<style>
+  .track {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    gap: var(--space-md);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    border-radius: var(--radius-section);
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .track:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+
+  .slide {
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    min-height: min(42rem, 56.25vw);
+    padding: var(--space-xl);
+    border-radius: var(--radius-section);
+  }
+  .slide.dark { background: var(--color-ink); color: var(--color-on-dark); }
+  .slide.light { background: var(--color-background); color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-border); }
+
+  .stat-slides .title { font-size: var(--font-size-3xl); margin: 0; }
+
+  .body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--space-xl);
+    align-items: center;
+  }
+  .body.with-stopwatch { grid-template-columns: auto minmax(0, 1fr); }
+  .body.with-bars { grid-template-columns: minmax(0, 4fr) minmax(0, 3fr); }
+
+  /* the words beside the picture */
+  .stat-slides .stat { font-family: var(--font-heading); font-weight: var(--font-weight-heading); font-size: clamp(3rem, 2rem + 5vw, 6rem); line-height: 1; letter-spacing: var(--letter-spacing-heading); margin: 0 0 var(--space-md); }
+  .stat-slides .stat.long { font-size: var(--font-size-2xl); line-height: var(--line-height-heading); }
+  .stat-slides .text { font-size: var(--font-size-lg); font-weight: 600; line-height: var(--line-height-heading); margin: 0 0 var(--space-md); }
+  .stat-slides .note { font-size: var(--font-size-base); margin: 0; }
+  .slide.dark .note, .slide.dark .source { color: color-mix(in srgb, var(--color-on-dark) 75%, transparent); }
+  .slide.light .note, .slide.light .source { color: var(--color-text-muted); }
+
+  .stat-slides .source { font-size: var(--font-size-sm); margin: 0; }
+  .stat-slides .source a { color: inherit; }
+
+  /* donut chart */
+  .donut { position: relative; margin: 0; max-width: 22rem; width: 100%; }
+  .donut svg { display: block; width: 100%; transform: rotate(-90deg); }
+  .donut circle { fill: none; stroke-width: 6; }
+  .donut .rest { stroke: color-mix(in srgb, var(--color-on-dark) 18%, transparent); }
+  .donut .part { stroke: var(--color-primary); }
+  .donut-figure { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-heading); font-weight: var(--font-weight-heading); font-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem); }
+
+  /* stopwatch */
+  .icon-circle { width: clamp(7rem, 4rem + 10vw, 12rem); aspect-ratio: 1; border-radius: 50%; background: var(--color-primary); color: var(--color-on-primary); display: grid; place-items: center; }
+  .icon-circle svg { width: 50%; }
+
+  /* bar chart */
+  .bars { margin: 0; }
+  .bars-title { font-size: var(--font-size-sm); margin-bottom: var(--space-md); color: color-mix(in srgb, currentColor 75%, transparent); }
+  .bars-plot { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--space-lg); height: clamp(12rem, 8rem + 12vw, 20rem); }
+  .bar { display: flex; flex-direction: column; gap: var(--space-xs); min-height: 0; }
+  .bar-column { flex: 1; position: relative; border-bottom: 1px solid color-mix(in srgb, currentColor 40%, transparent); }
+  .bar-fill { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--color-primary); }
+  .bar-value { position: absolute; inset-inline: 0; bottom: var(--space-sm); text-align: center; color: var(--color-on-primary); font-weight: 700; }
+  .bar-label { text-align: center; font-size: var(--font-size-sm); color: color-mix(in srgb, currentColor 75%, transparent); }
+
+  /* arrows and dots */
+  .controls { display: flex; align-items: center; justify-content: center; gap: var(--space-md); margin-top: var(--space-md); }
+  .controls[hidden] { display: none; }
+  .arrow { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid var(--color-border); background: var(--color-background); color: var(--color-text); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+  .arrow:hover:not(:disabled) { border-color: var(--color-primary); color: var(--color-primary); }
+  .arrow:disabled { opacity: 0.35; cursor: default; }
+  .dots { display: flex; gap: var(--space-xs); }
+  .dot { width: 0.75rem; height: 0.75rem; padding: 0; border-radius: 50%; border: 0; background: var(--color-border); cursor: pointer; }
+  .dot[aria-current='true'] { background: var(--color-primary); }
+  .arrow:focus-visible, .dot:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+
+  @media (max-width: 48rem) {
+    .slide { min-height: 0; padding: var(--space-lg); }
+    .body, .body.with-stopwatch, .body.with-bars { grid-template-columns: 1fr; gap: var(--space-lg); }
+    .donut { max-width: 14rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .track { scroll-behavior: auto; } }
+</style>

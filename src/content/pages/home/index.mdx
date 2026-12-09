@@ -8,10 +8,9 @@ import Section from '../../../components/Section.astro';
 import SectionHeader from '../../../components/SectionHeader.astro';
 import Hero from '../../../components/Hero.astro';
 import FeatureCards from '../../../components/FeatureCards.astro';
-import LatestPosts from '../../../components/LatestPosts.astro';
 import PhotoPanel from '../../../components/PhotoPanel.astro';
-import NewsletterSignup from '../../../components/NewsletterSignup.astro';
 import Button from '../../../components/Button.astro';
+import StatSlides from '../../../components/StatSlides.astro';
 import AuthorBio from '../../../components/AuthorBio.astro';
 import heroBackground from './hero-phone-background.webp';
 import robertPhoto from './robert-smaller-1000-x-400-px.png';
@@ -63,26 +62,8 @@ import fields from './fields.json';
 <Button href={fields.whoFor.button.href}>{fields.whoFor.button.label}</Button>
 </Section>
 
-<Section tone="surface">
-<LatestPosts title="Lab Notes" intro="Building this in public: what works, what breaks, and why." count={2} linkLabel="View All Posts" />
-</Section>
-
 <Section>
-<SectionHeader kicker="The newsletter" title="Building the Assistant">
-My field notes capture the process in real time; the newsletter is where I synthesize what’s actually working as well as what I’ve learned.
-</SectionHeader>
-
-<NewsletterSignup action="https://robertrichardson.substack.com/subscribe" />
-
-<a href="/newsletters/">Read past issues →</a>
-</Section>
-
-<Section tone="surface">
-<SectionHeader kicker="Also in the lab" title="MemPress" size="md" />
-
-MemPress keeps a self-organizing memory store of your work. Start a new conversation and it already knows what you were working on and what’s changed since. You stay in charge of that memory — if a project takes a real pivot and an old note no longer fits, you can edit it directly, the same way you’d edit any document.
-
-It’s early: a working product, still small, and we’re looking for a handful of writers to use it and tell us what works. If that’s you, [get in touch](/contact-page/).
+<StatSlides label={fields.stats.label} slides={fields.stats.slides} />
 </Section>
 
 <PhotoPanel image={robertPhoto} alt="Robert Richardson" focus="94% 56%">
