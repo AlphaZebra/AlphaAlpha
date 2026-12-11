@@ -1,0 +1,43 @@
+# Permanent redirects for addresses from the old WordPress site that the Astro site doesn't have.
+# Cloudflare serves these before anything else. Format: old-path new-path status.
+# Each address is listed with and without its trailing slash, since only exact matches redirect.
+# Left out on purpose, so they return "not found": /feed/, the theme demo pages
+# (/sample-page/, /startup-*/).
+
+# Retired pages
+/resources/            /blog/          301
+/resources             /blog/          301
+/changelog/            /blog/          301
+/changelog             /blog/          301
+/peakzebra-compared/   /pricing/       301
+/peakzebra-compared    /pricing/       301
+/ownsite/              /how-it-works/  301
+/ownsite               /how-it-works/  301
+/studioqueue/          /how-it-works/  301
+/studioqueue           /how-it-works/  301
+/examples/             /how-it-works/  301
+/examples              /how-it-works/  301
+
+# Old form "thank you" pages
+/confirmation/         /               301
+/confirmation          /               301
+/thanks/               /               301
+/thanks                /               301
+
+# Old membership system
+/membership-levels/    /pricing/       301
+/membership-levels     /pricing/       301
+/membership-checkout/  /pricing/       301
+/membership-checkout   /pricing/       301
+/membership-checkout/* /pricing/       301
+/membership-account/   /               301
+/membership-account    /               301
+/membership-account/*  /               301
+/login/                /               301
+/login                 /               301
+
+# WordPress archives
+/category/uncategorized/  /blog/       301
+/category/uncategorized   /blog/       301
+/author/robert/           /about/      301
+/author/robert            /about/      301
