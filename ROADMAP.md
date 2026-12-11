@@ -128,7 +128,15 @@ Two ways to change a site, sharing one publishing path: direct edits for small c
   - The change shows on the page as they type, so trying several wordings takes seconds, not a rebuild each time
   - Covers the editable fields from item 1 on every page, designed pages included; layout, components and design tokens change only by request
   - Edits are saved as a draft (a branch), not straight to the live site; publishing goes through the same checks as an AI edit
-  - Editor chosen from the trial in item 5
+  - Editor chosen from the trial in item 5. Keystatic serves the first clients; the WordPress portal below is the planned editor, and clients move over without their content changing, since both edit the same MDX files
+  - **Planned editor: a tailored WordPress portal with the block editor.** One locked-down WordPress install that clients never see as WordPress: a page list, the block editor, and nothing else of the usual admin. Clients coming from WordPress already know the editor; what they lose is the admin complexity
+    - *Loading:* WordPress fetches the page's MDX from the site's GitHub repo; JavaScript in the editor parses it (remark with MDX and frontmatter plugins) and turns each node into a custom block. Anything not recognised becomes a locked block that keeps its source unchanged
+    - *Display:* each block's edit view reproduces the live site's markup, with the site's stylesheet loaded in the editor canvas, so the page looks like the real site while it's edited. Component styles are written as plain classes, not Astro-scoped, so the editor can reuse them. Optional later: have the site's Worker render components through Astro's Container API, so complex components aren't kept in two copies
+    - *Saving:* each block's `save()` outputs its own MDX; the page is joined and committed to GitHub, which triggers the Cloudflare rebuild. GitHub's file-version check refuses a save if the file changed since it was opened
+    - *Access:* a GitHub App installed on each client repo, with content permissions only, so clients need no GitHub account. Multisite gives each client their own site and login. Cloudflare Access and two-factor login in front, since the portal can write to every client's site
+    - *Portal features:* publishing status ("Publishing… / Live"), and the request flow from item 30: queued AI requests, their status, and links to branch preview builds for approval
+    - *Stages:* (1) spike: a standalone editor loads the FAQs page and saves it back byte-identical; (2) minimal plugin for one client: page list, edit, commit through the App; (3) high-fidelity edit views for the starter components; (4) portal features
+    - Edits look final as they're made, but the live site still updates a minute or two after saving, so the portal shows the publishing status
 - [ ] **32. Safety rails** for both kinds of change: drafts until published, screenshot checks before deploy, limits on what a request can change, cost and usage caps, git history with one-click rollback, escalation for out-of-scope requests
 - [ ] **33. Accounts, billing, and change history** per client
 
@@ -154,4 +162,12 @@ Two ways to change a site, sharing one publishing path: direct edits for small c
 - [wp-astro-mcp](https://awesome.ecosyste.ms/projects/github.com%2Fvapvarun%2Fwp-astro-mcp): early MCP server for WordPress → Astro via the REST API; reference, not foundation
 - [Astro: Migrating from WordPress](https://docs.astro.build/en/guides/migrate-to-astro/from-wordpress/) and [Headless WordPress & Astro](https://docs.astro.build/en/guides/cms/wordpress/)
 - Libraries: turndown / rehype (HTML → Markdown), Playwright, pixelmatch
-- Direct editors (item 31): [Keystatic](https://keystatic.com/) (form editor, git-based; local mode set up in growing-graham), [TinaCMS](https://tina.io/) (git-based, edits on the page with a live preview), [CloudCannon](https://cloudcannon.com/) (commercial visual editor with Astro support)
+- Direct editors (item 31): [Keystatic](https://keystatic.com/) (form editor, git-based; local mode set up in growing-graham), [TinaCMS](https://tina.io/) (git-based, edits on the page with a live preview), [CloudCannon](https://cloudcannon.com/) (commercial visual editor with Astro support; a first look found only approximate fidelity, limited to the page body)
+- Block editor outside WordPress (reference for the portal in item 31): `@wordpress/block-editor` and related packages on npm; Automattic's Isolated Block Editor, Laraberg and Drupal Gutenberg as prior art
+
+### Competitors to watch
+
+- [EmDash](https://github.com/emdash-cms/emdash): Cloudflare's open-source Astro CMS (launched April 2026, 1.0 in September 2026), positioned as a successor to WordPress, including WordPress import. Content lives in a database (D1 on Cloudflare; also SQLite, Postgres) as Portable Text, so edits publish instantly with no rebuild. Its admin editor is good and much simpler than the block editor.
+  - *Where it competes:* a WordPress owner could move to it themselves instead of hiring a migration service.
+  - *Our difference:* content stays as files in git, so an AI change, code and content together, is made on a branch, previewed, screenshot-checked, approved and rolled back as one unit. A database splits code and content across two systems and makes those safety rails harder. We also offer migration that matches the old site, page-accurate editing (item 31) and AI requests, with no CMS for the client to learn or run.
+  - *Watch for:* an API or MCP server for agents, multi-entry changesets or previews, and how good its WordPress import gets.
