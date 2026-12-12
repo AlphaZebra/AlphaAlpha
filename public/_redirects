@@ -4,6 +4,11 @@
 # Left out on purpose, so they return "not found": /feed/, the theme demo pages
 # (/sample-page/, /startup-*/).
 
+# Old sitemap addresses, so search engines that remember them find the new sitemap
+/wp-sitemap.xml        /sitemap-index.xml  301
+/sitemap.xml           /sitemap-index.xml  301
+/sitemap_index.xml     /sitemap-index.xml  301
+
 # Retired pages
 /resources/            /blog/          301
 /resources             /blog/          301
@@ -29,10 +34,8 @@
 /membership-levels     /pricing/       301
 /membership-checkout/  /pricing/       301
 /membership-checkout   /pricing/       301
-/membership-checkout/* /pricing/       301
 /membership-account/   /               301
 /membership-account    /               301
-/membership-account/*  /               301
 /login/                /               301
 /login                 /               301
 
@@ -41,3 +44,7 @@
 /category/uncategorized   /blog/       301
 /author/robert/           /about/      301
 /author/robert            /about/      301
+
+# Wildcards go last: Cloudflare checks exact addresses faster when they come first
+/membership-checkout/* /pricing/       301
+/membership-account/*  /               301
