@@ -24,6 +24,8 @@ const Heading = level === 1 ? 'h1' : 'h2';
   h1.heading { font-size: var(--font-size-2xl); }
   .intro { color: var(--color-text-muted); max-width: 46rem; }
   :global(.center) .intro { margin-inline: auto; }
+  /* muted grey is unreadable on the brand blue and the dark band */
+  :global(.brand) .intro, :global(.dark) .intro { color: inherit; }
   .md .heading { font-size: var(--font-size-lg); color: var(--color-text-muted); }
   .intro :global(p) { margin: 0; }
 </style>

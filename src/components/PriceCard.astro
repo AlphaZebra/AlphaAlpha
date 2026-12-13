@@ -1,0 +1,84 @@
+---
+/**
+ * One price, set large, with what it covers underneath (the Markdown inside: usually a short
+ * line and a list, shown with check marks). Goes inside PriceCards.
+ *
+ *   <PriceCard kicker="Every month" title="On Astro" price="$249" unit="/month" featured>
+ *     - Hosting on your own domain
+ *   </PriceCard>
+ */
+interface Props {
+  kicker?: string;    // small label above the title: "One time", "Every month"
+  title: string;
+  prefix?: string;    // small word before the price: "from"
+  price: string;      // as shown: "$2,500"
+  unit?: string;      // after the price: "/month", "one time"
+  featured?: boolean; // brand-coloured border, to draw the eye
+}
+const { kicker, title, prefix, price, unit, featured = false } = Astro.props;
+---
+<article class:list={['price-card', { featured }]}>
+  {kicker && <p class="kicker">{kicker}</p>}
+  <h3 class="title">{title}</h3>
+  <p class="price">
+    {prefix && <span class="prefix">{prefix}</span>}
+    <span class="amount">{price}</span>
+    {unit && <span class="unit">{unit}</span>}
+  </p>
+  <div class="details"><slot /></div>
+</article>
+
+<style>
+  .price-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-background);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    box-shadow: var(--shadow);
+  }
+  .featured { border: 2px solid var(--color-primary); }
+
+  .kicker {
+    margin: 0 0 var(--space-xs);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--color-primary);
+  }
+  .title { margin: 0; font-size: var(--font-size-lg); }
+
+  .price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin: var(--space-md) 0 var(--space-md);
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .amount {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-heading);
+    letter-spacing: var(--letter-spacing-heading);
+    line-height: 1;
+  }
+  .prefix, .unit { color: var(--color-text-muted); font-weight: 600; }
+
+  .details > :global(:first-child) { margin-top: 0; }
+  .details > :global(:last-child) { margin-bottom: 0; }
+  .details :global(p) { margin: 0 0 var(--space-md); }
+  .details :global(ul) { list-style: none; margin: 0 0 var(--space-md); padding: 0; display: grid; gap: var(--space-sm); }
+  .details :global(li) { position: relative; padding-left: 1.6em; }
+  .details :global(li)::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+</style>

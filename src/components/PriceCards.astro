@@ -1,0 +1,21 @@
+---
+/**
+ * A row of PriceCard boxes, side by side on wide screens and stacked on narrow ones.
+ *
+ *   <PriceCards>
+ *     <PriceCard kicker="One time" title="Moving your site" prefix="from" price="$2,500"> … </PriceCard>
+ *     <PriceCard kicker="Every month" title="On Astro" price="$249" unit="/month" featured> … </PriceCard>
+ *   </PriceCards>
+ */
+---
+<div class="price-cards"><slot /></div>
+
+<style>
+  .price-cards {
+    display: grid;
+    gap: var(--space-lg);
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    align-items: stretch;
+    text-align: left;
+  }
+</style>

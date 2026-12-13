@@ -10,6 +10,8 @@ import PostLayout from '../layouts/PostLayout.astro';
 import Button from '../components/Button.astro';
 import Faq from '../components/Faq.astro';
 import FaqItem from '../components/FaqItem.astro';
+import PriceCard from '../components/PriceCard.astro';
+import PriceCards from '../components/PriceCards.astro';
 import Prose from '../components/Prose.astro';
 import Section from '../components/Section.astro';
 import SectionHeader from '../components/SectionHeader.astro';
@@ -33,8 +35,8 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 // Components a page can use without import lines. Keystatic can't open a page that has imports,
-// so pages edited there as documents (FAQs, How it works) rely on these.
-const components = { Button, Faq, FaqItem, Prose, Section, SectionHeader };
+// so pages edited there as documents (FAQs, How it works, Pricing) rely on these.
+const components = { Button, Faq, FaqItem, PriceCard, PriceCards, Prose, Section, SectionHeader };
 ---
 {entry.collection === 'posts'
   ? <PostLayout post={entry}><Content /></PostLayout>

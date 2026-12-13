@@ -7,8 +7,8 @@
 //
 // Every front-matter field from src/content.config.ts is declared here, because Keystatic drops
 // fields it doesn't know about when it saves. Designed .mdx pages are handled one by one: the
-// home page's text is in fields (homePage), the FAQs and How it works pages are edited as
-// documents with their components registered (faqsPage, howItWorksPage), and the rest (about,
+// home page's text is in fields (homePage), the FAQs, How it works and Pricing pages are edited
+// as documents with their components registered (faqsPage, howItWorksPage, pricingPage), and the rest (about,
 // contact, start, booking) are not in the editor yet.
 import { createElement } from 'react';
 import { config, collection, singleton, fields } from '@keystatic/core';
@@ -389,6 +389,30 @@ const layoutComponents = {
       center: fields.checkbox({ label: 'Centre the column', defaultValue: false }),
     },
   }),
+  PriceCards: wrapper({
+    label: 'Price cards',
+    description: 'A row of price cards, side by side on wide screens. Put Price card blocks inside.',
+    schema: {},
+  }),
+  PriceCard: wrapper({
+    label: 'Price card',
+    description: 'One price, set large, with what it covers underneath (a line and a list).',
+    schema: {
+      kicker: fields.text({ label: 'Small label above', description: 'For example “One time” or “Every month”.' }),
+      title: fields.text({ label: 'Title', validation: { isRequired: true } }),
+      prefix: fields.text({ label: 'Before the price', description: 'A small word such as “from”. Optional.' }),
+      price: fields.text({ label: 'Price', description: 'As it should appear, for example $2,500.', validation: { isRequired: true } }),
+      unit: fields.text({ label: 'After the price', description: 'For example /month. Optional.' }),
+      featured: fields.checkbox({ label: 'Highlight this card', description: 'Gives it a brand-coloured border.', defaultValue: false }),
+    },
+    ContentView: ({ value, children }) =>
+      createElement('div', null,
+        value.kicker && createElement('p', { style: { fontSize: '0.8rem', fontWeight: 600, textTransform: 'uppercase', margin: '0 0 0.25rem' } }, value.kicker),
+        createElement('p', { style: { fontWeight: 700, margin: '0 0 0.25rem' } }, value.title),
+        createElement('p', { style: { fontSize: '1.6rem', fontWeight: 800, margin: '0 0 0.5rem' } },
+          [value.prefix, value.price, value.unit].filter(Boolean).join(' ')),
+        children),
+  }),
   Button: block({
     label: 'Button',
     description: 'A link styled as a button.',
@@ -414,6 +438,27 @@ const howItWorksPage = singleton({
     // Layout settings for the page as a whole: kept as they are, not shown in the editor.
     hideTitle: fields.ignored(),
     fullWidth: fields.ignored(),
+    content: fields.mdx({
+      label: 'Page',
+      extension: 'mdx',
+      options: { image: false },
+      components: layoutComponents,
+    }),
+  },
+});
+
+const pricingPage = singleton({
+  label: 'Pricing page',
+  path: 'src/content/pages/pricing/index',
+  format: { contentField: 'content' },
+  entryLayout: 'content',
+  schema: {
+    title: fields.text({ label: 'Title', validation: { isRequired: true } }),
+    slug: urlSlug,
+    description,
+    hideTitle: fields.ignored(),
+    fullWidth: fields.ignored(),
+    draft,
     content: fields.mdx({
       label: 'Page',
       extension: 'mdx',
@@ -479,7 +524,7 @@ export default config({
   ui: {
     brand: { name: ' ', mark: SiteLink },
     navigation: {
-      Site: ['siteSettings', 'homePage', 'faqsPage', 'howItWorksPage', 'pages', 'booking'],
+      Site: ['siteSettings', 'homePage', 'faqsPage', 'howItWorksPage', 'pricingPage', 'pages', 'booking'],
       Writing: ['posts', 'newsletters'],
       People: ['authors'],
     },
@@ -489,6 +534,7 @@ export default config({
     homePage,
     faqsPage,
     howItWorksPage,
+    pricingPage,
     booking,
   },
   collections: {
