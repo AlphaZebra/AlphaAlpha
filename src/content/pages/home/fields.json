@@ -1,7 +1,7 @@
 {
   "hero": {
     "title": "Your \"WordPress and Beyond\" \nPlan Starts Here",
-    "text": "We simplify your WordPress changes, or migrate to a faster, easier, more secure site on Astro or EmDash.",
+    "text": "Make plain-English, same-day change requests on a blinding-fast version of your site. ",
     "primary": {
       "label": "Request a call",
       "href": "/booking/"
@@ -51,7 +51,7 @@
         "text": "Sites built with page builders such as Elementor, Divi or WPBakery that score below 50, against 1 in 7 of the rest."
       }
     ],
-    "note": "Speed affects how Google ranks you and whether visitors wait. An Astro site sends visitors finished pages instead of building each one on request, with a fraction of the code. This page, for example, arrives in 9 files totalling about 300 KB; the WordPress version of PeakZebra’s home page weighed 3.7 MB. Mobile phone scores are how Google now ranks search results, but note that Desktop scores were dismal too. We even found an website agency (!) that scored 34 on the desktop test."
+    "note": "Speed affects how Google ranks you and whether visitors wait. A PeakZebra site (built on the Astro open-source web platform) sends visitors finished pages instead of building each one on request, with a fraction of the code. This page, for example, arrives in 9 files totalling about 300 KB; the WordPress version of PeakZebra’s home page weighed 3.7 MB. Mobile phone scores are how Google now ranks search results, but note that Desktop scores were dismal too. We even found an website agency (!) that scored 34 on the desktop test."
   },
   "examples": {
     "kicker": "Editing by asking",
