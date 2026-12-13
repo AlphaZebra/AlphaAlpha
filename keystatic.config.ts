@@ -7,12 +7,12 @@
 //
 // Every front-matter field from src/content.config.ts is declared here, because Keystatic drops
 // fields it doesn't know about when it saves. Designed .mdx pages are handled one by one: the
-// home page's text is in fields (homePage), the FAQs page is edited as a document with its
-// question blocks registered (faqsPage), and the rest (about, contact, how it works, start,
-// booking) are not in the editor yet.
+// home page's text is in fields (homePage), the FAQs and How it works pages are edited as
+// documents with their components registered (faqsPage, howItWorksPage), and the rest (about,
+// contact, start, booking) are not in the editor yet.
 import { createElement } from 'react';
 import { config, collection, singleton, fields } from '@keystatic/core';
-import { repeating, wrapper } from '@keystatic/core/content-components';
+import { block, repeating, wrapper } from '@keystatic/core/content-components';
 
 // Keystatic shows the brand name as plain text and has no link option, but it renders `mark`
 // beside it. So the name goes in the mark as a link to the site preview (opened in a new tab,
@@ -331,6 +331,98 @@ const faqsPage = singleton({
   },
 });
 
+// ---- How it works page: src/content/pages/how-it-works/index.mdx ------------------------
+// Edited as a document, like the FAQs page. Its layout components are registered as blocks:
+// a section band, a section heading, a text column and a button. Text inside them is edited
+// as normal; each block's settings change with its Edit button. The route supplies the
+// components, since the page can't have import lines.
+
+const layoutComponents = {
+  Section: wrapper({
+    label: 'Section',
+    description: 'A full-width band of the page.',
+    schema: {
+      tone: fields.select({
+        label: 'Background',
+        options: [
+          { label: 'Page colour', value: 'plain' },
+          { label: 'Light grey', value: 'surface' },
+          { label: 'Brand colour', value: 'brand' },
+          { label: 'Dark', value: 'dark' },
+        ],
+        defaultValue: 'plain',
+      }),
+      rounded: fields.checkbox({ label: 'Rounded corners', defaultValue: false }),
+      align: fields.select({
+        label: 'Alignment',
+        options: [
+          { label: 'Left', value: 'left' },
+          { label: 'Centred', value: 'center' },
+        ],
+        defaultValue: 'left',
+      }),
+    },
+  }),
+  SectionHeader: wrapper({
+    label: 'Section heading',
+    description: 'A heading with an optional small label above it. Text inside is the intro.',
+    schema: {
+      kicker: fields.text({ label: 'Small label above' }),
+      title: fields.text({ label: 'Heading' }),
+      level: fields.integer({
+        label: 'Heading level',
+        description: '1 for the page’s main heading, 2 otherwise.',
+        defaultValue: 2,
+        validation: { min: 1, max: 2 },
+      }),
+    },
+    ContentView: ({ value, children }) =>
+      createElement('div', null,
+        value.kicker && createElement('p', { style: { fontSize: '0.8rem', fontWeight: 600, textTransform: 'uppercase', margin: '0 0 0.25rem' } }, value.kicker),
+        value.title && createElement('p', { style: { fontWeight: 700, fontSize: '1.3rem', margin: '0 0 0.5rem' } }, value.title),
+        children),
+  }),
+  Prose: wrapper({
+    label: 'Text column',
+    description: 'A readable column of text.',
+    schema: {
+      center: fields.checkbox({ label: 'Centre the column', defaultValue: false }),
+    },
+  }),
+  Button: block({
+    label: 'Button',
+    description: 'A link styled as a button.',
+    schema: {
+      label: fields.text({ label: 'Text', validation: { isRequired: true } }),
+      href: fields.text({ label: 'Link to', description: 'A page on this site such as /booking/, or a full web address.', validation: { isRequired: true } }),
+    },
+    ContentView: ({ value }) =>
+      createElement('span', { style: { display: 'inline-block', padding: '0.5rem 1rem', borderRadius: '0.375rem', border: '2px solid currentColor', fontWeight: 500 } },
+        `${value.label || 'Button'} → ${value.href || ''}`),
+  }),
+};
+
+const howItWorksPage = singleton({
+  label: 'How it works page',
+  path: 'src/content/pages/how-it-works/index',
+  format: { contentField: 'content' },
+  entryLayout: 'content',
+  schema: {
+    title: fields.text({ label: 'Title', validation: { isRequired: true } }),
+    slug: urlSlug,
+    description,
+    // Layout settings for the page as a whole: kept as they are, not shown in the editor.
+    hideTitle: fields.ignored(),
+    fullWidth: fields.ignored(),
+    content: fields.mdx({
+      label: 'Page',
+      extension: 'mdx',
+      options: { image: false },
+      components: layoutComponents,
+    }),
+  },
+});
+
 // ---- Call booking times: src/data/booking.json ------------------------------------------
 // The BookingForm offers every listed day at every listed time (src/lib/booking.ts).
 
@@ -387,7 +479,7 @@ export default config({
   ui: {
     brand: { name: ' ', mark: SiteLink },
     navigation: {
-      Site: ['siteSettings', 'homePage', 'faqsPage', 'pages', 'booking'],
+      Site: ['siteSettings', 'homePage', 'faqsPage', 'howItWorksPage', 'pages', 'booking'],
       Writing: ['posts', 'newsletters'],
       People: ['authors'],
     },
@@ -396,6 +488,7 @@ export default config({
     siteSettings,
     homePage,
     faqsPage,
+    howItWorksPage,
     booking,
   },
   collections: {

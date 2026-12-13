@@ -1,13 +1,18 @@
 ---
-/** A link styled as a button. Use for calls to action; use a plain link inside running text. */
+/**
+ * A link styled as a button. Use for calls to action; use a plain link inside running text.
+ * The text goes between the tags, or in `label`: pages edited in Keystatic use `label`, since
+ * the editor stores a button as settings, not as text.
+ */
 interface Props {
   href: string;
+  label?: string;
   variant?: 'primary' | 'brand' | 'accent' | 'outline';  // primary: the site's button colour; brand: the brand colour
   size?: 'md' | 'lg';
 }
-const { href, variant = 'primary', size = 'md' } = Astro.props;
+const { href, label, variant = 'primary', size = 'md' } = Astro.props;
 ---
-<a class:list={['button', variant, size]} href={href}><slot /></a>
+<a class:list={['button', variant, size]} href={href}><slot>{label}</slot></a>
 
 <style>
   .button {
