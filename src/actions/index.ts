@@ -73,9 +73,10 @@ export const server = {
         .trim()
         .max(40)
         .regex(/^\+?[\d\s().-]{7,}$/, 'Please enter a valid phone number.'),
+      comments: z.string().trim().max(5000, 'Please keep comments under 5,000 characters.').optional(),
       website: z.string().optional(), // honeypot
     }),
-    handler: async ({ slot: slotId, name, email, phone, website }) => {
+    handler: async ({ slot: slotId, name, email, phone, comments, website }) => {
       if (website) return { sent: true, slot: '' };
       const slot = bookableSlot(slotId);
       if (!slot) {
@@ -94,6 +95,7 @@ export const server = {
           `Email: ${email}`,
           `Phone: ${phone}`,
           '',
+          ...(comments ? ['Comments:', comments, ''] : []),
           'Reply to this email to confirm and send the Zoom link.',
         ].join('\n'),
       });

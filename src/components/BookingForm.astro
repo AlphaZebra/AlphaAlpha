@@ -1,7 +1,7 @@
 ---
 /**
  * Call booking form: the visitor picks one of the offered times (a pane per day and time, from
- * src/data/booking.json), enters name, email and phone, and sends a Zoom call request. The
+ * src/data/booking.json), enters name, email, phone and any comments, and sends a Zoom call request. The
  * `booking` Action (src/actions/index.ts) checks the time and emails the request to the site
  * owner, who confirms by reply. Nothing is reserved automatically, so two people can ask for the
  * same time. Replaces WordPress booking plugins (Simply Schedule Appointments, Amelia…).
@@ -47,7 +47,8 @@ const weeks = slotsByWeek();
     <p class="field-error" id="booking-slot-error" data-error-for="slot"></p>
   </fieldset>
 
-  <div class="details">
+  <div class="details" data-details>
+    <p class="chosen" data-chosen hidden><span data-chosen-text></span> <button type="button" class="change" data-change>Change</button></p>
     <div class="field">
       <label for="booking-name">Name</label>
       <input id="booking-name" name="name" type="text" required maxlength="200" autocomplete="name" aria-describedby="booking-name-error" />
@@ -62,6 +63,11 @@ const weeks = slotsByWeek();
       <label for="booking-phone">Phone</label>
       <input id="booking-phone" name="phone" type="tel" required maxlength="40" autocomplete="tel" aria-describedby="booking-phone-error" />
       <p class="field-error" id="booking-phone-error" data-error-for="phone"></p>
+    </div>
+    <div class="field">
+      <label for="booking-comments">Comments <span class="optional">(optional)</span></label>
+      <textarea id="booking-comments" name="comments" maxlength="5000" rows="4" aria-describedby="booking-comments-error"></textarea>
+      <p class="field-error" id="booking-comments-error" data-error-for="comments"></p>
     </div>
   </div>
 
@@ -94,8 +100,45 @@ const weeks = slotsByWeek();
         slot.classList.add('past');
       }
     };
+    const details = form.querySelector<HTMLElement>('[data-details]')!;
+    const chosen = form.querySelector<HTMLElement>('[data-chosen]')!;
+    const chosenText = form.querySelector<HTMLElement>('[data-chosen-text]')!;
+
+    // Repeat the chosen time above the name field, so it can be checked after the scroll below.
+    const showChosen = () => {
+      const input = form.querySelector<HTMLInputElement>('input[name="slot"]:checked');
+      const slot = input?.closest('.slot');
+      chosen.hidden = !slot;
+      chosenText.textContent = slot
+        ? `Your time: ${slot.querySelector('.slot-day')!.textContent} at ${slot.querySelector('.slot-time')!.textContent}`
+        : '';
+    };
+
+    // On a small screen the name fields are out of sight once a time is picked: bring them up.
+    // Only for a tap or click; arrow keys move through the times and must not jump the page.
+    let pointer = false;
+    form.querySelector('.times')!.addEventListener('pointerdown', () => (pointer = true));
+    form.addEventListener('change', (event) => {
+      if ((event.target as HTMLInputElement).name !== 'slot') return;
+      showChosen();
+      if (pointer && details.getBoundingClientRect().top > window.innerHeight * 0.6) {
+        const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        details.scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' });
+      }
+      pointer = false;
+    });
+
+    // "Change" goes back up to the chosen time, focused, so another can be picked from there.
+    form.querySelector('[data-change]')!.addEventListener('click', () => {
+      const input = form.querySelector<HTMLInputElement>('input[name="slot"]:checked');
+      const slot = input?.closest<HTMLElement>('.slot') ?? form.querySelector<HTMLElement>('.times')!;
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      slot.scrollIntoView({ block: 'center', behavior: smooth ? 'smooth' : 'auto' });
+      input?.focus({ preventScroll: true });
+    });
+
     markPast();
-    setInterval(markPast, 60_000);
+    setInterval(() => { markPast(); showChosen(); }, 60_000);
 
     const clearErrors = () => {
       form.querySelectorAll<HTMLElement>('[data-error-for]').forEach((el) => (el.textContent = ''));
@@ -115,6 +158,7 @@ const weeks = slotsByWeek();
 
       if (!error) {
         form.reset();
+        showChosen();
         status.textContent = `Thanks! Your request for ${data.slot} is in. We’ll email you to confirm, with the Zoom link.`;
         status.classList.add('success');
         return;
@@ -138,6 +182,7 @@ const weeks = slotsByWeek();
       // A time that was free when the page loaded may have passed since.
       if (error.code === 'BAD_REQUEST') {
         markPast();
+        showChosen();
         status.textContent = error.message;
       } else {
         status.textContent = 'Sorry, your request could not be sent. Please try again in a few minutes.';
@@ -181,11 +226,27 @@ const weeks = slotsByWeek();
   .slot.past .slot-gone { display: block; }
 
   /* One field per line: label on the left, vertically centred on its box; any error sits under the box. */
-  .details { display: grid; gap: var(--space-md); max-width: 32rem; }
-  .field { display: grid; grid-template-columns: 4.5rem 1fr; align-items: center; column-gap: var(--space-md); row-gap: var(--space-xs); }
+  .details { display: grid; gap: var(--space-md); max-width: 32rem; scroll-margin-top: var(--space-lg); }
+  .booking-form .chosen { margin: 0; font-weight: 600; }
+  .change {
+    font: inherit;
+    font-weight: 400;
+    padding: 0;
+    margin-left: var(--space-xs);
+    border: 0;
+    background: none;
+    color: var(--color-text);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .change:hover { color: var(--color-primary); }
+  .change:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .field { display: grid; grid-template-columns: 6rem 1fr; align-items: center; column-gap: var(--space-md); row-gap: var(--space-xs); }
   .field label { font-weight: 600; }
+  .field:has(textarea) label { align-self: start; padding-top: var(--space-sm); }
+  .optional { display: block; font-weight: 400; font-size: var(--font-size-sm); color: var(--color-text-muted); }
   .field .field-error { grid-column: 2; }
-  .field input {
+  .field input, .field textarea {
     font: inherit;
     padding: var(--space-sm) var(--space-md);
     border: 1px solid var(--color-border);
@@ -193,13 +254,14 @@ const weeks = slotsByWeek();
     background: var(--color-background);
     color: var(--color-text);
   }
-  .field input:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
-  .field input[aria-invalid='true'] { border-color: var(--color-error); }
+  .field textarea { resize: vertical; }
+  .field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+  .field input[aria-invalid='true'], .field textarea[aria-invalid='true'] { border-color: var(--color-error); }
   .booking-form .field-error { margin: 0; font-size: var(--font-size-sm); color: var(--color-error); }
   .field-error:empty { display: none; }
   .honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
-  button {
+  button[type='submit'] {
     justify-self: start;
     font: inherit;
     font-weight: 500;
@@ -210,8 +272,8 @@ const weeks = slotsByWeek();
     color: var(--color-on-button);
     cursor: pointer;
   }
-  button:hover { background: var(--color-primary); color: var(--color-on-primary); }
-  button:disabled { opacity: 0.6; cursor: wait; }
+  button[type='submit']:hover { background: var(--color-primary); color: var(--color-on-primary); }
+  button[type='submit']:disabled { opacity: 0.6; cursor: wait; }
   .booking-form .status { margin: 0; }
   .status:empty { display: none; }
   .status.success { font-weight: 600; }
