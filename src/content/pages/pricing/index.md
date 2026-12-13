@@ -1,23 +1,30 @@
 ---
-title: "Pricing"
-slug: "pricing"
-description: "How PeakZebra pricing works during the pilot: a one-time move and a monthly fee for hosting and changes."
+title: Pricing
+slug: pricing
+description: >-
+  How PeakZebra pricing works during the pilot: a one-time move and a monthly
+  fee for hosting and changes.
+hideTitle: false
+fullWidth: false
+draft: false
 ---
-
-PeakZebra is in its pilot phase, and we’re pricing site by site. Every quote has the same two parts.
+PeakZebra is working with a first round of clients and adding only a few per month at this time. Pricing can vary somewhat on a site-by-site basis. Every quote has the same two parts.
 
 ## Moving your site
 
-A one-time fee. It depends on how many pages and posts your site has, and on what its plugins do: a brochure site with a contact form is a small job; a site with bookings, a newsletter and a page builder takes more.
+A one-time fee starting at $2500 (this covers most sites). It depends on how many pages and posts your site has, and on what its plugins do: a brochure site with a contact form is a small job; a site with bookings, a newsletter and a page builder takes more.
 
 ## Hosting and changes
 
-A monthly fee that covers hosting on your own domain, keeping the site running, and the changes you ask for. There are no plugin or theme licences to renew.
+A monthly fee that covers hosting on your own domain, keeping the site running, and the changes you ask for (as many as you need). There are no plugin or theme licences to renew. If you're running on WordPress, this fee is generally $349/month.
+
+For Astro, it's $249/month. Imagine how much more current your site will be if you get same-day (for simple requests--design changes may take longer) changes whenever you need them.
 
 ## What you won’t pay for
 
-- WordPress hosting, updates and security plugins
-- Page-builder or premium-theme licences
+- WordPress or Astro hosting, updates and security plugins
+- Hourly or per-request fees from agencies or freelancers
+- Page-builder or premium-theme licenses
 - Getting your site back if you leave: it’s yours
 
 ## Getting a number
