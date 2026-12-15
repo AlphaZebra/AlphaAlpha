@@ -9,6 +9,9 @@
  * `booking`: Zoom call requests from the BookingForm component, emailed the same way to
  * BOOKING_TO (falls back to CONTACT_TO). The slot must be one of src/data/booking.json's and
  * still far enough ahead (src/lib/booking.ts).
+ *
+ * Both forms quietly discard (report success, send nothing) a submission from a bot that fills
+ * the hidden honeypot field, or one containing Cyrillic (Russian) characters.
  */
 import { defineAction, ActionError } from 'astro:actions';
 import { z } from 'astro/zod';
@@ -35,6 +38,10 @@ async function notify({ to, replyTo, subject, text, what }: { to: string | undef
   }
 }
 
+/** Russian (any Cyrillic) text: such messages are spam here, so they are dropped unsent. */
+const cyrillic = /\p{Script=Cyrillic}/u;
+const hasCyrillic = (...fields: (string | undefined)[]) => fields.some((f) => f && cyrillic.test(f));
+
 const nameField = z.string({ error: 'Please enter your name.' }).trim().min(1, 'Please enter your name.').max(200);
 const emailField = z.string({ error: 'Please enter your email address.' }).trim().max(320).pipe(z.email('Please enter a valid email address.'));
 
@@ -50,7 +57,7 @@ export const server = {
     }),
     handler: async ({ name, email, message, website }) => {
       // Pretend a bot's submission worked so it doesn't retry.
-      if (website) return { sent: true };
+      if (website || hasCyrillic(name, email, message)) return { sent: true };
       await notify({
         what: 'Contact form',
         to: getSecret('CONTACT_TO'),
@@ -77,7 +84,7 @@ export const server = {
       website: z.string().optional(), // honeypot
     }),
     handler: async ({ slot: slotId, name, email, phone, comments, website }) => {
-      if (website) return { sent: true, slot: '' };
+      if (website || hasCyrillic(name, email, phone, comments)) return { sent: true, slot: '' };
       const slot = bookableSlot(slotId);
       if (!slot) {
         throw new ActionError({ code: 'BAD_REQUEST', message: 'That time is no longer available. Please choose another.' });
