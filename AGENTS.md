@@ -67,6 +67,10 @@ conventions below, and if a request doesn't fit them, say so rather than working
 - A new kind of section (testimonials, service grid, gallery…) becomes a new component in
   `src/components/` with typed `Props`, not markup repeated across pages.
 - Components belong to this site. Changing one never affects another client's site.
+- `editor/` tells the page editor about the components: `components.js` describes each one (its
+  props, as in `keystatic.config.ts`) and `views.jsx` draws it with the same elements and classes
+  as its template. When a component's props or markup change, or a component is added, change
+  `editor/` to match, then run `npm run test:pack` in the editor's repo (wp-portal).
 
 ## Migration status
 
